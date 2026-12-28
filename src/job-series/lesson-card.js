@@ -2,7 +2,13 @@
 ;(()=>{
   const ink='#182b3c',blue='#22436b',leaf='#125e59',brick='#ad4f3e'
   const paper='#fff9e9',muted='#50616a',edge='#cebfa2',gold='#efac4e'
-  const jobs=['편의점 알바','배달 라이더','택배 상하차','카페 알바','음식점 홀서빙','웨딩홀·뷔페 연회장 보조']
+  const jobs=['편의점 알바','배달 라이더','택배 상하차','카페 알바','음식점 홀서빙','웨딩홀·뷔페 연회장 보조',
+    '영화관 스태프','테마파크 마스코트','축제 진행 스태프','패스트푸드점 크루']
+  const books=[
+    {name:'민재의 밤',ink:blue},{name:'한서윤의 하루',ink:leaf},
+    {name:'진우의 여름',ink:'#613b9d'},{name:'세 사람의 버거 가게',ink:'#a22b33'}
+  ]
+  const bookOf=id=>Math.floor((Number(id)-1)/3)
   const width=1600,margin=94
   const pending=new WeakMap()
   const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ko',{granularity:'grapheme'}):null
@@ -82,7 +88,10 @@
     const stamp=[date.getFullYear(),date.getMonth()+1,date.getDate()].map(v=>String(v).padStart(2,'0')).join('. ')
     text(g,'테크권 직업 체험',margin,top-139,31,840,brick)
     stroke(g,[[margin+228,top-163],[margin+228,top-136]],edge,3)
-    text(g,volume,margin+255,top-139,31,740,base)
+    let size=31
+    font(g,size,740)
+    while(size>22&&g.measureText(volume).width>824)font(g,--size,740)
+    text(g,volume,margin+255,top-139,size,740,base)
     text(g,'오늘의 직업 체험 카드',margin-3,top-40,82,925,ink)
     // 우편 소인의 가로 물결과 날짜 도장
     const cx=width-margin-154,cy=top-105
@@ -139,7 +148,7 @@
   }
   function drawEntry(g,s,y){
     const {row,x,question,answer,title,hasNote}=s
-    const id=String(row.id).padStart(2,'0'),accent=Number(id)<=3?blue:leaf
+    const id=String(row.id).padStart(2,'0'),accent=books[bookOf(id)].ink
     illustration(g,s,y)
     const start=y+(s.height-s.content)/2
     rect(g,x,start,61,39,accent,7)
@@ -186,16 +195,23 @@
     if(pending.get(canvas)!==request)return
     const g=canvas.getContext('2d')
     g.textAlign='left'
-    const items=input.map(row=>layout(g,row,input.length))
-    const first=input.some(r=>Number(r.id)<=3),second=input.some(r=>Number(r.id)>3)
-    const volume=first&&second?'민재의 밤  ·  한서윤의 하루':first?'1권  민재의 밤':'2권  한서윤의 하루'
-    const base=first?blue:leaf
-    const top=241
+    request.items=input.map(row=>layout(g,row,input.length))
+    return drawSheet(canvas,request.items)
+  }
+  const top=241,foot=137
+  const sheetHeight=items=>top+items.reduce((h,s)=>h+s.height,0)+foot
+  function drawSheet(canvas,items,folio=''){
+    const g=canvas.getContext('2d')
+    const groups=[...new Set(items.map(s=>bookOf(s.row.id)))].sort((a,b)=>a-b)
+    // 기존 1·2권 합본은 이름만 표기하던 카드 양식을 유지한다.
+    const numbered=!!folio||groups.length===1||groups.some(i=>i>=2)
+    const volume=groups.map(i=>(numbered?(i+1)+'권  ':'')+books[i].name).join('  ·  ')
+    const base=books[groups[0]]?.ink||blue
     canvas.width=width
-    canvas.height=top+items.reduce((h,s)=>h+s.height,0)+137
+    canvas.height=sheetHeight(items)
     g.lineJoin=g.lineCap='round'
     stationery(g,canvas.height,base)
-    heading(g,volume,base,top)
+    heading(g,volume+folio,base,top)
     let y=top
     for(const entry of items){
       if(y!==top)rule(g,y,true)
@@ -205,5 +221,34 @@
     totals(g,items,y,base)
     return canvas
   }
-  Object.assign(window,{renderLessonCard})
+  // A4 세로 255mm 안에서 질문 글자가 9pt 안팎보다 작아지지 않게 나눈다.
+  function splitSheets(items){
+    const limit=2700
+    if(items.length<2||sheetHeight(items)<=limit)return [items]
+    let cut=Math.ceil(items.length/2),gap=Infinity
+    // 권이 바뀌는 곳 중 두 쪽의 길이가 가장 비슷한 지점을 고른다.
+    for(let i=1;i<items.length;i++){
+      if(bookOf(items[i-1].row.id)===bookOf(items[i].row.id))continue
+      const a=sheetHeight(items.slice(0,i)),b=sheetHeight(items.slice(i))
+      if(a<=limit&&b<=limit&&Math.abs(a-b)<=gap){
+        cut=i
+        gap=Math.abs(a-b)
+      }
+    }
+    return [...splitSheets(items.slice(0,cut)),...splitSheets(items.slice(cut))]
+  }
+  function printLessonCards(paper,picture){
+    if(picture.hidden)return paper.replaceChildren()
+    const items=pending.get(picture)?.items
+    const sheets=items?splitSheets(items):[[]]
+    paper.replaceChildren(...sheets.map((part,index)=>{
+      const page=paper.ownerDocument.createElement('canvas')
+      if(sheets.length>1)return drawSheet(page,part,'     ·     '+(index+1)+' / '+sheets.length+'쪽')
+      page.width=picture.width
+      page.height=picture.height
+      page.getContext('2d').drawImage(picture,0,0)
+      return page
+    }))
+  }
+  Object.assign(window,{renderLessonCard,printLessonCards})
 })()

@@ -90,11 +90,9 @@ function run(dir,file){
 function portal(text,data){
   const rights=text('fonts/PRETENDARD-LICENSE').replaceAll('-->','-- >')
   return text('portal.html')
-    .replace('<html lang="ko">','<html lang="ko" data-summer="1">')
-    .replace(/'(covers\/(?:0[789]|10)\.jpg)'/g,(_,f)=>"'"+data(f,'image/jpeg')+"'")
-    .replaceAll('fonts/PretendardVariable.woff2',data('fonts/PretendardVariable.woff2','font/woff2'))
-    .replace(/<script src="(letters|postage|lesson-card|lesson-start|guest)\.js"([^>]*)><\/script>/g,(_,id,attrs)=>'<script'+attrs+'>'+text(id+'.js')+'</script>')
-    .replace(/src="((?:pub-assets|covers)\/[^"]+)"/g,(_,f)=>'src="'+data(f,f.endsWith('.svg')?'image/svg+xml':'image/jpeg')+'"')
+    .replaceAll('fonts/PretendardVariable.woff2','assets/PretendardVariable.woff2')
+    .replace(/<script src="(letters|postage|lesson-card|lesson-start|guest|showcase|classroom)\.js"([^>]*)><\/script>/g,(_,id,attrs)=>'<script'+attrs+'>'+text(id+'.js')+'</script>')
+    .replace(/src="(pub-assets\/[^"]+)"/g,(_,f)=>'src="'+data(f,'image/svg+xml')+'"')
     .replace('</head>',()=>'<!--'+rights+'-->\n</head>')
 }
 
@@ -187,6 +185,25 @@ async function build(){
     checkTeaching(read('lessons/course.js'))
     assert(read('curriculum/catalog.json').equals(readFileSync(join(root,'src/job-series/curriculum/catalog.json'))),'수업 원고와 차시 색인이 다릅니다.')
     const full=portal(text,data)
+    const elements=(html,rx)=>[...html.matchAll(rx)].map(m=>m[1].padStart(2,'0'))
+    assert.deepEqual(elements(full,/class="primary" href="games\/(\d+)\.html"/g),codes,'목록에서 빠진 게임이 있습니다.')
+    assert.deepEqual(elements(full,/data-stamp="(\d+)" aria-haspopup/g),codes,'우체통 번호를 확인하세요.')
+    const guide=text('games/guide.html')
+    assert.deepEqual(elements(guide,/data-job="(\d+)"/g),codes,'활동지 목록을 확인하세요.')
+    const chapters=[...full.matchAll(/<section class="vol" [^>]*>([\s\S]*?)<\/section>/g)]
+    assert.deepEqual(chapters.map(ch=>(ch[1].match(/<article class="work"/g)||[]).length),[3,3,3,1],'주인공별 게임 묶음을 확인하세요.')
+    for(const level of grades){
+      const sheets=new RegExp('href="../lessons/files/'+level+'/(\\d+)/student\\.pdf"','g')
+      assert.deepEqual(elements(guide,sheets),codes,level+' 학습지 링크를 확인하세요.')
+    }
+    const field=readFileSync(join(docs,'fieldbook.html'),'utf8')
+    const keys=new Set([...full.matchAll(/href="fieldbook\.html#([\w-]+)"/g)].map(m=>m[1]))
+    assert.equal(keys.size,codes.length+1,'직업별 조사와 학생 실태조사 목차를 확인하세요.')
+    for(const name of keys)assert(field.includes('id="'+name+'"'),'탐구 노트에서 빠진 장 '+name)
+    for(const id of codes){
+      const video=join(docs,'covers',id+'.mp4')
+      assert(lstatSync(video).isFile()&&lstatSync(video).size>0,'미리보기 영상 '+id)
+    }
     const entries=new Map([['games/guide.html',read('games/guide.html')],['portal.html',Buffer.from(full)],['index.html',Buffer.from(indexPage(full))],['summer.html',read('summer.html')]])
     entries.set('lessons/course.js',read('lessons/course.js'))
     const originals=new Map()

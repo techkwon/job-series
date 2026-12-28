@@ -71,13 +71,14 @@
     const currentRow=$('panel').querySelector('[aria-current="page"]')
     if(currentRow)currentRow.scrollIntoView({block:'center'})
   }
+  const inClass=code=>'../portal.html?class=1&launch='+code+'&level='+level.id+'&mode='+mode+(spec()?'&lesson='+lesson:'')
   function localResource(url){
     const start='https://techkwon.github.io/job-series/'
     if(!url.startsWith(start))return url
     const page=url.slice(start.length)
     if(page.startsWith('games/')){
       const code=page.slice(6,8)
-      return location.protocol==='file:'&&Number(code)<7?'../portal.html?class=1&launch='+code:'../'+page+'?class=1'
+      return inClass(code)
     }
     if(page.startsWith('jobs/'))return '../'+page+(location.protocol==='file:'?'index.html':'')
     return page.startsWith('lessons/')?page.slice('lessons/'.length):url
@@ -119,7 +120,7 @@
     const follow=spec()
     const back='index.html?level='+level.id+'&mode='+mode+(follow?'&lesson='+lesson:'')+'#ep'+number
     $('back').href=back
-    $('launch').href=location.protocol==='file:'&&item.n<=6?'../portal.html?class=1&launch='+number:'../games/'+number+'.html?class=1'
+    $('launch').href=inClass(number)
     $('launch').hidden=item.kind!=='play'
     $('creative').hidden=mode!=='creative'||page<3
     $('prev').disabled=page===1

@@ -17,7 +17,7 @@ const names=()=>[
   'apple-touch-icon.png','favicon.ico','favicon.svg', ...[32,48,96].map(w=>'icons/favicon-'+w+'.png'),
   'classroom/games.pdf','classroom/journal.pdf','classroom/03-teaching.pdf',
   ...codes.flatMap(code=>['games/'+code+'.html','jobs/'+code+'/index.html','covers/'+code+'.jpg']),
-  ...codes.slice(0,6).map(id=>'covers/'+id+'.mp4'),
+  ...codes.map(id=>'covers/'+id+'.mp4'),
   ...codes.slice(0,6).filter(id=>id!=='02').map(id=>'classroom/'+id+'-activity.pdf'),
   ...codes.slice(1,6).map(id=>'classroom/'+id+'-notes.pdf'),
   ...lessonFiles(join(docs,'lessons')).map(file=>'lessons/'+file)
@@ -47,8 +47,8 @@ const intro=`테크권 직업 체험 1~10편과 초·중·고 진로 수업 자�
 게임 메뉴와 직업 수첩의 자세한 사용법은 아래에 있습니다.
 
 `
-function page(key,html){
-  const display=html.replace(/<link rel="(?:manifest|preload)"[^>]*>\n?/g,'')
+function page(key,html,family){
+  const display=html.replaceAll('assets/PretendardVariable.woff2',family).replace(/<link rel="(?:manifest|preload)"[^>]*>\n?/g,'')
     .replace(/(<a\b[^>]*?\shref=")([^":?#]+\/)(?=[#?"])/g,'$1$2index.html')
   if(key==='index.html')return display.replace(downloadURL,'lessons/index.html')
     .replace('aria-label="테크권 직업 체험 전체 파일 내려받기">전집 ZIP 받기','aria-label="교사용 자료 열기">수업 자료 열기')
@@ -66,7 +66,7 @@ try{
     assert(lstatSync(join(docs,key)).isFile(),key)
     mkdirSync(dirname(copy),{recursive:true})
     if(key==='START.txt')writeFileSync(copy,'\ufeff'+intro+read(key).toString())
-    else if(key.endsWith('.html')&&!key.startsWith('games/'))writeFileSync(copy,page(key,read(key).toString()))
+    else if(key.endsWith('.html')&&!key.startsWith('games/'))writeFileSync(copy,page(key,read(key).toString(),family))
     else if(['assets/job.css','lessons/styles.css','lessons/slides.css'].includes(key)){
       const source=read(key).toString().replace(/url\(["']?(?:assets\/)?PretendardVariable\.woff2["']?\)/,'url('+family+')').replace(/html\[data-local\]\{[^}]+\}/g,'')
       assert(source.includes(family))

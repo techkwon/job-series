@@ -273,7 +273,7 @@
     text('curriculum',isCreative()?'진로 탐색과 실천':'2022 개정 교육과정')
     $('screen').href='slides.html?level='+levelId+'&book='+group.id+'&mode='+mode+(route?'&lesson='+route:'')+'#'+unit.slide
     $('screen').title=group.name+' '+unit.slide+'쪽부터 새 탭에서 봅니다'
-    $('game').href=offline&&n<=6?'../portal.html?class=1&launch='+work.id:'../games/'+work.id+'.html?class=1'
+    $('game').href='../portal.html?class=1&launch='+work.id+'&level='+levelId+'&mode='+mode+(route?'&lesson='+route:'')
     $('game').title='수업 모드에서 '+work.job+' 게임을 새 탭으로 엽니다'
     $('downloads').innerHTML=material('수업지도안','doc',folder+'plan','docx')+
       material('학생 학습지','pencil',folder+'student','docx')+

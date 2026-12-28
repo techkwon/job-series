@@ -42,8 +42,8 @@ const overview={
   'index.html':['3D 직업 체험 게임 10편 | 테크권 진로교육','민재, 서윤, 진우와 함께 편의점부터 카페, 영화관, 축제까지 열 곳의 일터를 체험해 보세요. 혼자 플레이하거나 교실에서 진로 수업 자료와 함께 이용할 수 있어요.'],
   'portal.html':['직업 체험 게임 모음과 체험 수첩 | 테크권','민재와 서윤의 첫 출근부터 진우의 여름까지, 열 편의 3D 직업 게임을 고르고 체험 수첩에 기억에 남은 결정을 적어 보세요.'],
   'summer.html':['영화관부터 버거 전문점까지 · 진우의 여름과 100번 주문 | 테크권','영화관 검표, 테마파크 공연, 축제 진행, 버거 전문점의 세 역할을 다룬 직업 체험 7~10편입니다. 게임과 함께 학생 활동지, 교사 해설을 만나 보세요.','07'],
-  'games/guide.html':['편의점부터 연회장까지 · 직업 노트와 활동지 | 테크권','직업 체험 1~6편의 수업 자료를 PDF로 열어 보세요. 손님을 응대하고 동료에게 일을 넘길 때 내린 결정을 돌아볼 수 있어요.','05'],
-  'fieldbook.html':['아르바이트의 하루 · 현장 탐구 노트 | 테크권','학생 아르바이트 조사와 물류센터, 카페, 식당 홀, 연회장의 현장 사례를 읽고 실제 일터의 업무를 게임 속 장면과 비교해 보세요.','03'],
+  'games/guide.html':['열 가지 일터 · 직업 노트와 학습지 | 테크권','편의점부터 버거 전문점까지 1~10편의 게임을 고르고 학교급에 맞는 초등·중등·고등 학습지를 PDF로 열어 보세요.','05'],
+  'fieldbook.html':['아르바이트의 하루 · 현장 탐구 노트 | 테크권','학생 아르바이트 순위와 열 가지 일터의 현장 사례를 읽고, 각 게임에서 내린 결정을 교실에서 함께 돌아보세요.','03'],
   'output/pdf/summer-class.html':['오늘 내가 넘겨준 일 · 직업 체험 7~10편 수업 자료 | 테크권','영화관, 테마파크, 여름 축제, 버거 전문점의 업무를 주제로 만든 학생 활동지와 교사 해설입니다. 동료에게 맡길 정보를 고르고 직접 설명해 보세요.','09'],
   'lessons/index.html':['초·중·고 진로 수업 지도안과 학습지, 슬라이드 | 테크권 직업 체험','2022 개정 교육과정의 진로교육과 창의적 체험활동에 연계한 수업 자료입니다. 초등 40분, 중등 45분, 고등 50분 수업에 맞는 지도안, 학습지와 슬라이드를 찾을 수 있어요.']
 }
@@ -82,7 +82,7 @@ const meta=(property,text)=>'<meta '+(property.startsWith('og:')?'property':'nam
 function shareTags({path,title,description,photo},images){
   const url=absolute(webPath(path))
   const image=photo?jobImage(photo):'covers/series.jpg'
-  const alt=photo?jobs[Number(photo)-1].alt:'테크권 직업 체험의 물류센터 직원 민재와 카페 직원 서윤'
+  const alt=photo?jobs[Number(photo)-1].alt:'버거 가게에서 함께 일하는 민재, 서윤, 진우와 직업 체험 게임 10편의 표지'
   const {width,height}=images.get(image),share=absolute(image)
   return [
     meta('og:type','website'),meta('og:site_name',brand),meta('og:locale','ko_KR'),meta('og:title',title),

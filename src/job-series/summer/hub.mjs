@@ -44,8 +44,29 @@ const badge=(index)=>'<svg aria-hidden="true" class="seal" viewBox="0 0 80 80">'
 ][index]+'</svg>'
 const logo='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#73e3c9" d="M12 9h23q7 0 8 8l4 17q0 7-7 6l-8-8H16l-8 8Q1 41 1 34l4-17q1-8 7-8Z"/><path d="M9 21h10m-5-5v10" stroke="#132238" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="24" r="2.7" fill="#132238"/><circle cx="37" cy="18" r="2.7" fill="#132238"/><path d="m24 0 3 6 7 2-7 3-3 6-3-6-7-3 7-2Z" fill="#ffcd73" stroke="#142037" stroke-width="1.5"/></svg>'
 
+// 글꼴과 표지를 받기 전에 전체 모음에서 직접 시작한 게임의 복귀를 처리한다.
+function shelfEntry(ids){
+  const params=new URLSearchParams(location.search)
+  const guest=params.get('guest')==='1'
+  const lesson=!guest&&params.get('class')==='1'
+  const temporary=lesson&&params.get('temporary')==='1'
+  const classPrefix='techkwon.class.1.'
+  const returnKey=guest||temporary||document.documentElement.dataset.only==='summer'?'':lesson?classPrefix+'portal.return':'techkwon.portal.1.return'
+  const episode=location.hash.slice(1)
+  if(returnKey&&ids.includes(episode)){
+    try{
+      if(sessionStorage.getItem(returnKey)===episode){
+        sessionStorage.removeItem(returnKey)
+        location.replace('portal.html'+(lesson?'?class=1':'')+'#episode-'+episode)
+        return null
+      }
+    }catch{} // 저장소 접근이 막혀도 여름 모음은 그대로 연다.
+  }
+  return {guest,lesson,temporary,classPrefix,returnKey}
+}
+
 // 이 함수는 독립 HTML 안에 삽입된다. 셸이나 네트워크가 없는 교실용 컴퓨터도 지원한다.
-function openShelf(books){
+function openShelf(books,{guest,lesson,temporary,classPrefix,returnKey}){
   const el=id=>document.getElementById(id)
   /** @template {HTMLElement} T
    * @param {string} id
@@ -56,12 +77,7 @@ function openShelf(books){
     if(!(node instanceof Type))throw Error('모음을 여는 데 필요한 항목이 없어요. '+id)
     return node
   }
-  const params=new URLSearchParams(location.search)
-  const guest=params.get('guest')==='1'
-  const lesson=!guest&&params.get('class')==='1'
-  const temporary=lesson&&params.get('temporary')==='1'
   const mode=guest?'?guest=1':lesson?(temporary?'?class=1&temporary=1':'?class=1'):''
-  const classPrefix='techkwon.class.1.'
   const prefix=lesson?classPrefix:''
   const tabs=Array.from(document.querySelectorAll('[role="tab"]')).filter(e=>e instanceof HTMLButtonElement)
   const art=Array.from(document.querySelectorAll('.scene img'))
@@ -350,9 +366,13 @@ function openShelf(books){
     })
   })
   function sameTab(e){
-    if(!lesson||e.defaultPrevented||e.button>1)return
+    if(e.defaultPrevented||e.button>1)return
     const link=e.target.closest('a[href]')
     if(!link||link.hasAttribute('data-resource'))return
+    if(returnKey&&link.matches('#start,#rush,#once')){
+      try{sessionStorage.removeItem(returnKey)}catch{}
+    }
+    if(!lesson)return
     e.preventDefault()
     location.assign(link.href)
   }
@@ -810,6 +830,7 @@ export function renderHub(covers){
 <title>진우의 여름과 100번 주문 · 테크권 직업 체험 7~10편</title>
 <meta name="description" content="영화관, 테마파크, 여름 축제와 버거 전문점. 세 주인공과 함께하는 테크권의 3D 직업 체험 게임 7~10편입니다.">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(logo.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}">
+<script>const summerEntry=(${shelfEntry.toString()})(${JSON.stringify(list.map(e=>e.id))})</script>
 <style>${style}</style>
 <!--${license}-->
 </head>
@@ -819,7 +840,7 @@ export function renderHub(covers){
 <header class="frame mast">
 <div class="brand"><span class="logo">${logo}테크권</span><span class="title">진우의 여름과 100번 주문</span><span id="active-mode" hidden></span></div>
 <nav aria-label="모음 메뉴">
-<a class="tool series" id="previous" hidden>${icon('leave')}1~6편</a>
+<a class="tool series" id="previous" hidden>${icon('leave')}전체 10편</a>
 <button class="tool" type="button" id="menu-log" aria-haspopup="dialog">${icon('book')}체험 수첩</button>
 <button class="tool light" type="button" id="start-mode" aria-haspopup="dialog">${icon('cap')}<span id="mode-label">수업 모드</span></button>
 <button class="tool light" type="button" id="go-normal" hidden>${icon('leave')}일반 모드</button>
@@ -878,7 +899,7 @@ ${head('finish-title','수업 기록을 지웠어요.','수업 마무리')}
 <footer class="bar"><button id="normal" class="neutral">일반 모드로</button><button class="fill" data-close>다음 수업 시작</button></footer>
 </dialog>
 <script>${read('lesson-start.js').toString('utf8')}</script>
-<script>(${openShelf.toString()})(${JSON.stringify(list).replaceAll('<','\\u003c')})</script>
+<script>if(summerEntry)(${openShelf.toString()})(${JSON.stringify(list).replaceAll('<','\\u003c')},summerEntry)</script>
 </body>
 </html>
 `

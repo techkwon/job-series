@@ -6,6 +6,16 @@
 
 민재와 서윤, 진우가 일하는 열 곳을 3D 게임으로 만들었습니다. 세 사람은 마지막 편에서 버거 매장 동료로 만납니다. 주인공은 모두 성인입니다.
 
+## 게임 고르기와 수업 모드
+
+첫 화면에서 표지가 6초마다 바뀝니다. 일터 사진을 누르거나 방향키로 고르면 그 표지에서 멈춥니다. 자동 넘김을 다시 켤 때는 표지 번호 옆의 재생 버튼을 누르세요. 기기에서 동작 줄이기를 사용하면 처음부터 멈춰 있습니다.
+
+[민재 1~3편](https://techkwon.github.io/job-series/#minjae) · [서윤 4~6편](https://techkwon.github.io/job-series/#seoyun) · [진우 7~9편](https://techkwon.github.io/job-series/#jinwoo) · [함께 일하는 10편](https://techkwon.github.io/job-series/#together)
+
+학생은 **수업 모드**에서 학교급과 게임을 고릅니다. 첫 근무를 마치고 모음으로 돌아와 수첩에 한 줄을 쓰세요. 활동 카드를 저장하고 **수업 마치기**를 누르면 개인 기록은 남고 이 탭의 수업 기록만 지워집니다.
+
+[학교급별 학생 학습지](https://techkwon.github.io/job-series/games/guide.html) · [게임 목록 PDF](https://techkwon.github.io/job-series/classroom/games.pdf) · [체험 수첩 PDF](https://techkwon.github.io/job-series/classroom/journal.pdf) · [현장 탐구 노트 PDF](https://techkwon.github.io/job-series/fieldbook.pdf)
+
 ## 오늘 한 편을 고른다면
 
 표의 시간은 초등 5~6학년, 중학교, 고등학교 순입니다. 첫 근무와 짝 활동에 게임을 몇 분 쓰는지 표시했습니다. 여러 차시로 나눌 때는 각 수업의 ‘게임 시간과 이어 하기’를 확인하세요.
@@ -76,7 +86,8 @@ node build.mjs --check
 
 - `src/*-simulator/`에 1~6편 소스가 있습니다. `src/job-series/engine/`은 식당과 연회장이 공유합니다. `src/job-series/summer/`에는 7~10편이 있습니다.
 - `src/job-series/curriculum/`에 수업 원고와 시간표가 있습니다. `docs/lessons/`에는 수업 준비실과 발표 화면, 인쇄·편집용 파일이 있습니다. 편집 문서와 영상은 완성된 파일을 그대로 씁니다.
-- `src/job-series/site/`에서 검색용 메타데이터, 파비콘과 사이트맵을 만듭니다.
+- `src/job-series/portal.html`의 게임 목록을 표지와 수첩, 수업 모드에서 함께 씁니다. `showcase.js`가 표지 전환을, `classroom.js`가 수업 선택을 맡습니다. 게임 시간은 수업 준비실과 같은 차시 자료에서 읽습니다.
+- `src/job-series/site/`에서 공유 미리보기, 검색 정보, 파비콘과 사이트맵을 만듭니다.
 - [Three.js 라이선스](src/vendor/THREE-LICENSE) · [Pretendard 라이선스](src/vendor/PRETENDARD-LICENSE)
 
 ## 오프라인 전집 다시 묶기
