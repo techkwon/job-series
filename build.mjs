@@ -161,7 +161,7 @@ function checkTeaching(lessonData) {
 
 async function build(){
   checkMaterials(docs,join(root,'src/job-series'))
-  const {buildSite}=await import('./src/job-series/site/build.mjs')
+  const {buildSite,withoutShareTags}=await import('./src/job-series/site/build.mjs')
   const out=join(root,'.build')
   mkdirSync(out,{recursive:true})
   const temp=mkdtempSync(join(out,'games-'))
@@ -196,7 +196,17 @@ async function build(){
       originals.set(file,sha(bytes))
     }
     buildSite(docs,join(series,'covers'),entries)
-    for(const [file,hash]of originals)assert.equal(sha(entries.get(file)),hash,file+' 검색 설정 전후 본문이 다릅니다.')
+    for(const [file,hash]of originals){
+      const html=entries.get(file).toString()
+      assert.equal(sha(withoutShareTags(html)),hash,file+' 공유 태그 이외의 내용이 바뀌었습니다.')
+    }
+    for(const path of [...originals.keys(),'lessons/slides.html']){
+      const page=entries.get(path).toString()
+      const prefix=page.slice(0,page.indexOf('</head>'))
+      for(const tag of ['type','title','description','url','image']){
+        assert.equal(prefix.split('property="og:'+tag+'"').length,2,path+' 공유 정보 확인 '+tag)
+      }
+    }
     for(const [name,bytes]of entries){
       const path=resolve(docs,name)
       assert(path.startsWith(docs+sep),name)

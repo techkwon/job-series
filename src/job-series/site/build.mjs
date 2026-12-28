@@ -1,4 +1,4 @@
-// 공개용 문서에만 검색 정보를 넣는다. 독립 실행 게임이나 오프라인 묶음은 수정하지 않는다.
+// 검색 정보와 공유 태그는 공개용 사본에만 넣는다. 단독판 소스는 그대로 둔다.
 import {existsSync, readFileSync, writeFileSync, mkdirSync, renameSync} from 'node:fs'
 import {join, dirname, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -78,13 +78,43 @@ function removeBlock(html,start,end){
   assert(to>from,'공개 페이지의 주석 짝을 확인하세요.')
   return html.slice(0,from)+html.slice(to+end.length)
 }
-function head({path,title,description,job,photo},images,includeDirectory){
-  const prefix=back(path)
-  const canonical=absolute(webPath(path))
+const meta=(property,text)=>'<meta '+(property.startsWith('og:')?'property':'name')+'="'+property+'" content="'+e(String(text))+'">'
+function shareTags({path,title,description,photo},images){
+  const url=absolute(webPath(path))
   const image=photo?jobImage(photo):'covers/series.jpg'
   const alt=photo?jobs[Number(photo)-1].alt:'테크권 직업 체험의 물류센터 직원 민재와 카페 직원 서윤'
   const {width,height}=images.get(image),share=absolute(image)
-  const meta=(property,text)=>'<meta '+(property.startsWith('og:')?'property':'name')+'="'+property+'" content="'+e(String(text))+'">'
+  return [
+    meta('og:type','website'),meta('og:site_name',brand),meta('og:locale','ko_KR'),meta('og:title',title),
+    meta('og:description',description),meta('og:url',url),meta('og:image',share),meta('og:image:type','image/jpeg'),
+    meta('og:image:width',width),meta('og:image:height',height),meta('og:image:alt',alt),
+    meta('twitter:card','summary_large_image'),meta('twitter:title',title),meta('twitter:description',description),
+    meta('twitter:image',share),meta('twitter:image:alt',alt),
+  ]
+}
+
+// 원본과 대조할 때도 헤더의 공유 태그 외에는 한 바이트도 제외하지 않는다.
+export function withoutShareTags(html){
+  return html.replace(/<!-- jobs:share -->\n(?:<meta (?:property="og:|name="twitter:)[\w:]+" content="[^"<>\n]+">\n)+<!-- \/jobs:share -->\n/,'')
+}
+function addShareTags(bytes,info,images){
+  const html=withoutShareTags(bytes.toString())
+  const {path}=info
+  const viewport=html.slice(0,1024).match(/<meta name="viewport"[^>]*>\r?\n/i)
+  assert(viewport,path+' 뷰포트 확인')
+  const pos=viewport.index+viewport[0].length
+  const tags=shareTags(info,images)
+  const block=['<!-- jobs:share -->',...tags,'<!-- /jobs:share -->',''].join('\n')
+  const result=html.slice(0,pos)+block+html.slice(pos)
+  assert.equal(withoutShareTags(result),html,path+' 공유 태그 이외 변경')
+  return Buffer.from(result)
+}
+
+function head(info,images,includeDirectory){
+  const {path,title,description,job,photo}=info
+  const prefix=back(path)
+  const canonical=absolute(webPath(path))
+  const image=photo?jobImage(photo):'covers/series.jpg'
   const tags=[
     topStart,'<title>'+e(title)+'</title>',meta('description',description),meta('robots','index,follow,max-image-preview:large'),
     '<link rel="canonical" href="'+canonical+'">',
@@ -93,12 +123,8 @@ function head({path,title,description,job,photo},images,includeDirectory){
     '<link rel="icon" href="'+prefix+'favicon.svg" type="image/svg+xml" sizes="any">',
     '<link rel="apple-touch-icon" href="'+prefix+'apple-touch-icon.png" sizes="180x180">',
     '<link rel="manifest" href="'+prefix+'site.webmanifest">',
-    meta('og:type','website'),meta('og:site_name',brand),meta('og:locale','ko_KR'),meta('og:title',title),
-    meta('og:description',description),meta('og:url',canonical),meta('og:image',share),meta('og:image:type','image/jpeg'),
-    meta('og:image:width',width),meta('og:image:height',height),meta('og:image:alt',alt),
-    meta('twitter:card','summary_large_image'),meta('twitter:title',title),meta('twitter:description',description),
-    meta('twitter:image',share),meta('twitter:image:alt',alt),
-    '<script type="application/ld+json">'+linkedData(path,title,description,share,job)+'</script>'
+    ...shareTags(info,images),
+    '<script type="application/ld+json">'+linkedData(path,title,description,absolute(image),job)+'</script>'
   ]
   if(includeDirectory)tags.push('<link rel="stylesheet" href="'+prefix+'assets/directory.css">')
   if(job)tags.push('<link rel="preload" as="font" type="font/woff2" href="'+prefix+'assets/PretendardVariable.woff2" crossorigin>',
@@ -248,6 +274,18 @@ export function buildSite(docs,covers,entries=new Map()){
   for(const item of jobs){
     assert(has('games/'+item.id+'.html'),'게임 실행본 누락 '+item.id)
     install(byId(item.id),introduction(item,lessons),nameOf(item),item.lead+' '+item.steps[0][1],item.id,item)
+  }
+  // 1·2편은 단독 사이트의 공유 설정을 유지한다. 실행 주소와 슬라이드는 기존 검색 목록에 중복 등록하지 않는다.
+  function shareOnly(info){
+    const raw=entries.get(info.path)??readFileSync(join(docs,info.path))
+    entries.set(info.path,addShareTags(raw,info,images))
+  }
+  for(const item of jobs.slice(2)){
+    shareOnly({path:'games/'+item.id+'.html',title:nameOf(item),description:item.lead,photo:item.id})
+  }
+  if(has('lessons/slides.html')){
+    shareOnly({path:'lessons/slides.html',title:'초·중·고 진로 수업 슬라이드 | '+brand,
+      description:'편의점부터 버거 매장까지 열 곳에서 일하는 사람들을 만나요. 실제 게임 장면을 보며 손님과 동료를 위해 어떤 일을 했는지 이야기해 보세요.'})
   }
   const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...[...urls].map(url=>'  <url><loc>'+e(url)+'</loc></url>'),'</urlset>','']
