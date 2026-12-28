@@ -17,7 +17,8 @@ const blend=(a,b,f)=>tint(a).clone().lerp(tint(b),f)
 // 같은 관절의 천, 봉제선, 단추 등을 하나의 정점 색상 메시로 묶는다.
 /** @param {T.Material} [material] */
 export function sculpt(name,draw,material=lit){
-  const pos=[],rgb=[],indices=[]
+  const pos=[],rgb=[],indices=[],seams=[]
+  const joinEdges=name==='hand'||name==='forearm'||name==='종이컵 그립'||name==='전표 그립'
   function grid(nx,ny,vertex){
     const base=pos.length/3
     for(let j=0;j<=ny;j++){
@@ -30,6 +31,10 @@ export function sculpt(name,draw,material=lit){
           const k=base+j*(nx+1)+i
           indices.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)
         }
+      }
+      if(joinEdges){
+        const a=base+j*(nx+1),b=a+nx
+        if(Math.hypot(pos[3*a]-pos[3*b],pos[3*a+1]-pos[3*b+1],pos[3*a+2]-pos[3*b+2])<1e-7)seams.push([a,b])
       }
     }
   }
@@ -80,6 +85,12 @@ export function sculpt(name,draw,material=lit){
   g.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
   g.setIndex(indices)
   g.computeVertexNormals()
+  // 단면이 한 바퀴 돌아 만나는 자리의 조명도 연결한다.
+  const normals=g.getAttribute('normal')
+  for(const [a,b] of seams){
+    const n=vec().fromBufferAttribute(normals,a).add(vec().fromBufferAttribute(normals,b)).normalize()
+    normals.setXYZ(a,n.x,n.y,n.z);normals.setXYZ(b,n.x,n.y,n.z)
+  }
   const mesh=new T.Mesh(g,material)
   mesh.name=name
   mesh.castShadow=true
@@ -563,19 +574,22 @@ function sleeve(style){
   })
 }
 function forearm(){
-  return sculpt('forearm',({shell,oval})=>{
-    oval('#eeb083',0,0,0,.054,.055,.054,0,13,8)
-    oval(skin,0,-.245,0,.031,.036,.032,0,22,14)
-    shell((_j,_a,v)=>blend(skin,'#ca784d',v**5*.7),[
-      [-.268,.024,.026],[-.251,.029,.031],[-.229,.031,.034],[-.201,.033,.037],[-.155,.04,.044],
-      [-.102,.048,.051],[-.064,.051,.055],[-.024,.051,.053],[.023,.039,.04]
-    ],24)
+  // 손목과 팔꿈치를 두 구로 덧대면 경계가 생겨, 한 겹의 단면으로 이어 만든다.
+  return sculpt('forearm',({shell})=>{
+    shell((_j,a,v)=>blend(skin,'#ca784d',.47*ease(v,.62,.96)+.029*(1-cos(a))),[
+      [-.281,.0001,.0001],[-.278,.013,.013],[-.271,.021,.022],[-.259,.028,.029],
+      [-.246,.031,.032],[-.229,.031,.034],[-.201,.033,.037],[-.177,.036,.041],
+      [-.155,.04,.044],[-.13,.044,.048],[-.102,.048,.051],[-.08,.05,.054],
+      [-.057,.052,.055],[-.026,.053,.054],[-.003,.054,.054],[.011,.053,.053],
+      [.024,.048,.048],[.035,.041,.041],[.044,.032,.032],[.052,.018,.018],[.055,.0001,.0001]
+    ],32)
   })
 }
 function hand(s){
   // 손목에서 손가락 끝까지 이어지는 같은 위상에 펼침과 쥠을 입힌다.
   const bands=[
-    [-.025,.017,.031,.003],[-.017,.021,.040,.002],[.006,.026,.042],
+    [-.03,.0001,.0001,.003],[-.029,.008,.02,.003],[-.026,.015,.03,.003],
+    [-.022,.019,.036,.003],[-.017,.021,.040,.002],[.006,.026,.042],
     [.027,.025,.038],[.043,.024,.033,-.002],[.055,.0236,.0295,-.003],[.061,.0236,.0295,-.003]
   ]
   const columns=20
@@ -592,7 +606,7 @@ function hand(s){
         return [vec(x+c*out-d*along,y+d*out+c*along,z+depth),tint]
       })
     }
-    shell((_i,a,v)=>blend('#d88766',skin,.59+.24*sin(a)+.10*v),bands,columns)
+    shell((_i,a,v)=>blend('#d88766',skin,.67+.137*sin(a)+.10*v),bands,columns)
     oval(skin,-s*.009,.012,.015,.015,.031,.018,s*.36,17,10)
     for(let i=0;i<4;i++){
       const length=[.073,.078,.070,.056][i]+spread*.006
@@ -607,11 +621,11 @@ function hand(s){
       ]
       const knuckle=t=>fall((t-.366)/.08)+.75*fall((t-.715)/.061)
       const tintFinger=(t,a)=>{
-        const inner=.17*Math.pow(Math.abs(cos(a)),4)
-        const fold=.32*fall((t-.425)/.042)+.28*fall((t-.766)/.041)
+        const inner=.121*Math.pow(Math.abs(cos(a)),4)
+        const fold=.21*fall((t-.425)/.042)+.17*fall((t-.766)/.041)
         return blend('#ba694f','#ffdab5',.64+.174*sin(a)*s+.137*knuckle(t)-inner-fold)
       }
-      sweep(tintFinger,pts,width,width,[0,0,1],t=>1.127-.27*t+.096*knuckle(t),14,10)
+      sweep(tintFinger,pts,width,width,[0,0,1],t=>1.1-.25*t+.081*knuckle(t),17,12)
       const [x,y,d]=pts[3]
       oval(peach,x,y,d,width*.88,width*.86,width*.90,0,12,7)
       nail(x,y,d,width,Math.atan2(x-pts[2][0],pts[2][1]-y),s)
@@ -620,9 +634,10 @@ function hand(s){
       [0,.035,.019],[-.012*s,.021,.033],[-s*(.024+.012*grasp),.004,.045+.008*spread],
       [-s*(.032+.012*grasp),-.016-.008*spread,.036+.029*spread-.013*grasp]
     ]
-    sweep((t,a)=>blend(warm,peach,.33+.16*sin(a)*s+.19*t),thumb,.014,.015,[0,0,1],t=>1.21-.39*t-.041*sin(pi*t*2),15,14)
+    sweep((t,a)=>blend(warm,peach,.57+.126*sin(a)*s+.14*t),thumb,.014,.015,[0,0,1],
+      t=>(1.18-.36*t-.049*sin(pi*t*2))*(.56+.44*ease(t,0,.26)),20,17)
     const [x,y,z]=thumb[3]
-    oval(skin,x,y,z,.012,.013,.012,0,15,10)
+    oval(peach,x,y,z,.012,.013,.012,0,18,12)
     nail(x,y,z,.0123,Math.atan2(x-thumb[2][0],thumb[2][1]-y),-s)
   })
   const mesh=palm(0,0),attrs=mesh.geometry.morphAttributes

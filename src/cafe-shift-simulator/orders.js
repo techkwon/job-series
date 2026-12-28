@@ -192,13 +192,17 @@ export function beginOrder(j){
 }
 const orderFields={menu:'메뉴 이름을',cold:'온도를',oat:'우유 종류를',toGo:'매장과 포장 중 어디에 해당하는지'}
 const reviewIds=[...Object.keys(orderFields),'recipe','number','case','size','cup','floor','marking']
-const allowedDetail=value=>Object.hasOwn(supplies,value)||['early','replace','discard','label','cup','first'].includes(value)?value:''
+const allowedDetail=value=>Object.hasOwn(supplies,value)||['early','replace','discard','label','cup','first','number1','number3'].includes(value)?value:''
 export function mark(j,kind,detail=''){
   if(!reviewIds.includes(kind))return
   j.correct=false;j.misses++;j.review=kind
   j.reviewIndex=j.index;j.reviewStep=kind==='recipe'?j.step:-1
   const same=j.issues.find(e=>e.index===j.index&&e.kind===kind&&e.step===j.reviewStep)
-  if(same){same.count++;return}
+  if(same){
+    same.count++
+    if(kind==='number'&&detail)same.detail=allowedDetail(detail)
+    return
+  }
   j.issues.push({index:j.index,kind,step:j.reviewStep,count:1,detail:allowedDetail(detail)})
 }
 // 한 잔에서 고친 항목은 덮어쓰지 않는다. 안전, 재료·인계, 용기와 순서 순으로 짚는다.
@@ -219,16 +223,23 @@ function recipeReason(order,steps,issue){
   const why=ingredientFeedback(order,issue.step,wrong,false).split('.')[0]
   return why+'. '+next+' 단계를 확인했어요.'
 }
+// 첫날에는 종이 전표에 해당하는 번호 버튼을 선택한다. 구판에 남지 않은 선택은 추측하지 않는다.
+export function pickedNumber(j,issue){
+  if(!issue||issue.kind!=='number'||compareCups(j))return null
+  const delta=issue.detail==='number1'?1:issue.detail==='number3'?3:0
+  return delta?numberOf(j)-j.index+issue.index+delta:null
+}
 export function lesson(j,e){
   const o=tickets(j)[e.index],n=numberOf(j)-j.index+e.index
-  const recipe=stepsOf(o)
+  const recipe=stepsOf(o),picked=pickedNumber(j,e)
   const details={
     menu:['메뉴',title(o)+'로 정정해 다른 음료를 만들지 않았어요.'],
     toGo:['용기',o.toGo?'포장으로 정정하고 이동 중 흘리지 않게 뚜껑을 챙겼어요.':'매장용으로 정정해 씻어 쓰는 잔에 담았어요.'],
     cold:['온도',o.cold?'아이스 주문이라 얼음을 준비했어요.':'따뜻한 주문이라 '+heatName(o)+' 단계를 확인했어요.'],
     oat:['재료',o.menu===0?'아메리카노에는 물을 넣었어요.':milkName(o)+' 요청을 다시 확인했어요.'],
     recipe:['제조 순서',e.kind==='recipe'?recipeReason(o,recipe,e):''],
-    number:['번호표','영수증과 컵의 번호가 달라 전달 전 번호표를 바로잡았어요.'],
+    number:['번호표',compareCups(j)?'두 잔의 번호표를 바꿔 붙이고 '+n+'번 주문과 재료 표시를 다시 맞췄어요.':
+      (picked?picked+'번을 골랐다가 ':'다른 번호를 골랐다가 ')+'전표의 '+n+'번을 다시 보고 바로잡았어요.'],
     marking:['잔 표시','번호만 읽지 않고 잔의 재료 표시를 다시 확인해 바뀐 잔을 막았어요.'],
     cup:['잔 선택',vesselNames[cupFor(o)]+'으로 교체해 '+(o.toGo?'이동 중 새는 것을 막았어요.':'불필요한 포장 컵을 줄였어요.')],
     size:['잔 크기','손님이 직접 가리킨 보통 잔을 사용했어요.'],
@@ -411,7 +422,9 @@ export function serve(j,id){
     j.matchError=card.mark!==pair.mark?'marking':card.number!==pair.number?'number':''
     if(j.matchError){mark(j,j.matchError);return false}
   }else if(id!==numberOf(j)){
-    mark(j,'number');return false
+    const delta=id-numberOf(j)
+    mark(j,'number',delta===1?'number1':delta===3?'number3':'')
+    return false
   }
   if(peak(j)){
     j.timed++;j.trust+=trustOf(j)

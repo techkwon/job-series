@@ -129,7 +129,7 @@ export function gripRadio(root){
   left.add(hand,press)
   right.add(other,finger)
   strap(left,gold);strap(right,ice)
-  finger.position.set(-.025,0,.009)
+  finger.position.set(-.079,-.01,.022)
   return (f,amount,key,depth)=>{
     // 가운데 키는 오답 때 좌우로 떨려도 계속 같은 검지가 누른다.
     const onLeft=(key?.position.x??0)<-.1
@@ -140,7 +140,8 @@ export function gripRadio(root){
     hand.morphTargetInfluences[0]=onLeft?lift:0
     other.morphTargetInfluences[0]=onLeft?0:lift
     // 엄지 끝과 스위치가 함께 안쪽으로 들어간다. 손목에는 작은 반동만 준다.
-    press.position.set(.016-.033*amount,.041*amount,-.014*amount)
+    // 엄지 안쪽은 앞판 가장자리에 걸고, 송신할 때만 바로 옆의 스위치로 옮긴다.
+    press.position.set(-.056+.039*amount,.041*amount,.019-.033*amount)
     left.position.set(.001*amount,.012*amount,-.003*amount)
     if(key){
       // 옆면을 벗어난 뒤 키 위로 접근한다. 검지 끝은 글자 아래 모서리에 닿는다.

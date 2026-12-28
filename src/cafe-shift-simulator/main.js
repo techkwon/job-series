@@ -378,7 +378,8 @@ function act(a,id){
     const dual=compareCups(job)
     if(!serve(job,dual?id:Number(id))){
       save()
-      if(dual){audio.play('err');paint()}
+      paint()
+      if(dual)audio.play('err')
       else tip(wrongPickup(job,Number(id)),true)
       return
     }

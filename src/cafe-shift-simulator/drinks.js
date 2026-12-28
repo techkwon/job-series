@@ -9,7 +9,8 @@ const iron='#233239',steel='#bac9c7',milk='#fff2d0'
 const glass=(color,opacity)=>new T.MeshPhongMaterial({color,transparent:true,opacity,depthWrite:false,shininess:98,specular:'#fff9ef'})
 // 제조 중인 두 손의 월드 위치. 벡터와 uniform을 계속 재사용한다.
 const touch={value:[new T.Vector3(0,-99,0),new T.Vector3(0,-99,0)]}
-function touched(material){
+const pads={value:Array.from({length:5},()=>new T.Vector4(0,-99,0,1))}
+function touched(material,holder=false){
   material.onBeforeCompile=shader=>{
     shader.uniforms.touch=touch
     shader.vertexShader=shader.vertexShader
@@ -21,6 +22,15 @@ function touched(material){
       .replace('#include <color_fragment>',`#include <color_fragment>
         float handGap=min(distance(vTouch,touch[0]),distance(vTouch,touch[1]));
         diffuseColor.rgb*=mix(vec3(.54,.45,.40),vec3(1.),smoothstep(.045,.155,handGap));`)
+    if(holder){
+      shader.uniforms.pads=pads
+      shader.fragmentShader=shader.fragmentShader
+        .replace('uniform vec3 touch[2];','uniform vec3 touch[2];\nuniform vec4 pads[5];')
+        .replace('#include <color_fragment>',`#include <color_fragment>
+          float nearest=1.;
+          for(int i=0;i<5;i++)nearest=min(nearest,distance(vTouch,pads[i].xyz)/pads[i].w);
+          diffuseColor.rgb*=mix(vec3(.34,.24,.18),vec3(1.),smoothstep(.012,.061,nearest));`)
+    }
   }
   return material
 }
@@ -99,7 +109,7 @@ function vessels(parent){
   const mug=group(parent),paper=group(parent),cold=group(parent)
   const porcelain=touched(new T.MeshPhongMaterial({color:'#fff4dc',shininess:85,specular:'#fff6da',side:T.DoubleSide}))
   // kit.js의 공유 캐시 재질은 수정하지 않고 홀더 전용 재질을 쓴다.
-  const kraft=touched(new T.MeshStandardMaterial({color:'#c68e52',roughness:.88}))
+  const kraft=touched(new T.MeshStandardMaterial({color:'#c68e52',roughness:.88}),true)
   const celadon=new T.MeshPhongMaterial({color:'#3d918b',shininess:70,specular:'#c2f4ef'})
   turned(mug,porcelain,[[0,.008],[.135,.008],[.157,.022],[.175,.056],[.19,.109],[.203,.193],
     [.212,.333],[.212,.369],[.21,.376],[.198,.376],[.191,.367],[.185,.158],[.154,.055],[0,.045]])
@@ -634,6 +644,61 @@ function forearmCurve(limb,palm){
   }
 }
 
+// 손목은 작업대의 기존 단면을 공유한다. 손가락은 홀더의 테이퍼를 따라 돌아가고
+// 엄지만 반대 방향에서 잡는다. 잡는 위치와 접촉 그늘은 같은 곡선에서 얻는다.
+function paperHold(source,side,basis){
+  const origin=new T.Vector3(side*.217,.192,.05),scale=2.06
+  const rotation=new T.Quaternion().setFromEuler(new T.Euler(-.09,side*.36,0,'YXZ')).multiply(basis)
+  const frame=new T.Matrix4().compose(origin,rotation,new T.Vector3(scale,scale,scale))
+  const wrist=source.geometry.attributes,{columns,index}=source.userData.wrist
+  const knuckle=new T.Color('#ffcca5'),warm=new T.Color('#be7153')
+  const surface=(a,y,r)=>new T.Vector3(side*r*cos(a),y,r*sin(a))
+  const contacts=[]
+  const {geometry}=sculpt('종이컵 그립',({grid})=>{
+    const sections=[[-.034,.0001,.001],[-.029,.016,.055],[-.009,.029,.077],[.014,.034,.087],
+      [.037,.036,.092],[.055,.036,.091],[.091,.036,.085],[.117,.038,.075],[.143,.041,.066]]
+    grid(columns,sections.length,(u,_v,j)=>{
+      const a=u*TAU,k=index+Math.round(u*columns)
+      if(j===sections.length)return [new T.Vector3().fromBufferAttribute(wrist.position,k).applyMatrix4(frame),new T.Color().fromBufferAttribute(wrist.color,k)]
+      const [z,b,h]=sections[j],y=.192+cos(a)*h
+      const x=side*(.215+.105*(y-.192)+.029*ease(z,.048,.167))-sin(a)*b
+      return [new T.Vector3(x,y,z),warm.clone().lerp(knuckle,.77-.16*side*sin(a))]
+    })
+    for(let i=0;i<5;i++){
+      const thumb=i===4,base=thumb?.028:.022-i*.0011,from=thumb?.15:.22,to=thumb?1.037:-1.079+i*.096
+      const pad=(t,a,polish=0)=>{
+        const phase=mix(from,to,t)
+        const curve=thumb?.207+.029*sin(t*PI*.94):.262-.046*i+.006*sin(PI*t)-.007*t
+        const fold=Math.exp(-(((t-.42)/.052)**2))+(thumb?0:.82*Math.exp(-(((t-.717)/.048)**2)))
+        const radius=base*(1.037+.042*fold-.126*t)
+        const cap=(.56+.44*ease(t,0,.185))*sqrt(Math.max(.0001,1-(Math.max(0,t-.833)/.167)**2))
+        const y=curve+radius*cap*cos(a)
+        const r=.154+.105*y+.00053+(thumb?.014:.017)*(1-ease(t,0,.26))+radius*(1+cap*sin(a))+polish
+        const skin=warm.clone().lerp(knuckle,.72+.217*sin(a)-.172*fold)
+        return {point:surface(phase,y,r),skin}
+      }
+      contacts.push(pad(.62,-PI/2).point)
+      grid(16,24,(u,t)=>{
+        const rounded=t<.833?t:.833+.167*sin(PI*.5*(t-.833)/.167)
+        const {point,skin}=pad(rounded,u*TAU)
+        return [point,skin]
+      })
+      grid(14,5,(u,v)=>{
+        const t=.817+v*.106*sin(TAU*u)
+        const {point}=pad(t,(thumb?1.069:1.47)+v*.592*cos(TAU*u),.00072)
+        const nail=v>.92?'#cb8165':t>.878?'#fff3df':v>.66?'#ecb9a2':'#ffd8bd'
+        return [point,nail]
+      })
+    }
+  })
+  geometry.applyMatrix4(frame.invert())
+  for(const key of ['position','normal','color']){
+    const attr=geometry.attributes[key],original=wrist[key]
+    for(let j=index;j<=index+columns;j++)attr.setXYZ(j,original.getX(j),original.getY(j),original.getZ(j))
+  }
+  return {geometry,origin,rotation,scale,contacts}
+}
+
 function workHands(root,actor){
   const down=new T.Vector3(0,-1,0)
   const basis=new T.Quaternion().setFromRotationMatrix(
@@ -644,11 +709,13 @@ function workHands(root,actor){
     const hand=source.children[0].clone()
     const limb=actor.root.getObjectByName('forearm').clone()
     const bend=forearmCurve(limb,hand)
+    const standard=hand.geometry,wrap=paperHold(hand,side,basis)
     const elbow=new T.Vector3()
     const sleeve=actor.root.getObjectByName('sleeve').clone()
     joint.add(hand,limb,sleeve)
     hand.scale.setScalar(2.06);sleeve.scale.setScalar(1.81)
     function grip(tool,x,y,z,yaw=0,roll=0,curl=.84,pitch=0,scale=2.06,dial=false,lift=0){
+      hand.geometry=standard
       hand.visible=!dial
       hand.scale.setScalar(scale)
       joint.visible=true
@@ -669,12 +736,31 @@ function workHands(root,actor){
       sleeve.quaternion.setFromUnitVectors(down,line)
       sleeve.position.copy(elbow).addScaledVector(line,-.48)
     }
-    return {joint,grip,hand}
+    function brace(y){
+      const p=wrap.origin
+      grip(null,p.x,p.y+y,p.z,side*.36,0,0,-.09,wrap.scale)
+      hand.geometry=wrap.geometry
+    }
+    return {joint,grip,hand,brace,wrap}
   }
   const left=arm(-1,actor.handR),right=arm(1,actor.handL)
   let dx=0,dy=0
   return {
-    clear(){for(const p of touch.value)p.set(0,-99,0)},
+    clear(){
+      for(const p of touch.value)p.set(0,-99,0)
+      for(const p of pads.value)p.set(0,-99,0,1)
+    },
+    paper: left.wrap,
+    brace(side,y){(side<0?left:right).brace(y)},
+    shade(rig,side,turn=1,scale=1){
+      const contacts=(side<0?left:right).wrap.contacts
+      rig.updateWorldMatrix(true,false)
+      for(let i=0;i<contacts.length;i++){
+        const {x,y,z}=contacts[i]
+        line.set(turn*x,y,turn*z).applyMatrix4(rig.matrixWorld)
+        pads.value[i].set(line.x,line.y,line.z,scale)
+      }
+    },
     reset(drag,settle=1){
       left.joint.visible=right.joint.visible=false
       if(drag?.pitcher&&drag.inside){
@@ -1228,6 +1314,7 @@ export function makeDrinks(scene,actor){
     saucer.scale.set(.99,1,.99)
     const sole=kind==='cold'?.011:.006
     drinkRig.position.y=(serve?0:.055)+.021*finish+.127*sin(finish*PI)-sole
+    if(mode==='serve'&&!matching&&kind==='paper')hands.shade(drinkRig,-1,-1,placement.scale)
     const lidF=action==='lid'?ease(f,.09,.87):serve||lid||steps.includes('lid')?1:0
     const closed=recipe.toGo&&lidF>0
     const showCover=closed||tool==='lid'
@@ -1260,7 +1347,10 @@ export function makeDrinks(scene,actor){
         if(kind==='mug')hold(null,side*.281,gripY+.015,.127,side*.025,side*.084,.03,.246)
         else if(kind==='glass')hold(null,side*.254,gripY+.025,.123,side*.025,side*.144,.03,.229)
         else if(kind==='cold')hold(null,side*.242,gripY+.023,.094,side*.025,-side*.01,.03,.44)
-        else hold(null,side*.254,gripY+.023,.094,side*.025,-side*.05,.076,.26)
+        else{
+          hands.brace(side,drinkRig.position.y)
+          hands.shade(drinkRig,side)
+        }
       }
       if(!tool&&inspect>.5){
         steady()
@@ -1287,5 +1377,5 @@ export function makeDrinks(scene,actor){
       drop(tool,f)
     }
   }
-  return {update,cups,chrome,setup}
+  return {update,cups,chrome,setup,paperGrip:hands.paper}
 }

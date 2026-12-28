@@ -442,6 +442,12 @@ function miniature(root){
       ball(fixed,'#409487',x,y+.067,.181,.069,.111,.078)
     }
   }
+  // 두 번째 전달에서는 현장 지도를 사용한다. 완료한 구역의 별은 그대로 남긴다.
+  const pin=group(root)
+  soft(pin,iron,0,-.012,0,.196,.052,.04,.012)
+  soft(pin,'#bb7541',0,.016,.027,.186,.045,.031,.01)
+  disk(pin,lit(gold),0,.029,.054,.034,.044,14)
+  batch(pin)
   const crest=plate(root,0,-.4,.186,.59,.256,'#fff5df')
   box(crest.root,rose,-.29,0,.006,.03,.221,.034)
   batch(fixed)
@@ -455,7 +461,15 @@ function miniature(root){
     crest.root.rotation.z=.053-.12*p+wiggle(f,hit?.id)
     crest.root.scale.setScalar(1-.4*p)
     crest.put(step.address)
-    dragTo(f,crest.root,.11)
+    const moving=dragTo(f,crest.root,.11)
+    pin.visible=!!step.posting
+    if(pin.visible){
+      pin.position.copy(crest.root.position)
+      pin.position.y+=.108*crest.root.scale.y
+      pin.position.z+=.025+(moving?.028:0)
+      pin.rotation.z=crest.root.rotation.z
+      pin.scale.copy(crest.root.scale)
+    }
     spots.push(control(root,'ticket',-.343,-.4,.215,0,-.4,.202,.167))
     for(const b of stands){
       const done=b.id===step.sent||(target===b&&p>.6)
@@ -827,7 +841,7 @@ function dutySlip(parent){
     shadow.position.x=.02;shadow.position.y=-.023
   }
   return (id,f)=>{
-    card.visible=f.aspect<(id==='radio'?.945:.826)&&id!=='board'
+    card.visible=f.aspect<(id==='radio'?.945:.826)&&id!=='board'&&id!=='log'
     if(!card.visible)return
     const compact=id==='radio'?ease(f.aspect,.785,.951):0
     card.position.x=id==='radio'&&f.step.kind==='send'?-.218:.1
@@ -836,7 +850,7 @@ function dutySlip(parent){
     const {step,card:task}=f
     const logged=step.kind==='dial'?step.radioNote:task.team?task.team+' · '+task.zone:task.zone
     const cue=id==='radio'?radioMemo(step,task):
-      id==='log'?'시각과 구역 대조':id==='sheet'?({find:'발행 시각 비교',strike:'이전 표에 취소선',stamp:'최신본 확인'})[step.kind]:id==='map'?'출연진과 관객 모두에게':id==='receipt'?'수령인과 수량 확인':
+      id==='sheet'?({find:'발행 시각 비교',strike:'이전 표에 취소선',stamp:'최신본 확인'})[step.kind]:id==='map'?(step.posting?'안내대 전달 완료':'출연진과 관객 모두에게'):id==='receipt'?'수령인과 수량 확인':
       step.kind==='pack'?'팀별 상자에 구분':step.kind==='prop'?'사용할 악기만 담아요':task.title
     ticket.draw(logged+cue,(c,w)=>{
       words(c,logged,w*.5,55,61,'#965237',w*.947)

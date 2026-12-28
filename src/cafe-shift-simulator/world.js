@@ -2,6 +2,7 @@ import * as T from './vendor/three.module.js'
 import {spillScene,pickupScene,counterCloth} from './counter.js'
 import {makeCafe} from './cafe.js'
 import {makeDrinks} from './drinks.js'
+import {sculpt} from './minjae.js'
 import {makeFilm} from './film.js'
 import {makeBarista,makeGuest} from './barista.js'
 import {pickup,cupFor,compareCups,serviceResult,shelf,current,stepsOf,chapters,numberOf,counterGuest,money,title,price,specs,handover,guests} from './orders.js'
@@ -304,6 +305,52 @@ function cupRack(scene,cups,viewport){
   }
 }
 
+// 전표의 인쇄면을 z=0으로 두고 검지는 뒷면, 엄지는 앞면에 올린다.
+// 종이와 손이 같은 회전을 쓰므로 카메라나 전표 위치가 바뀌어도 집은 자세를 유지한다.
+function receiptGrip(){
+  const {sin,cos}=Math
+  const anchor=new T.Vector3(-.11,-.017,-.028)
+  const {geometry}=sculpt('전표 그립',({oval,sweep,grid})=>{
+    const skin='#fac29a'
+    oval(skin,anchor.x,anchor.y,anchor.z,.024,.039,.026,-.142,23,14)
+    sweep(skin,[[-.11,-.018,-.027],[-.108,.001,-.045],[-.106,.017,-.065]],.023,.023,[1,0,0],t=>1.08+.06*t,12,20)
+    for(let i=0;i<4;i++){
+      const y=.009-.017*i
+      const pad=.0088-.00038*i
+      const z=-.00417-pad
+      sweep('#f6bd95',[[-.117,y,-.026],[-.092,y+.002,z-.002],[-.068,y+.001,z],[-.045-.004*i,y,z]],
+        pad,pad,[0,0,1],t=>sqrtTip(t),23,14)
+    }
+    const path=new T.CatmullRomCurve3([
+      new T.Vector3(-.117,-.022,-.029),new T.Vector3(-.109,-.021,-.005),
+      new T.Vector3(-.099,-.018,.014),new T.Vector3(-.083,-.013,.015),new T.Vector3(-.057,-.009,.011)
+    ])
+    const warm=new T.Color('#bd694f'),light=new T.Color('#ffcea5')
+    const surface=(t,a,lift=0)=>{
+      const p=path.getPoint(t)
+      const radius=(.014-.0033*t)*sqrtTip(t)
+      p.y+=radius*cos(a)
+      p.z+=radius*sin(a)+lift-.00202*ease(t,.62,.81)
+      return p
+    }
+    grid(18,30,(u,t)=>{
+      const a=2*Math.PI*u
+      const fold=Math.exp(-(((t-.639)/.036)**2))
+      return [surface(t,a),warm.clone().lerp(light,.72+.22*sin(a)-.18*fold)]
+    })
+    grid(18,6,(u,v)=>{
+      const a=2*Math.PI*u
+      const t=.828+v*.071*sin(a)
+      return [surface(t,Math.PI/2+v*.618*cos(a),.00039),v>.94?'#bd785c':t>.866?'#fff3e1':v>.68?'#e2a58d':'#ffdec8']
+    })
+  })
+  geometry.translate(-anchor.x,-anchor.y,-anchor.z)
+  return {geometry,anchor}
+}
+function sqrtTip(t){
+  return Math.sqrt(Math.max(.0001,1-(Math.max(0,t-.88)/.12)**2))
+}
+
 export function makeWorld(canvas,targets){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false})
   renderer.shadowMap.enabled=true
@@ -311,7 +358,11 @@ export function makeWorld(canvas,targets){
   const camera=new T.PerspectiveCamera(43,1,.02,98)
   const cafe=new T.Scene(),film=new T.Scene()
   const room=makeCafe(cafe),barista=makeBarista(),scenes=makeFilm(film)
-  const {update:drinks,cups,chrome,setup}=makeDrinks(cafe,barista)
+  const {update:drinks,cups,chrome,setup,paperGrip}=makeDrinks(cafe,barista)
+  const palms=[barista.handL.children[0],barista.handR.children[0]]
+  const neutral=palms.map(mesh=>mesh.geometry)
+  const pinch=receiptGrip(),ticketPose=new T.Quaternion(),ticketCenter=new T.Vector3(),finger=new T.Vector3()
+  const wrapPose=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI).multiply(paperGrip.rotation)
   const spill=spillScene(cafe,cups),handoff=pickupScene(cafe,setup,canvas.parentElement)
   const tasks=counterTasks(cafe,canvas.parentElement,cups,chrome),note=logbook(cafe)
   const rack=cupRack(cafe,cups,canvas.parentElement)
@@ -322,8 +373,8 @@ export function makeWorld(canvas,targets){
   ticket.scale.setScalar(.49)
   const paper=box(ticket,'#fff9e7',0,.002,0,.344,.007,.371)
   paper.rotation.y=.1
-  const ticketFace=plane(ticket,mat('#fff9e7'),0,.01,0,.328,.36)
-  ticketFace.rotation.set(-Math.PI/2,.01,.1)
+  const ticketFace=plane(ticket,mat('#fff9e7'),0,.006,0,.328,.36)
+  ticketFace.rotation.set(-Math.PI/2,0,.1)
   const cup={point:new T.Vector3(),scale:.37,turn:0}
   const houseLatte={menu:1,cold:false,toGo:false,oat:false}
   const hand=new T.Vector3()
@@ -411,8 +462,9 @@ export function makeWorld(canvas,targets){
     }else if(mode==='report'){
       view(camera,aspect,[.135,1.45,1.072],[0,1.313,-.702],h<240?36:33,.931,h<240?.024:-.018,h<240?.223:0)
     }else if(mode==='serve'){
-      const tall=aspect<1
-      view(camera,aspect,[.122,1.4,.895],[-.041,1.022,.046],27,tall?Math.max(.58,1.026*aspect):.565,tall?-.257:.014)
+      // 가로 화면에서는 눈높이를 내려 서윤의 표정과 전표 번호를 한 구도 안에 둔다.
+      if(aspect<.84)view(camera,aspect,[.122,1.4,.895],[-.041,1.022,.046],27,Math.max(.58,1.026*aspect),-.257)
+      else view(camera,aspect,[-.032,1.21,.63],[-.048,1.13,.04],59,.575,-.081)
     }else{
       const dx=.027*Math.sin(.6*t)
       view(camera,aspect,[1.954+dx,1.591,1.193],[-.141,1.28,.061],38,2.21,-.038)
@@ -463,6 +515,10 @@ export function makeWorld(canvas,targets){
     spill.update(mode==='spill',job,time,age,profile.slow)
     const apron=barista.root
     const serving=mode==='serve'||matching,reply=mode==='reply',ordering=['order','reply','event'].includes(mode)
+    const pinching=serving&&!matching,wrapped=pinching&&cupFor(recipe)==='paper'
+    ticket.visible=pinching||reply
+    ticket.rotation.x=reply?0:1.015
+    ticket.position.set(-.166,reply?.944:1.021,reply?-.246:.068)
     const speaking=reply&&age>=.84||mode==='order'||mode==='event'&&!job.answered
     const result=reply?serviceResult(job):null
     const concern=active&&(mode==='event'&&job.failedChoice>=0||reply&&result.enabled&&result.trust<2)
@@ -506,8 +562,13 @@ export function makeWorld(canvas,targets){
     }else if(serving){
       const forward=ease(beat,0,.43)
       cup.point.set(.058,.942,-.031+.117*forward)
-      right=reach(apron,.177,.994,cup.point.z-.086)
-      left=reach(apron,-.284,.99,.085)
+      const p=paperGrip.origin
+      right=wrapped?reach(apron,cup.point.x-p.x*cup.scale,cup.point.y+(p.y-.006)*cup.scale,cup.point.z-p.z*cup.scale)
+        :reach(apron,.177,.994,cup.point.z-.086)
+      ticketFace.getWorldQuaternion(ticketPose)
+      ticketFace.getWorldPosition(ticketCenter)
+      finger.copy(pinch.anchor).applyQuaternion(ticketPose).add(ticketCenter)
+      left=reach(apron,finger.x,finger.y,finger.z)
     }else if(reply){
       // 선택한 잔을 같은 위치에서 밀어 준 뒤 손님이 받쳐 든 다음 손을 뗀다.
       const pair=compareCups(job)
@@ -523,14 +584,17 @@ export function makeWorld(canvas,targets){
       left=reach(apron,mix(across-leftGrip,-.213,back),.994-.023*back,depth-.095-.219*back)
       right=reach(apron,mix(across+rightGrip,.162,back),.994-.027*back,depth-.095-.183*back)
     }
+    for(let i=0;i<palms.length;i++)palms[i].geometry=neutral[i]
     barista.animate(time,{smile:concern?.09:reply||isTitle?.965:.71,pitch:(isTitle?.078:ordering?.079:.052)+nod*.162,
       yaw:ordering?.036:isTitle?-.024+.12*wave:0,wave,talk:!speaking&&!isTitle&&!serving?warmth:0,left,right})
     for(const [grip,s] of [[barista.handL,-1],[barista.handR,1]]){
       const palm=grip.children[0]
       palm.scale.setScalar(mode==='report'?.917:1)
-      if(serving&&!matching&&s<0){
-        palm.rotation.set(-1.225,.102,.04,'YXZ')
-        palm.morphTargetInfluences[1]=.61
+      if(pinching&&s<0||wrapped&&s>0){
+        palm.geometry=s<0?pinch.geometry:paperGrip.geometry
+        palm.quaternion.copy(apron.quaternion).invert().multiply(s<0?ticketPose:wrapPose)
+        if(s>0)palm.scale.setScalar(cup.scale*paperGrip.scale)
+        palm.morphTargetInfluences[1]=0
       }
       if(reply&&beat>.4){
         const rest=ease(beat,.4,.90)
@@ -594,11 +658,8 @@ export function makeWorld(canvas,targets){
     }
     cloth(mode==='clean',job,time,dirt,profile.slow)
     const steps=active?path.slice(0,job.step):[]
-    ticket.visible=serving&&!matching||reply
-    ticket.rotation.x=reply?0:1.015
-    ticket.position.set(-.166,reply?.944:1.021,reply?-.246:.068)
     if(!grab.hidden)ticketBounds()
-    const id=ticket.visible?[numberOf(job),recipe.guest,recipe.menu].join('/'):null
+    const id=ticket.visible?[numberOf(job),recipe.guest,recipe.menu,reply].join('/'):null
     if(ticket.visible&&tag!==id){
       if(tag!==null){ticketFace.material.map.dispose();ticketFace.material.dispose()}
       tag=id
@@ -609,6 +670,11 @@ export function makeWorld(canvas,targets){
         words(g,title(recipe),w/2,230,41,'#8d552f',286)
         g.fillStyle='#ad6c49'
         for(let i=0;i<25;i++)g.fillRect(36+i*10,274,1+(i*71)%6,36)
+        if(pinching){
+          const shade=g.createRadialGradient(18,201,10,18,201,46)
+          shade.addColorStop(0,'rgba(85,39,16,.47)');shade.addColorStop(1,'rgba(85,39,16,0)')
+          g.fillStyle=shade;g.fillRect(0,150,75,104)
+        }
       },320,340)
     }
     drinks({t:time,mode,weather,recipe,steps,matching,pouring:moving,live,next,inspect,lid:serving,aspect,placement:isTitle||reply||serving?cup:null})

@@ -1008,3 +1008,17 @@ body.spill #spots button:after{content:'✧';color:#eaffff;text-shadow:0 2px 5px
  body[data-screen=prep] #board .prep-milk button{min-height:60px;font-size:19px}
  #board .numbers .option{min-height:57px;font-size:20px}
 }
+
+/* 다시 고를 수 있게 너비와 숫자 위치는 유지한다. */
+#board button[data-act=serve].rejected{position:relative;outline:2px solid #a24427;outline-offset:-3px}
+#board button[data-act=serve].rejected:after{content:"×";display:grid;place-items:center;position:absolute;top:3px;right:4px;background:#94371d;color:#fff;border-radius:50%;width:15px;height:15px;font:bold 14px/1 system-ui}
+@media(min-width:1050px) and (min-height:660px){
+ body[data-screen=serve]:not(.matching) #board h2,body.spill #board h2{font-size:clamp(28px,2.4vw,40px)}
+ body[data-screen=serve]:not(.matching) #board .ticket{background:#fffef9;padding:22px;border:1px solid #d1c8b0;border-top:5px solid #195f55}
+ body[data-screen=serve]:not(.matching) #board .ticket .line{display:flex;flex-direction:column;align-items:start;gap:7px;font-size:19px}
+ body[data-screen=serve]:not(.matching) #board .ticket .line span{font-size:25px;font-weight:800}
+ body[data-screen=serve]:not(.matching) #board .numbers .option{min-height:68px;font-size:22px}
+ body[data-screen=serve]:not(.matching) #board .call-guide{min-height:3.3em;align-items:center;font-size:18px;line-height:1.45}
+ body.spill #board .thought{font-size:20px;line-height:1.58}
+ body.spill #board .decision{min-height:60px;font-size:17px}
+}

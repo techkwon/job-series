@@ -654,7 +654,21 @@ dialog::backdrop{background:#0b192fba;backdrop-filter:blur(4px)}
 #summer-link:focus-visible{outline-offset:-4px}
 #summer-link:hover{background:#20435e}
 @media(max-width:520px){#summer-link .wrap{gap:8px;min-height:53px}#summer-link b{font-size:13px}#summer-link strong{font-size:15px}#summer-link span{font-size:0;gap:0}#summer-link .i{font-size:17px}}
-@media print{#summer-link:not([hidden]){display:none}}
+.doorway:has(#school-link:not([hidden])){display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#18324a 50%,#094d4b 50%);padding-inline:max(0px,(100% - 1272px)/2)}
+#school-link:not([hidden]){display:block;background:#094d4b;color:#fffcf5;border-top:1px solid #ffe6b438;transition:background .2s}
+#school-link:hover{background:#115f57}
+#school-link:focus-visible{outline-offset:-4px}
+.doorway:has(#school-link:not([hidden])) .wrap{width:auto;padding:8px clamp(16px,2.5vw,36px);min-height:62px;gap:12px}
+#school-link .wrap,#school-link b,#school-link span{display:flex;align-items:center;gap:6px}
+#school-link b{color:#ffdc89;font-size:14px}
+#school-link strong{font-size:18px;font-weight:825}
+#school-link span{color:#a2f9e3;margin-left:auto;font-size:15px;font-weight:730}
+#school-link span svg{transition:transform .2s}
+#school-link:hover span svg{transform:translate(3px,-3px)}
+@media(max-width:1020px){.doorway:has(#school-link:not([hidden])) #summer-link span,#school-link span{font-size:0;gap:0}.doorway .i{font-size:18px}}
+@media(max-width:720px){.doorway:has(#school-link:not([hidden])){grid-template-columns:1fr}.doorway:has(#school-link:not([hidden])) .wrap{width:90%;min-height:49px;padding-inline:0}.doorway:has(#school-link:not([hidden])) #summer-link{order:2}#school-link strong{font-size:16px}#school-link span{font-size:13px;gap:4px}}
+@media(max-width:450px){#school-link span{font-size:0}#school-link span svg{font-size:17px}}
+@media print{.doorway,.doorway:has(#school-link:not([hidden])){display:none}}
 </style>
 </head>
 <body>
@@ -712,7 +726,10 @@ dialog::backdrop{background:#0b192fba;backdrop-filter:blur(4px)}
       <img class="cast" src="pub-assets/duo.svg" fetchpriority="high" alt="별빛 물류센터에서 일하는 민재와 새벽 한 잔의 바리스타 서윤">
     </div>
   </div>
+  <div class="doorway">
   <a id="summer-link" hidden><div class="wrap"><b>7~10편</b><strong>진우의 여름과 100번 주문</strong><span>새 일터 고르기<svg class="i" aria-hidden="true"><use href="#out"/></svg></span></div></a>
+  <a id="school-link" hidden><div class="wrap"><b><svg class="i" aria-hidden="true"><use href="#book"/></svg> 교사용</b><strong>수업 준비실</strong><span>지도안 · 학습지 · 슬라이드 <svg class="i" aria-hidden="true"><use href="#out"/></svg></span></div></a>
+  </div>
   <section class="wrap browse" id="series" aria-labelledby="shelf">
     <p class="printbit byline"><b>고른 직업</b><b>날짜</b></p>
     <p role="alert" id="guest-unavailable">이 브라우저에서 기록 분리를 준비할 수 없어 일회 체험을 시작하지 않았어요.</p>
@@ -908,7 +925,7 @@ dialog::backdrop{background:#0b192fba;backdrop-filter:blur(4px)}
 </dialog>
 <dialog id="chooser" aria-labelledby="chooser-title">
   <div class="sheet-head">
-    <div><div class="eyebrow" id="chooser-mode">직업 체험　01 — 10</div><h2 id="chooser-title">오늘은 어디서 일할까요?</h2></div>
+    <div><div class="eyebrow" id="chooser-mode">직업 체험 1~10편</div><h2 id="chooser-title">오늘은 어디서 일할까요?</h2></div>
     <button type="button" class="close-sheet" aria-label="게임 선택 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
   </div>
   <div id="all-jobs"></div>
@@ -1061,6 +1078,11 @@ if(completeSet){
   const summer=document.getElementById('summer-link')
   summer.href=lesson?'summer.html?class=1':'summer.html'
   summer.hidden=false
+  if(document.querySelector('script[src="guest.js"]')){
+    const school=document.getElementById('school-link')
+    school.href='lessons/index.html'
+    school.hidden=false
+  }
   if(lesson)for(const type of ['click','auxclick'])summer.addEventListener(type,event=>{
     if(event.button>1)return
     event.preventDefault()
@@ -1647,6 +1669,16 @@ if(lesson){
     location.assign(link.href)
   }
   for(const type of ['click','auxclick'])document.addEventListener(type,launchInLesson,true)
+  // 오프라인 수업은 모음에서 시작해야 게임과 수업 수첩에 같은 탭이 연결된다.
+  const launch=new URLSearchParams(location.search).get('launch')
+  if(completeSet&&location.protocol==='file:'&&/^0[1-6]$/.test(launch||'')){
+    const chosen=games.find(item=>item.id===launch)
+    if(chosen){
+      // 뒤로 돌아왔을 때 게임을 다시 열지 않는다.
+      try{history.replaceState(null,'','?class=1#series')}catch{}
+      chosen.play.click()
+    }
+  }
   byId('lesson-panel').hidden=false
   byId('journal-title').textContent='오늘의 체험 수첩'
   byId('location-note').textContent='이 탭에서 수업을 마칠 때까지 이어져요.'

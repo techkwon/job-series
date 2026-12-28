@@ -1,4 +1,4 @@
-import {guidedBrew,compareCups,pickup,pickupProblem,reviewItems,noteTotal,lesson,floorOptions,shelf,vesselNames,cupReason,serviceResult,caseOptions,peak,handoffLine,response,stepName,deadline,counterGuest,menu,guests,incidents,eventSpeech,chapterOf,film,tickets,current,numberOf,money,price,title,specs,quote,stepsOf,supplies,repair,salary,wages,handover,accuracyPay,measurePay} from './orders.js'
+import {guidedBrew,compareCups,pickup,pickupProblem,pickedNumber,reviewItems,noteTotal,lesson,floorOptions,shelf,vesselNames,cupReason,serviceResult,caseOptions,peak,handoffLine,response,stepName,deadline,counterGuest,menu,guests,incidents,eventSpeech,chapterOf,film,tickets,current,numberOf,money,price,title,specs,quote,stepsOf,supplies,repair,salary,wages,handover,accuracyPay,measurePay} from './orders.js'
 
 const $=s=>document.querySelector(s)
 const button=(a,name,id=undefined,cls='primary',extra='')=>'<button data-act="'+a+'" data-id="'+(id??'')+'" class="'+cls+'" '+extra+'>'+name+'</button>'
@@ -191,7 +191,8 @@ function comparison(j,o){
   const plan=pickup(j)
   const controls=plan.cards.map(({side,number,mark},i)=>{
     const where=i?'오른쪽':'왼쪽'
-    return button('serve','<kbd>'+(i+1)+'</kbd>'+where+' 잔',side,'option',
+    const rejected=j.matchError==='number'?i===plan.target:j.matchError==='marking'&&i!==plan.target
+    return button('serve','<kbd>'+(i+1)+'</kbd>'+where+' 잔',side,'option'+(rejected?' rejected':''),
       'aria-label="'+where+' '+mark+' 표시 · '+number+'번 전달" aria-keyshortcuts="'+(i+1)+'"')
   })
   const problem=pickupProblem(j)
@@ -357,10 +358,11 @@ export function makeUI(){
       if(compareCups(j))html=comparison(j,o)
       else{
         const no=numberOf(j),keys=[no,no+1,no+3],shift=no%3
+        const wrong=pickedNumber(j,j.issues.find(e=>e.kind==='number'&&e.index===j.index))
         html='<h2>주문표 대조'+guestLabel(o)+'</h2><div class="ticket">'+row(title(o),specs(o))+'</div>'+
           '<p class="call-guide"><span>전표를 같은 번호에 끌어 놓거나 번호를 눌러요.</span></p>'+
           '<span class="sr-hint">카운터 종이 전표 · '+no+'번</span>'+
-          '<div class="numbers">'+keys.slice(shift).concat(keys.slice(0,shift)).map(i=>button('serve',i+'번',i,'option')).join('')+'</div>'
+          '<div class="numbers">'+keys.slice(shift).concat(keys.slice(0,shift)).map(i=>button('serve',i+'번',i,'option'+(wrong===i?' rejected':''),wrong===i?'aria-label="'+i+'번, 다시 확인"':'')).join('')+'</div>'
       }
     }else if(phase==='reply'){
       say(guests[o.guest],response(j,o))

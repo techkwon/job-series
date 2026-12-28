@@ -124,7 +124,7 @@ const press=(name,heading,screen)=>move('field','check',heading,'아래 수신 �
   [button('listen','수신')],{calm:true,cue:'radio',banner:name,screen})
 function radioTest(r,first=false,legacy=false){
   const c=1+r.int(3)
-  return card('test','진행 본부',first?'내 목소리가 닿을까':'오늘의 통신 점검',first?'“진우 씨, 잘 들려요.” 첫 교신 성공!':'“진행팀, 수신 양호.” 바뀐 채널에서도 본부와 연결됐어요.',0,[
+  return card('test',first?'무전 연습':'개장 점검',first?'내 목소리가 닿을까':'오늘의 통신 점검',first?'“진우 씨, 잘 들려요.” 첫 교신 성공!':'“진행팀, 수신 양호.” 바뀐 채널에서도 본부와 연결됐어요.',0,[
     dial(c,first,legacy),transmit('진우 · 시험 통신',false,true),ack('본부','음성 양호')
   ])
 }
@@ -191,13 +191,16 @@ function logMessage(r,place,says,correct,others,prompt,tip,confirmed=''){
     return title===correct?button(id,title,'기록했어요'):{id,label:title,bad:'‘'+title+'’ 항목으로 남기면 다음 조가 다르게 이해해요. '+tip}
   }),{calm:true,cue:'bell',banner:place+' 회신',screen:says,clue:place+'에서 온 회신. '+says,confirmed})
 }
-// 한 구역은 맞는 시각을 들었고 다른 구역만 정정했다. 두 정보가 모두 맞는 기록을 남긴다.
+// 이 시점까지 전달한 구역과 실제로 정정한 구역을 구별한다. 두 정보가 모두 맞는 기록을 남긴다.
 function recordCorrection(task){
   const receipt=task.steps.find(s=>s.kind==='message')
   const site=receipt.banner.split(' ')[0],gate=site==='안내대'
   const other=gate?'대기실':'안내대'
   const old=task.steps[2].screen.slice(0,5)
   const quote=gate?'관객 안내문을 고쳤어요.':'출연팀에 다시 알렸어요.'
+  const heard=task.steps.slice(0,task.steps.indexOf(receipt)).some(s=>s.kind==='route'&&s.actions.some(a=>a.label===other&&!a.bad))
+  const wrongRecord=heard?other+'에서는 처음부터 맞게 들었어요. 다시 알린 곳을 찾아요.':
+    other+'에는 아직 전하지 않았어요. 방금 정정한 구역부터 기록해요.'
   let chooseOther=true
   const entries=receipt.actions.map(a=>{
     const wrongSite=a.bad&&chooseOther
@@ -205,7 +208,7 @@ function recordCorrection(task){
     const place=wrongSite?other:site,time=a.bad&&!wrongSite?old:receipt.confirmed
     const item={id:a.id,label:place+' '+time,site:place,time}
     if(!a.bad)return {...item,good:'정정 기록'}
-    return {...item,bad:wrongSite?'그곳은 처음부터 맞게 들었어요. 방금 답한 사람이 누구에게 공지했는지 보세요.':
+    return {...item,bad:wrongSite?wrongRecord:
       '연기 전 시각이 남았어요. 원래 시각에 지연된 시간을 더해요.'}
   })
   Object.assign(receipt,{board:'log',type:'drag',cue:'stamp',source:{id:'seal',label:'확인 도장'},
@@ -241,7 +244,7 @@ function delay(r,when,legacy=false,recording=false){
       {cue:'radio',calm:true,banner:'본부 · 20분 연기',screen:before+' 시작 예정',clue:'기존 공연 시각 '+before+'. 20분 연기'}),
     route('gate',after,'기다리는 관객 쪽에 먼저 알려요.',{calm:true,board:'field'}),
     ...responses('안내대',receiver===0),
-    route('lounge',after,'이번에는 출연진에게 알려요.',{calm:true,sent:'gate',board:'field'}),
+    route('lounge',after,'지도에서 출연팀이 기다리는 곳에 시간표를 꽂아요.',{calm:true,sent:'gate',board:'map',posting:true}),
     ...responses('대기실',receiver===1)
   ],{incident:true,wet:true})
 }
