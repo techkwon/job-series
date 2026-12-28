@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#382722">
+<title>새벽 한 잔 · 카페 아르바이트와 바리스타 | 테크권 직업 노트 04</title>
+<link rel="icon" href="art/techkwon.jpg">
+<style>
+@font-face{font-family:P;src:url(vendor/PretendardVariable.woff2) format("woff2");font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#382820;--sub:#6b5a51;--mint:#00665d;--rule:#d7dedb;--accent:#ffcc88;--paper:#fffaf2;scroll-padding-top:85px}
+body{margin:0;color:var(--ink);background:var(--paper);font:490 18px/1.78 P,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #d7771a;outline-offset:4px}
+h1,h2,h3,p,table,ol,ul,figure{margin:0}
+h1,h2,h3{line-height:1.32;letter-spacing:-.045em;text-wrap:balance}
+p+p{margin-top:.7em}
+b,strong{font-weight:820}
+.wrap{max-width:1160px;padding-inline:40px;margin:auto}
+header{background:#55413c;color:white}
+.mast{background:#302322}
+.mast .wrap,.brand,.actions,.links,.navlinks,.mast a,footer .wrap{display:flex;align-items:center}
+.mast .wrap,footer .wrap{justify-content:space-between;gap:18px}
+.mast .wrap{min-height:72px}
+.brand{font-size:17px;font-weight:820;gap:11px}
+.brand img{width:34px;height:34px;border-radius:9px;image-rendering:pixelated}
+.brand span{color:var(--accent)}
+.actions{gap:18px;font-size:15px;font-weight:780}
+.actions button,.actions a{min-height:42px}
+.actions button{background:transparent;border:none;color:#e7f5f4;padding:0 5px}
+.actions a{padding:0 16px;background:var(--accent);color:var(--ink);border-radius:10px;text-decoration:none}
+.banner{display:grid;grid-template-columns:1fr 50%;align-items:center}
+.banner div{padding:32px 0;z-index:1}
+.banner .kicker{font-size:16px;color:#ffe0a8;letter-spacing:.015em}
+h1{font-size:clamp(36px,4.9vw,61px);font-weight:930;margin:5px 0 13px}
+.banner p{font-size:19px;color:#f9f7ef;line-height:1.55;max-width:365px}
+.banner .still{display:block;width:100%;align-self:end}
+nav{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--rule);background:#fffefbf7;backdrop-filter:blur(14px)}
+.navlinks{gap:clamp(22px,4vw,60px);justify-content:center}
+.navlinks a{font-size:17px;font-weight:800;text-decoration:none;color:#445966;padding:17px 2px 13px;border-bottom:4px solid transparent;white-space:nowrap}
+.navlinks a:hover,.navlinks [aria-current]{color:var(--mint);border-color:var(--mint)}
+.navlinks span{font-size:13px;letter-spacing:.02em;margin-right:7px;color:#795320}
+main.wrap{display:grid;grid-template-columns:203px minmax(0,1fr);gap:52px;padding-block:48px 70px}
+aside{align-self:start;position:sticky;top:94px;max-height:calc(100dvh - 114px);overflow:auto;display:grid;gap:10px;font-size:15px;line-height:1.48}
+aside b{font-size:14px;color:var(--mint);margin-top:12px}
+aside b:first-child{margin:0}
+aside a{color:#46606c;font-weight:640;text-decoration:none}
+aside a:hover{text-decoration:underline}
+aside .date{font-size:13px;color:var(--sub);padding-top:18px;border-top:1px solid var(--rule);margin-top:14px}
+article{max-width:792px;min-width:0}
+article>section+section{border-top:2px solid #88b4aa;padding-top:34px;margin-top:62px}
+section h2{font-size:clamp(26px,3vw,34px);font-weight:900;margin:4px 0 19px}
+.kicker{font-size:15px;font-weight:850;color:var(--mint);letter-spacing:.01em}
+h3{font-size:23px;font-weight:830;margin:32px 0 12px}
+.sources{display:flex;gap:6px 17px;flex-wrap:wrap;font-size:14px;font-weight:650;margin:10px 0 0;line-height:1.6}
+.sources a::after{content:" ↗";display:inline-block;margin-left:4px}
+table{margin:22px 0;border-collapse:collapse;font-size:16px;line-height:1.55;width:100%;table-layout:fixed}
+th,td{vertical-align:top;border-bottom:1px solid #d9dedb;text-align:left;padding:13px 15px}
+th{background:#f8e9d5;color:#713d25;font-weight:820}
+thead th:first-child{width:19%}
+tbody th{font-weight:760;background:#f6f0e4}
+.glossary{font-size:16px;color:#405863}
+.steps,.cases,.safety{list-style:none;padding:0}
+.steps{padding-left:14px}
+.steps li{position:relative;padding:0 0 18px 30px;border-left:2px solid #b2d3c9}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps li:before{content:attr(data-n);position:absolute;left:-16px;top:0;color:white;font-size:15px;font-weight:850;background:var(--mint);width:30px;line-height:30px;text-align:center;border-radius:50%}
+.steps h3{margin:0 0 3px;font-size:20px;line-height:1.45}
+.steps p{font-size:17px}
+@media screen{.sources+p{margin-top:19px}}
+.callout{margin-top:24px;background:#fff0d7;border-left:4px solid #d79844;padding:16px 22px;font-size:17px}
+.callout b{display:block;color:#805121}
+.cases{margin-top:20px;counter-reset:cases}
+.cases li{counter-increment:cases;position:relative;padding:25px 0 25px 52px;border-bottom:1px solid var(--rule)}
+.cases li:last-child{padding-bottom:0;border:0}
+.cases li:before{content:counter(cases,decimal-leading-zero);position:absolute;top:24px;left:0;color:var(--mint);font-size:22px;font-weight:890;line-height:1.35;letter-spacing:-.04em}
+.cases h3{margin:0 0 9px;font-size:22px}
+.cases p{font-size:17px}
+.safety{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;font-size:16px}
+.safety li{background:#ebf4f0;padding:16px 19px;border-radius:12px}
+.safety b{display:block;color:#145c56;font-size:18px}
+.questions{padding-left:26px;font-size:17px}
+.questions li{padding-left:5px;margin:8px 0}
+.questions li::marker{font-weight:800;color:var(--mint)}
+.pair{margin-top:20px;background:#f1f4f2;padding:18px 20px;border-radius:12px}
+.pair h3{margin:0 0 8px;font-size:21px}
+.pair p{font-size:17px}
+.worksheet{border:1px solid #adbfbb;border-radius:14px;padding:22px;margin-top:24px;background:white}
+.worksheet h3{margin:0 0 10px}
+.worksheet label{display:block;margin:16px 0 6px;font-weight:760;font-size:16px}
+textarea{padding:10px 12px;resize:vertical;width:100%;font:inherit;background:#fffcf7;line-height:1.5;color:inherit;border-radius:8px;border:1px solid #a5b5b7;display:block}
+.print-note{display:none;white-space:normal}
+.note{font-size:15px;color:var(--sub);margin-top:16px}
+.worksheet button{border:0;border-radius:9px;color:white;font-weight:780;margin-top:15px;background:var(--mint);padding:11px 16px;font-size:16px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-block:24px;font-size:15px}
+footer a{font-weight:760}
+.print-head{display:none}
+@media screen and (max-width:960px){
+ .wrap{padding-inline:26px}aside{display:none}main.wrap{display:block;padding-block:35px 45px}article{margin:auto}
+ .banner{grid-template-columns:1fr 49%}
+ .banner div{padding:25px 0}.banner p{font-size:17px}
+}
+@media screen and (max-width:680px){
+ body{font-size:17px;line-height:1.7}
+ .wrap{padding-inline:19px}
+ .mast .wrap{min-height:60px;gap:8px}
+ .brand{font-size:15px;gap:6px}.brand img{width:26px;height:26px}
+ .actions{gap:6px;font-size:13px}.actions a{padding:0 10px;min-height:36px}.actions button{font-size:13px}
+ .banner{display:block;text-align:center}.banner div{padding:22px 0 0}
+ .banner .still{width:min(100%,356px);margin:0 auto}
+ .banner .kicker{font-size:14px}h1{font-size:clamp(31px,9.3vw,40px);margin:2px 0 8px}
+ .banner p{font-size:16px;max-width:320px;margin:auto}
+ .navlinks{gap:0;justify-content:space-between;padding-inline:14px}
+ .navlinks a{font-size:clamp(13px,3.75vw,16px);padding:14px 1px 10px}
+ .navlinks span{display:none}
+ main.wrap{padding-top:28px}
+ section h2{margin:2px 0 14px}section h3{font-size:21px}
+ article>section+section{margin-top:42px;padding-top:25px}
+ table,tbody,tr,th,td{display:block}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tbody th{padding:7px 10px;background:#dfefe8}
+ tbody td{padding:8px 6px;display:grid;grid-template-columns:75px 1fr;gap:10px}
+ tbody td:before{content:attr(data-label);font-size:14px;font-weight:750;color:#78532c}
+ .cases li{padding:19px 0}.cases li:before{font-size:19px;top:19px}
+ .cases h3{padding-left:34px;font-size:20px;margin-bottom:10px}
+ .steps p,.cases p,.questions,.pair p,.callout{font-size:16px}
+ .steps li{padding-left:23px}.steps h3{font-size:18px}
+ .callout,.pair,.worksheet{padding:15px}.safety{grid-template-columns:1fr}
+ .sources{font-size:14px}.questions{padding-left:19px}
+ .questions li{padding-left:2px}
+ footer .wrap{font-size:14px}.note{font-size:14px}
+}
+@media screen and (max-width:365px){.mast .wrap{padding-inline:12px}.brand img{display:none}.navlinks{padding-inline:10px}.navlinks a{font-size:13px}}
+@page{size:A4;margin:15mm 15mm 14mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html{scroll-padding:0}body{background:white;color:#15242c;font-size:10.8pt;line-height:1.5;letter-spacing:-.022em}
+ header,nav,footer,aside,.screenonly,textarea,button{display:none!important}
+ main.wrap{display:block;padding:0;max-width:none}article{max-width:none}
+ article>section+section{break-before:page;padding-top:0;margin:0;border:0}
+ body.activity-only article>section:not(#activity){display:none}body.activity-only #activity{break-before:auto}
+ .print-head{display:flex;justify-content:space-between;border-bottom:1.5pt solid #005448;color:#194438;padding-bottom:6pt;font-size:10pt;font-weight:760;margin-bottom:12pt}
+ section h2{margin:0 0 9pt;font-size:20pt}h3{margin:14pt 0 5pt;font-size:14pt}
+ p+p{margin-top:4pt}.sources{font-size:8.7pt;margin-top:4pt;line-height:1.4;gap:2pt 10pt}
+ a{color:#34585b;text-decoration:none}.sources a:after{display:none}
+ .kicker{display:none}
+ .steps p,.glossary,.questions,.pair p,.callout,.worksheet label,.safety{font-size:10.5pt}
+ .steps li{padding-left:20pt;padding-bottom:8pt}.steps li:before{width:18pt;line-height:18pt;left:-10pt;font-size:10pt}
+ .steps h3{font-size:12pt}
+ table{font-size:10pt;margin:10pt 0;line-height:1.45}th,td{padding:6pt 8pt}
+ .callout,.pair,.worksheet{margin-top:10pt;padding:9pt 12pt}
+ .cases{margin-top:4pt}.cases li{padding:5.8pt 0 5.8pt 26pt;break-inside:avoid}
+ .cases li:before{font-size:12pt;top:5.8pt}.cases h3{font-size:12.5pt;margin-bottom:4pt}.cases p{font-size:10pt;line-height:1.39}
+ .safety{gap:7pt;margin-top:6pt}.safety li{padding:7pt 9pt}.safety b{font-size:11pt}
+ .questions li{margin:4pt 0}.pair h3,.worksheet h3{font-size:13pt;margin:0 0 5pt}
+ .note{font-size:9pt;margin-top:8pt}
+ .print-note{display:block;white-space:normal;min-height:38pt;border-bottom:1px dotted #829390;break-inside:avoid}
+ .worksheet label{margin:7pt 0 3pt}
+ .worksheet{background:white;border-radius:0}
+ h2,h3,label{break-after:avoid}p,tr,.pair,.safety li{break-inside:avoid}
+}
+
+.banner .still{height:auto}
+.feature{border-top:1px solid #d6cab7;border-bottom:1px solid #d6cab7;margin:18px 0;padding:15px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feature b{color:#005750}
+.feature>div+div{border-left:1px solid #d6cab7;padding-left:18px}
+.feature p{font-size:16px;line-height:1.55}
+#allergy{color:#8e421e}
+.bubble{color:#754023;background:#fae7cf;font-weight:800;padding:4px 9px;border-radius:6px;font-size:.8em;display:inline-block;vertical-align:middle}
+@media screen and (max-width:500px){.feature{grid-template-columns:1fr}.feature>div+div{border:0;padding:0}}
+@media print{
+ .feature{margin:7pt 0;padding:6pt 0;gap:9pt}
+ .feature p{font-size:10pt;line-height:1.4}
+ .sources+p{margin-top:5pt}
+ .safety li{padding:6pt 8pt}
+ .steps li{padding-bottom:8pt}
+ .casepage .cases li{padding-block:7.8pt}
+ .casepage .cases li:before{top:7.8pt}
+}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="mast"><div class="wrap">
+   <div class="brand"><img src="art/techkwon.jpg" width="34" height="34" alt="">테크권 직업 노트 <span>04</span></div>
+   <div class="actions"><button type="button" data-print="all">전체 인쇄</button><a href="./index.html">게임 열기　→</a></div>
+ </div></div>
+ <div class="wrap banner">
+   <div><b class="kicker">동네 카페 · 새벽 한 잔</b><h1>바리스타의 하루</h1><p>오늘도 같은 라테 두 잔.<br>누구의 잔에 시럽을 빼야 할까?</p></div>
+   <svg class="still" viewBox="0 0 560 300" role="img" aria-label="카메라와 주문표 옆에 놓인 따뜻한 라테와 차가운 라테">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f79d70"/><stop offset="1" stop-color="#ffe6b5"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#73331c"/><stop offset=".35" stop-color="#ba6a3a"/><stop offset=".7" stop-color="#f0b26a"/><stop offset="1" stop-color="#ffe8b4"/></linearGradient>
+    <linearGradient id="mug"><stop stop-color="#fc9658"/><stop offset=".42" stop-color="#f07a3b"/><stop offset=".88" stop-color="#c14d28"/></linearGradient>
+    <clipPath id="frame"><path d="M90 230V112Q90 24 178 24H423Q511 24 511 112V230Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="90" width="421" height="231" fill="url(#sun)"/>
+    <circle cx="202" cy="106" r="46" fill="#ffebaf"/>
+    <path fill="#e38e67" d="M90 106q62 8 100 36t101-8q52-29 104-19t120-27v145H90z"/>
+    <path fill="#975053" d="M95 214v-48h26v-21h23v18h22v-11h25v26h21v-36h19v24h31v-55h20v21h16v-35h15v-9h19v9h12v40h18v-20h37v41h15v-29h37v28h31v-27h30v90Z"/>
+    <path fill="#594149" d="M101 170h38v-14h13v14h22v22h23v-14h14v-16h60v19h12v-14h47v18h24v-24h36v23h27v-41h15v-10h28v9h12v32h45v56H90z"/>
+    <path stroke="#ffe197" stroke-width="5" stroke-dasharray="7 6" d="M107 181h28m83-7h46m150-25h30m-148-41h37m-37 12h37m-37 12h37"/>
+    <path stroke="#78514a" stroke-width="9" d="M287 16v188M100 122h416"/>
+  </g>
+  <path fill="#b06b4c" d="M74 202h442l44 81H0z"/>
+  <path fill="#7f4734" d="M0 283h560v17H0z"/>
+  <path stroke="#87523c" stroke-width="2" d="M57 221h469M29 249h512M187 203l-21 80m248-80 37 80"/>
+  <g transform="translate(67 139) rotate(-7 75 50)">
+    <ellipse cx="70" cy="103" rx="82" ry="11" fill="#65332c" opacity=".6"/>
+    <rect x="0" y="13" width="138" height="85" rx="12" fill="#162f37"/>
+    <path fill="#c5bba8" d="M0 42V22q0-9 10-9h32l8-13h32l8 13h38q10 0 10 9v20z"/>
+    <rect x="54" y="6" width="24" height="12" rx="3" fill="#203240"/>
+    <rect x="11" y="24" width="18" height="8" rx="2" fill="#f07b49"/>
+    <circle cx="70" cy="61" r="43" fill="#bbc2b4"/><circle cx="70" cy="61" r="38" fill="#203a41"/>
+    <circle cx="70" cy="61" r="30" fill="#101f27"/><circle cx="70" cy="61" r="23" fill="#29656a"/>
+    <circle cx="70" cy="61" r="15" fill="#162932"/><circle cx="62" cy="52" r="7" fill="#bee8d7"/>
+    <circle cx="81" cy="72" r="3" fill="#ffe1a6"/>
+  </g>
+  <ellipse cx="423" cy="236" rx="62" ry="10" fill="#703b31"/>
+  <path stroke="#166553" stroke-width="9" d="M427 156 450 61l27-8" fill="none"/>
+  <path d="M362 97h113l-12 131q-44 13-88 0Z" fill="#fcf9e0" stroke="#ffdcb4" stroke-width="4"/>
+  <path d="M367 109h103l-12 113q-39 9-78 0Z" fill="url(#glass)"/>
+  <g fill="#ffedc8" fill-opacity=".75"><rect x="377" y="110" width="31" height="28" rx="6" transform="rotate(-16 392 124)"/><rect x="414" y="109" width="24" height="26" rx="5" transform="rotate(19 426 124)"/><rect x="431" y="134" width="30" height="24" rx="5" transform="rotate(-31 446 146)"/></g>
+  <rect x="357" y="92" width="123" height="11" rx="5" fill="#fff1d8"/>
+  <path d="M378 140l5 54" stroke="#fffae4" opacity=".78" stroke-width="5" stroke-linecap="round"/>
+  <rect x="395" y="153" width="53" height="48" rx="3" fill="#fffbef"/>
+  <text x="422" y="181" text-anchor="middle" fill="#145450" font-size="18" font-weight="900">02</text>
+  <ellipse cx="291" cy="244" rx="110" ry="17" fill="#60382b"/>
+  <ellipse cx="291" cy="236" rx="100" ry="19" fill="#ffebc6"/>
+  <path d="M337 171c68-29 53 49-4 42" stroke="#cc5a31" stroke-width="16" fill="none"/>
+  <path d="M219 150q1 72 43 85h52q42-12 43-85Z" fill="url(#mug)"/>
+  <ellipse cx="288" cy="151" rx="69" ry="21" fill="#ffe9c8"/>
+  <ellipse cx="288" cy="153" rx="59" ry="15" fill="#9c5736"/>
+  <path fill="#fff3cc" d="M288 164q-48-15-23-18t23 5q8-9 24-6t-24 19"/>
+  <path d="M266 118c-21-24 25-28 5-55m27 54c-24-25 26-31 5-69" fill="none" stroke="#fff9e7" stroke-width="6" opacity=".84" stroke-linecap="round"/>
+  <g transform="translate(409 229) rotate(8)"><path d="M0 0h93v43l-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-3 2z" fill="#ffefce"/>
+  <path stroke="#84604a" stroke-width="3" d="M10 10h35m-35 9h63m-63 9h44"/><circle cx="78" cy="11" r="5" fill="#c16a48"/></g>
+</svg>
+ </div>
+</header>
+<nav aria-label="직업 노트 목차"><div class="wrap navlinks">
+ <a href="#work" aria-current="location"><span>01</span>하는 일</a>
+ <a href="#cases"><span>02</span>현장 이야기</a>
+ <a href="#people"><span>03</span>사람과 안전</a>
+ <a href="#activity"><span>04</span>수업 활동</a>
+</div></nav>
+<main class="wrap">
+<aside aria-label="세부 목차">
+ <b>카페의 하루</b>
+ <a href="#work">한 잔을 만드는 사람들</a>
+ <a href="#flow">문을 열 때부터 교대까지</a>
+ <b>기사 속 여덟 장면</b>
+ <a href="#case1">01–02　오픈과 주문</a>
+ <a href="#case3">03–04　메뉴와 대기</a>
+ <a href="#case5">05–06　시럽과 뚜껑</a>
+ <a href="#case7">07–08　위로와 창작</a>
+ <b>사람과 안전</b>
+ <a href="#people">보람과 어려움</a>
+ <a href="#allergy">우유 변경과 알레르기</a>
+ <a href="#safety">위생과 동료 보호</a>
+ <b>수업 활동</b>
+ <a href="#activity">주문표 두 장</a>
+ <a href="#practice">손님과 직원 역할 바꾸기</a>
+ <a href="#worksheet">서윤의 사진 한 장</a>
+ <div class="date">자료 확인　2026. 12. 27.<br>원문 링크를 열려면 인터넷 연결이 필요해요.</div>
+</aside>
+<article>
+<section id="work" aria-labelledby="w-title">
+ <div class="print-head"><span>테크권 직업 노트 04　·　새벽 한 잔</span><span>01　카페의 하루</span></div>
+ <b class="kicker">01　카페의 하루</b>
+ <h2 id="w-title">한 잔을 만드는 사람들</h2>
+ <p>동네 카페에서 일하는 한서윤은 첫 월급으로 고장 난 카메라를 수리하고 싶다. 새벽부터 일하는 이웃을 사진에 담기 위해서다. 첫 사진의 장소가 서윤의 카페라면 몇 사람의 손이 등장할까?</p>
+ <div class="feature">
+  <div><b>카페 아르바이트</b><p>시간제로 일하며 주문, 음료, 정리 등을 맡는다. 매장과 근무 시간에 따라 맡는 일이 달라진다.</p></div>
+  <div><b>바리스타</b><p>커피의 향과 맛을 살피고, 손님과 이야기하며 원하는 음료를 만든다. 시간제로 일하는 바리스타도 있다.</p></div>
+ </div>
+ <p>일하면서 재료에 대한 지식, 맛을 일정하게 맞추는 연습, 어려운 메뉴를 쉽게 설명하는 힘을 기른다. 경험이 쌓이면 동료 교육이나 메뉴 개발, 매장 운영으로 역할을 넓힐 수도 있다.</p>
+ <div class="sources"><a href="https://www.career.go.kr/cloud/jm/job/view?seq=10986" target="_blank" rel="noopener noreferrer">커리어넷 · 바리스타의 일과 진로 탐색</a><a href="https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&amp;searchCrCd=K000000893&amp;searchCrSeClsfCd=D999" target="_blank" rel="noopener noreferrer">대입정보포털 · 음료조리사의 업무와 진로</a></div>
+ <h3 id="flow">문을 열 때부터 교대까지</h3>
+ <div class="callout screenonly" id="cups"><b>매장에서 마실까요, 가지고 갈까요?</b>이 카페는 매장용으로 뜨거운 잔은 머그잔, 아이스는 두꺼운 손잡이 유리잔을 쓴다. 밖에서 마실 포장 주문은 온도와 뚜껑에 맞는 컵을 고른다. 매장 내 합성수지 일회용 컵의 사용 억제와 매장 밖에서 소비하는 경우 등의 예외는 아래 기준에서 확인할 수 있다.</div>
+ <div class="sources screenonly"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030898313" target="_blank" rel="noopener noreferrer">국가법령정보센터 · 자원재활용법 제10조</a><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=157234703#page=1" target="_blank" rel="noopener noreferrer">시행규칙 별표 2 · 식품접객업의 대상 품목</a></div>
+ <ol class="steps">
+  <li data-n="1"><h3>아침 준비</h3><p>전날 메모를 읽고 재료의 기한과 상태를 점검한다. 우유와 시럽, 컵과 뚜껑도 확인한다. 품절된 재료는 주문대에 알려 손님이 주문한 뒤에야 알게 되는 일을 줄인다.</p></li>
+  <li data-n="2"><h3>주문 받기</h3><p>“라테 두 잔 중 하나만 덜 달게요.” 어느 잔을 말하는지 물어본다. 조금 줄이기와 전혀 넣지 않기도 다르다. 손님이 가리키거나 말할 시간을 준다.</p></li>
+  <li data-n="3"><h3>제조와 협력</h3><p>주문을 받은 사람은 각 잔의 변경 사항을 따로 표시한다. 만드는 사람은 부탁받은 잔과 재료가 맞는지 되짚는다. 알레르기 문의가 있다면 제조 전에 확인한다.</p></li>
+  <li data-n="4"><h3>손님에게 건네기</h3><p>잔의 색이 비슷해도 주문번호와 표시를 대조하면 구별할 수 있다. “귀리 음료로 바꾼 차가운 라테입니다.” 포장 상태를 살피고 뜨거운 음료는 손님에게 알려 준다.</p></li>
+  <li data-n="5"><h3>정리와 인계</h3><p>테이블과 바닥을 살피고, 도구와 남은 재료를 매장 기준에 따라 정리한다. 끝난 일과 확인 중인 일을 구별해 다음 동료에게 전한다.</p></li>
+ </ol>
+ <div class="sources"><a href="https://www.fnnews.com/news/202603041825569260" target="_blank" rel="noopener noreferrer">파이낸셜뉴스 · 매장 준비부터 점심 주문까지</a><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12501000000&amp;section_id=NCCD_POLICY_TOTAL&amp;news_id=EBC6D4014B4A4203E0540021F662AC5F" target="_blank" rel="noopener noreferrer">정책주간지 · 두 바리스타의 일과</a></div>
+ <div class="callout"><b>서윤의 메모를 읽어 보자.</b>“첫째 잔은 전달했어요. 둘째 잔은 새 재료의 원재료표를 확인하고 있어요. 아직 만들지 않았어요.” 다음 동료가 이어서 할 일은 무엇일까?</div>
+</section>
+<section id="cases" class="casepage" aria-labelledby="c-title">
+ <div class="print-head"><span>테크권 직업 노트 04　·　새벽 한 잔</span><span>02　현장 이야기</span></div>
+ <b class="kicker">02　현장 이야기</b>
+ <h2 id="c-title">기사와 인터뷰에 담긴 여덟 장면</h2>
+ <p>카페를 취재한 기자와 직접 일한 사람들이 전한 이야기다. 5~7번은 언론이 소개한 사연으로, 당사자의 설명만으로 책임을 판단하기는 어렵다.</p>
+ <ol class="cases">
+  <li id="case1"><h3>첫 주문보다 먼저 본 것은 날짜였다</h3>
+   <p>생과일 음료 매장에서 일해 본 기자는 재료의 기한 표시부터 확인했다. 이어 전날 마감조가 정리한 도구를 점검하고 끈적한 자국이 남기 쉬운 테이블과 바닥을 닦았다. 직접 음료를 만든 것은 점심 무렵이었다.</p>
+   <div class="sources"><a href="https://www.fnnews.com/news/202603041825569260" target="_blank" rel="noopener noreferrer">파이낸셜뉴스 · 생과일 음료 매장 체험, 2026년 3월</a></div></li>
+  <li id="case2"><h3>비슷한 말에 컵을 보여 준 점장</h3>
+   <p>한 청각장애인 점장은 서로 다른 두 크기의 이름을 입 모양으로 구별하기가 어렵다고 말했다. 그래서 손님에게 실제 컵을 보여 주며 다시 확인했다. 낯선 크기 이름을 처음 듣는 손님에게도 유용한 방법이다.</p>
+   <div class="sources"><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12605000000&amp;section_id=NCCD_CULTURE_TOTAL&amp;news_id=EBC6D400EF244203E0540021F662AC5F" target="_blank" rel="noopener noreferrer">정책주간지 K-공감 · 컵을 보여 주는 점장 인터뷰, 2018년 7월</a></div></li>
+  <li id="case3"><h3>얼음 그림 하나로 표현할 수 있는 것</h3>
+   <p>전주의 한 카페에는 점자와 그림 메뉴판이 있었다. 찬 커피는 원두와 얼음을 함께 그려 표시했다. 직원이 연하게 해 달라는 주문과 포장 같은 다양한 요청을 한꺼번에 처리하기 벅찰 때는 동료가 도왔다.</p>
+   <div class="sources"><a href="https://www.yna.co.kr/amp/view/AKR20230418054000055" target="_blank" rel="noopener noreferrer">연합뉴스 · 전주 카페의 그림 메뉴판, 2023년 4월</a></div></li>
+  <li id="case4"><h3>단체 주문 바로 뒤에 한 잔 손님이 섰다</h3>
+   <p>청사 북카페의 바리스타는 회의용 음료가 한꺼번에 들어오면 양해를 구하고 오래 기다리게 될 개인 주문을 먼저 처리한 적이 있다고 했다. 단골의 취향을 기억하고도 오늘 원하는 진하기를 다시 묻곤 했다.</p>
+   <div class="sources"><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12501000000&amp;section_id=NCCD_POLICY_TOTAL&amp;news_id=EBC6D4014B4A4203E0540021F662AC5F" target="_blank" rel="noopener noreferrer">정책주간지 K-공감 · 청사 북카페의 두 바리스타, 2022년 4월</a></div></li>
+  <li id="case5"><h3>선물로 받은 커피 네 잔이 되돌아왔다</h3>
+   <p>한 손님은 사무실에 선물로 들어온 커피에 시럽을 넣으러 매장을 다시 찾았다가 직원과 의견이 엇갈렸다고 썼다. 서윤이라면 이미 건넨 음료의 처리 기준이나 시럽을 따로 줄 수 있는지 누구에게 확인할까?</p>
+   <div class="sources"><a href="https://www.mt.co.kr/society/2024/05/11/2024051022572998369" target="_blank" rel="noopener noreferrer">머니투데이 · 커피 네 잔과 시럽을 둘러싼 사연, 2024년 5월</a></div></li>
+  <li id="case6"><h3>커피를 받아 들고 컵을 기울인 순간</h3>
+   <p>야외 카페에서 포장한 뜨거운 음료를 쏟은 손님은 뚜껑이 덜 닫혀 있었다고 주장했다. 카운터에서 컵을 건네기 전 직원이 마지막으로 살필 부분은 무엇일까?</p>
+   <div class="sources"><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008406454" target="_blank" rel="noopener noreferrer">SBS · 포장 커피가 쏟아졌다는 제보, 2026년 1월</a></div></li>
+  <li id="case7"><h3>처음 일하던 직원을 위로한 손님들</h3>
+   <p>서빙 중에 손님 팔과 부딪혀 음료가 옷과 의자에 쏟아졌다. 직원이 사과하고 주변을 닦자 손님들이 직원을 안심시켰다. 놀랐을 직원을 위해 빵을 선물해 달라고 부탁한 손님도 있었다고 한다.</p>
+   <div class="sources"><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008894702" target="_blank" rel="noopener noreferrer">SBS · 초보 직원을 위로한 손님들, 2026년 12월</a></div></li>
+  <li id="case8"><h3>딸기 시럽으로 그린 벚꽃이 새 메뉴가 됐다</h3>
+   <p>한 바리스타는 음료를 연구하다 딸기 시럽으로 그린 벚꽃이 계기가 됐다고 회상했다. 그림을 그리는 동안 커피가 식는 문제까지 생각해 차가운 음료에 크림 그림을 담는 메뉴로 발전시켰다.</p>
+   <div class="sources"><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12605000000&amp;section_id=NCCD_CULTURE_TOTAL&amp;news_id=EBC6D400EE604203E0540021F662AC5F" target="_blank" rel="noopener noreferrer">정책주간지 K-공감 · 한 바리스타가 메뉴를 만든 계기, 2018년 5월</a></div></li>
+ </ol>
+</section>
+<section id="people" aria-labelledby="p-title">
+ <div class="print-head"><span>테크권 직업 노트 04　·　새벽 한 잔</span><span>03　사람과 안전</span></div>
+ <b class="kicker">03　사람과 안전</b>
+ <h2 id="p-title">일하는 사람과 손님을 함께 지키는 일</h2>
+ <table aria-label="바리스타가 일하면서 느낄 수 있는 보람과 어려움">
+ <thead><tr><th scope="col">하는 일</th><th scope="col">보람과 기회</th><th scope="col">어려움과 필요한 도움</th></tr></thead>
+ <tbody>
+ <tr><th scope="row">주문</th><td data-label="보람">손님이 원하는 맛을 찾아 주며 신뢰를 쌓는다.</td><td data-label="어려움">같은 말도 뜻이 다를 수 있다. 그림과 짧은 질문으로 되짚는다.</td></tr>
+ <tr><th scope="row">제조</th><td data-label="보람">재료를 이해하고 새로운 맛과 모양을 시도한다.</td><td data-label="어려움">여러 주문이 겹치면 놓치기 쉽다. 바뀐 재료와 주문표를 공유한다.</td></tr>
+ <tr><th scope="row">운영</th><td data-label="보람">바쁜 시간을 동료와 함께 넘기고 매장을 정돈한다.</td><td data-label="어려움">손과 팔을 반복해서 쓴다. 쉴 수 있게 교대하고 업무를 나눈다.</td></tr>
+ </tbody>
+ </table>
+ <p class="glossary">전주 지역 카페 종사자 대상 연구에서는 일하면서 팔과 손 등에 통증을 느꼈다는 응답이 있었다. 한 지역의 조사로 모든 매장의 상황을 단정할 수 없다. 일하기 전에 근무 조건과 도움을 청할 사람을 확인해 두자.</p>
+ <div class="sources"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002488692" target="_blank" rel="noopener noreferrer">국내 연구 · 카페 근무자의 통증 경험, 2019</a><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19512" target="_blank" rel="noopener noreferrer">고용노동부 · 청년 아르바이트 간담회, 2026</a></div>
+ <h3 id="allergy">“우유를 바꿔 주세요.” 두 손님에게 같은 대답을 해도 될까?</h3>
+ <div class="feature">
+  <div><b>“귀리 음료 맛이 좋아요.”</b><p>바꿀 잔과 재료를 확인해 표시한다. 두 잔이라면 귀리 음료를 넣은 잔을 구별해 전달한다.</p></div>
+  <div><b>“우유 알레르기가 있어요.”</b><p>우유와 대두는 각각 알레르기를 일으킬 수 있다. 직원이 다른 재료라면 안전할 거라고 짐작해 바꾸지 않는다.</p></div>
+ </div>
+ <p>피해야 할 재료를 확인하고 주문표에 표시해 제조 담당자에게 알린다. 토핑과 소스까지 포함한 원재료 정보, 함께 쓰는 도구를 거쳐 다른 재료가 섞일 가능성도 확인한다.</p>
+ <p><strong>확인하기 어려우면 제조를 잠시 보류하고 담당자에게 연결한다.</strong> 섞일 위험이 있으면 손님에게 설명한다. 식물성 표시만 보고 안전을 보장할 수 없다. 아래 영국 자료는 매장 의사소통을 위한 참고 자료다.</p>
+ <div class="sources"><a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&amp;menu_grp=MENU_NEW01&amp;menu_no=3120&amp;ntctxt_no=1091412" target="_blank" rel="noopener noreferrer">식품안전나라 · 알레르기 유발 식품</a><a href="https://www.gov.uk/government/publications/allergen-checklist-for-food-businesses/allergen-checklist-for-food-businesses" target="_blank" rel="noopener noreferrer">영국 식품기준청 · 주문별 확인표</a><a href="https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses" target="_blank" rel="noopener noreferrer">같은 기관 · 다른 재료가 섞일 위험</a></div>
+ <h3 id="safety">바쁠 때도 놓치지 않아야 할 네 가지</h3>
+ <ul class="safety">
+  <li><b>손과 도구</b>조리 전후와 재료를 손질한 뒤 손을 씻는다. 얼음주걱처럼 음료에 닿는 도구와 보관 공간도 살핀다.
+   <div class="sources"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148895865" target="_blank" rel="noopener noreferrer">식약처 · 손과 도구 위생</a><a href="https://www.korea.kr/news/healthView.do?newsId=148931632" target="_blank" rel="noopener noreferrer">정책브리핑 · 카페 얼음</a><a href="https://www.foodsafetykorea.go.kr/portalmobile/content/detail.do?bbs_no=bbs427&amp;ntctxt_no=1069310" target="_blank" rel="noopener noreferrer">식품안전나라 · 식품 보관</a></div></li>
+  <li><b>뜨거운 음료</b>뜨거운 잔을 옮길 때 통로를 살핀다. 뚜껑과 컵이 불안정하지 않은지 확인하고 손님에게 뜨겁다고 알린다.
+   <div class="sources"><a href="https://www.ice.go.kr/upload/board/1822/2023/07/ae421918656c571fd5b909f9c8e72796.pdf#page=76" target="_blank" rel="noopener noreferrer">산업안전 핸드북 76~77쪽 · 음식 서비스</a></div></li>
+  <li><b>음료가 쏟아진 곳</b>다친 사람이 있는지 확인하고 주위에 알린다. 한 명이 통행을 안내하는 동안 동료가 매장 절차에 따라 정리와 도움을 요청한다.
+   <div class="sources"><a href="https://www.ice.go.kr/upload/board/1822/2023/07/ae421918656c571fd5b909f9c8e72796.pdf#page=76" target="_blank" rel="noopener noreferrer">산업안전 핸드북 · 바닥과 통로</a></div></li>
+  <li><b>일하는 사람의 마음</b>손님의 폭언 등으로 건강장해가 생기거나 그럴 현저한 우려가 있으면 근로자는 사업주에게 업무 중단이나 전환 등 필요한 조치를 요청할 수 있다.
+   <div class="sources"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1028062609" target="_blank" rel="noopener noreferrer">국가법령정보센터 · 산업안전보건법 제41조</a></div></li>
+ </ul>
+</section>
+<section id="activity" aria-labelledby="a-title">
+ <div class="print-head"><span>테크권 직업 노트 04　·　새벽 한 잔</span><span>수업 활동지</span></div>
+ <b class="kicker">04　수업 활동</b>
+ <h2 id="a-title">두 잔의 주문, 한 장의 사진</h2>
+ <p>성인 한서윤이 일하는 ‘새벽 한 잔’과 손님들은 게임 속 가상의 이야기다. 오늘은 종이 두 장을 컵처럼 사용한다. 실제 음료나 장비, 개인의 건강 정보와 사진은 필요 없다.</p>
+ <div class="callout"><b>손님이 이렇게 말했다.</b>“라테 두 잔 주세요. 따뜻한 건 그대로, 차가운 것만 시럽을 빼고 귀리 음료로 바꿔 주세요.”</div>
+ <h3>두 잔을 구분할 표시를 남겨 보자</h3>
+ <table aria-label="모의 카페 주문표">
+  <thead><tr><th scope="col">주문표</th><th scope="col">첫째 잔</th><th scope="col">둘째 잔</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">온도와 메뉴</th><td data-label="첫째 잔">따뜻한 라테</td><td data-label="둘째 잔">차가운 라테</td></tr>
+   <tr><th scope="row">우유와 시럽</th><td data-label="첫째 잔">기본 재료 그대로</td><td data-label="둘째 잔">귀리 음료로 변경 · 시럽 없음</td></tr>
+  </tbody>
+ </table>
+ <div class="pair" id="practice">
+  <h3>짝 활동　·　손님과 직원 역할 바꾸기</h3>
+  <p>한 사람은 위 주문에서 일부를 빼고 읽는다. 직원은 빠진 정보를 질문해 두 장의 종이에 따로 적는다. 종이를 섞어도 손님이 자기 잔을 찾을 수 있게 설명한다.</p>
+  <p>역할을 바꾸고 “우유 알레르기가 있어요”라는 가상의 요청을 더한다. 무엇을 확인할 때까지 만들기를 멈출지, 누구에게 어떻게 알릴지 말해 보자.</p>
+ </div>
+ <div class="worksheet" id="worksheet">
+  <h3>서윤의 카메라에 담을 순간</h3>
+  <p>첫 월급으로 카메라를 수리한 서윤이 이웃의 하루를 기록한다. 누군가를 찍기 전에는 허락을 구한다. 얼굴이 나오지 않는 장면을 상상해도 좋다.</p>
+  <label for="choice">1. 손님의 주문을 다시 확인하기 위해 내가 할 질문</label>
+  <textarea id="choice" rows="2" maxlength="120"></textarea><div class="print-note"></div>
+  <label for="handover">2. 바닥에 음료가 쏟아졌다. 함께 일하는 동료에게 할 말</label>
+  <textarea id="handover" rows="2" maxlength="120"></textarea><div class="print-note"></div>
+  <label for="after">3. 사진에 보이는 행동과 그 덕분에 달라진 일을 두 문장으로</label>
+  <textarea id="after" rows="2" maxlength="120"></textarea><div class="print-note"></div>
+  <p class="note screenonly">한 칸에 120자까지 쓸 수 있어요. 이 페이지는 입력한 내용을 전송하거나 따로 보관하지 않아요. 기록을 남기려면 인쇄할 때 PDF로 저장하세요.</p>
+  <button type="button" data-print="activity">수업 활동지만 인쇄</button>
+ </div>
+ <p class="note">자료 확인일은 2026년 12월 27일이다. 이 노트는 직업을 이해하기 위한 자료다. 실제 영업과 장비 사용에는 매장의 위생·안전교육이 필요하다. 기사와 인터뷰 원문은 인터넷에서 확인할 수 있다.</p>
+</section>
+</article>
+</main>
+<footer><div class="wrap"><a href="./index.html">← 게임으로 돌아가기</a><a href="#top">맨 위로 ↑</a></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('nav a')]
+const sections=tabs.map(a=>document.querySelector(a.hash))
+let previous=-1
+function setChapter(){
+  const pageEnd=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3
+  const index=pageEnd?sections.length-1:Math.max(0,sections.filter(s=>s.getBoundingClientRect().top<=95).length-1)
+  if(previous===index)return
+  previous=index
+  tabs.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+setChapter()
+window.addEventListener('scroll',setChapter,{passive:true})
+window.addEventListener('resize',setChapter)
+function preparePrint(){
+  for(const field of document.querySelectorAll('textarea')){
+    field.nextElementSibling.textContent=field.value
+  }
+}
+window.addEventListener('beforeprint',preparePrint)
+window.addEventListener('afterprint',()=>document.body.classList.remove('activity-only'))
+for(const button of document.querySelectorAll('[data-print]')){
+  button.addEventListener('click',()=>{
+    document.body.classList.toggle('activity-only',button.dataset.print==='activity')
+    preparePrint()
+    window.print()
+  })
+}
+</script>
+</body>
+</html>

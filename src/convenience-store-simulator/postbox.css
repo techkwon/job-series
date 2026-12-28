@@ -1,0 +1,103 @@
+/* 긴 쪽지를 열어도 우표 위치는 그대로 두고, 쪽지 아래만 늘어난다. */
+#postbox{--mail:#116959;--panel:403px;--top:max(8px,(100dvh - var(--panel))/2);--sheet:#fffaeb;--ink:#193a3b;color:var(--ink);background:var(--sheet);width:min(740px,94vw);max-width:calc(100vw - 16px);top:var(--top);margin-block:0;max-height:calc(100dvh - var(--top) - 8px);border:0;border-radius:21px;padding:24px 30px 30px;box-shadow:0 20px 76px #06172b62,0 4px #dfc9a5;overscroll-behavior:contain}
+#postbox[open]{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px 28px}
+#postbox::backdrop{background:#081d33a6;backdrop-filter:blur(8px)}
+#postbox:before{height:8px;background:repeating-linear-gradient(117deg,#158471 0 27px,#fff4d9 27px 38px,#f59b5f 38px 65px,#fff4d9 65px 76px)}
+#postbox button{font:inherit;color:inherit;border:0;width:auto;padding:0;display:grid;place-items:center;margin:0;min-width:0;min-height:44px;touch-action:manipulation}
+#postbox button:focus-visible{outline:3px solid #bd600a;outline-offset:3px}
+#postbox .post-bar,#postbox h2,#postbox .post-head{display:flex;align-items:center;gap:12px}
+#postbox .post-bar{grid-column:1/-1;border-bottom:1.5px dashed #babda6;padding-bottom:14px}
+#postbox h2{font-size:25px;font-weight:860;letter-spacing:-.05em}
+#postbox h2 svg{color:var(--mail)}
+#postbox .post-count{margin-left:auto;color:#52685f;font-size:14px;font-weight:660}
+#postbox .post-count b{display:inline-block;color:var(--mail);font-weight:840;font-size:17px;margin-left:5px}
+#postbox [data-postbox=close]{width:44px;background:transparent;color:#385450;border-radius:50%;font-size:19px}
+#postbox .post-stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-self:start}
+#postbox [data-letter]{position:relative;height:78px;border-radius:11px;color:var(--mail);background:#dceee2;box-shadow:0 2px #b8ceba}
+#postbox [data-letter]:before{position:absolute;content:'';inset:5px;border:1.5px dashed #78a68e;border-radius:7px}
+#postbox [data-letter] small{font-size:11px;font-weight:760;line-height:1;position:absolute;left:11px;top:10px}
+#postbox [data-letter] svg{font-size:23px;margin-top:6px}
+#postbox .post-sealed{background:#efeada;color:#747768;box-shadow:0 2px #dfd7c6}
+#postbox .post-sealed:before{border-color:#c3bda7}
+#postbox .post-sealed svg{font-size:20px}
+#postbox [aria-pressed=true]{color:#fff8df;background:var(--mail);box-shadow:0 3px #0d463c}
+#postbox [aria-pressed=true]:before{border-color:#aee1c6}
+#postbox [aria-pressed=true].post-sealed{background:#ffe1af;color:#723e18;box-shadow:0 3px #d79955}
+#postbox [aria-pressed=true].post-sealed:before{border-color:#bc8747}
+#postbox #post-letter{min-width:0;display:grid;border-left:1.5px dashed #babda6;padding-left:28px}
+#postbox article{display:flex;gap:18px;flex-direction:column;justify-content:center;min-width:0}
+#postbox .post-head{gap:16px}
+#postbox .post-face{display:grid;place-items:center;flex:none;width:90px;height:90px;overflow:hidden;background:linear-gradient(#a6e4d2,#fff0bd);border-radius:50%;box-shadow:0 0 0 3px white,0 3px 0 3px #e7d9be}
+#postbox .post-head small{font-size:15px;font-weight:770;color:var(--mail)}
+#postbox h3{margin:4px 0 0;font-size:26px;line-height:1.19;letter-spacing:-.04em;font-weight:870}
+#postbox .post-message{margin:0;font-size:19px;line-height:1.65;font-weight:590;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere}
+#postbox .post-locked .post-face{background:#f9e3b8;font-size:35px;color:#8b5626}
+#postbox .post-locked .post-head small{color:#8b5626}
+#postbox .post-mark{align-self:end;display:flex;align-items:center;gap:4px;color:#94714f;transform:rotate(-4deg);margin:3px 0}
+#postbox .post-mark>svg{width:55px;height:27px;opacity:.72}
+#postbox .post-mark span{display:flex;align-items:center;gap:6px;border:1.7px solid;border-radius:50px;padding:5px 11px;font-size:13px;font-weight:760}
+#postbox .post-prize{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 13px;color:#73421b;background:#ffe6b8;border-radius:10px;font-size:15px;font-weight:790}
+#postbox .post-prize svg{font-size:18px}
+@media(hover:hover){
+ #postbox button:hover{filter:brightness(.96)}
+ #postbox [data-postbox=close]:hover{background:#ece8da}
+ #postbox [data-letter]:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #postbox article{animation:post-letter-in .23s ease-out}
+ #postbox .post-mark{animation:post-ink .26s .10s ease-out both}
+ @keyframes post-ink{from{opacity:0;transform:scale(1.13) rotate(-10deg)}}
+ #postbox [data-letter]{transition:transform .18s ease-out,background-color .15s}
+ @keyframes post-letter-in{from{opacity:0;transform:translateY(5px)}}
+}
+@media(max-width:680px){
+ #postbox{--panel:447px;width:min(470px,95vw);padding:18px 17px 21px}
+ #postbox[open]{grid-template-columns:minmax(0,1fr);gap:18px}
+ #postbox .post-bar{padding-bottom:8px;gap:7px}
+ #postbox h2{font-size:21px;gap:7px}
+ #postbox .post-count{font-size:13px}
+ #postbox .post-count b{font-size:15px;margin-left:2px}
+ #postbox .post-stamps{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #postbox [data-letter]{height:55px;border-radius:8px}
+ #postbox [data-letter]:before{inset:3px;border-radius:6px}
+ #postbox [data-letter] svg{font-size:17px;margin-top:8px}
+ #postbox [data-letter] small{font-size:10px;top:7px;left:7px}
+ #postbox #post-letter{padding:5px 4px 0;border:0;min-height:229px}
+ #postbox article{gap:15px}
+ #postbox .post-head{gap:13px}
+ #postbox .post-face{width:73px;height:73px}
+ #postbox h3{font-size:22px}
+ #postbox .post-prize{font-size:14px;padding:8px}
+ #postbox .post-message{font-size:17px;line-height:1.55}
+}
+@media(max-width:365px){
+ #postbox{padding-inline:10px}
+ #postbox h2{font-size:19px}
+ #postbox .post-count{font-size:12px}
+ #postbox .post-count b{font-size:14px}
+ #postbox .post-stamps{gap:4px}
+ #postbox h3{font-size:19px}
+ #postbox .post-head small{font-size:13px}
+ #postbox .post-face{width:61px;height:61px}
+ #postbox .post-message{font-size:16px}
+ #postbox .post-prize{font-size:13px;gap:6px}
+}
+@media(max-height:535px) and (min-width:530px){
+ #postbox{--panel:297px;padding:12px 17px 15px;width:min(700px,95vw)}
+ #postbox[open]{grid-template-columns:132px minmax(0,1fr);gap:9px 17px}
+ #postbox .post-bar{padding-bottom:5px;gap:8px}
+ #postbox h2{font-size:19px}
+ #postbox .post-count b{font-size:15px}
+ #postbox .post-stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #postbox [data-letter]{height:57px}
+ #postbox [data-letter] small{font-size:10px;top:8px;left:9px}
+ #postbox [data-letter] svg{font-size:17px;margin-top:6px}
+ #postbox #post-letter{padding:0 0 0 17px;border-left:1px dashed #babda6;min-height:0}
+ #postbox .post-face{width:59px;height:59px}
+ #postbox .post-head{gap:12px}
+ #postbox .post-head small{font-size:13px}
+ #postbox h3{font-size:20px;margin-top:1px}
+ #postbox article{gap:9px}
+ #postbox .post-prize{font-size:14px;padding:6px 10px;min-height:38px}
+ #postbox .post-message{font-size:15px;line-height:1.42}
+}

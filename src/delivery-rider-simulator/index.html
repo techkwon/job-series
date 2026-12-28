@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="art/techkwon.jpg">
+<meta name="theme-color" content="#182940">
+<meta name="description" content="소라의 생일까지 한 달. 배달 콜을 고르고, 길을 찾아 달리며, 손님의 요청을 살피고 선물을 준비하는 한국어 3D 직업 체험 게임입니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="배달 라이더 체험 · 테크권 직업 체험 2탄">
+<meta property="og:description" content="소라의 생일까지 한 달. 안전하게 한 건씩 배달하고 두 사람의 추억을 선물하세요.">
+<meta property="og:url" content="https://techkwon.github.io/delivery-rider-simulator/">
+<meta property="og:image" content="https://techkwon.github.io/delivery-rider-simulator/design/cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://techkwon.github.io/delivery-rider-simulator/">
+<title>배달 라이더 체험 · 테크권 직업 체험 02</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="career.css">
+</head>
+<body>
+<canvas id="world" aria-label="3D 배달 라이더 체험"></canvas>
+<section id="lobby" hidden aria-label="게임 시작 화면">
+  <div class="front">
+    <div class="wordmark">
+      <div class="series">테크권 직업 체험 <b>2탄</b></div>
+      <h1>배달 <span>라이더</span><strong>체험</strong></h1>
+      <svg viewBox="0 0 320 73" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 50h85q21 0 21-16v-3q0-15 19-15h62q18 0 18 14t19 14h30" stroke="#77f1cf" stroke-width="5" stroke-dasharray="9 12"/>
+        <circle cx="12" cy="50" r="8" fill="#77f1cf"/>
+        <path d="M269 32h46v12h-46zm4 12v21h38V44m-19 21V32c-2-21-28-17-16-5 4 4 10 5 16 5 19 0 23-17 10-14-5 1-9 6-10 14" stroke="#ffcf7e" stroke-width="4.5"/>
+      </svg>
+    </div>
+    <p class="promise">소라의 생일까지 한 달, 첫 배달을 시작한다.</p>
+    <div id="choices"></div>
+  </div>
+  <div class="links"><button id="how">게임 방법</button><a href="guide.html" target="_blank" rel="noopener">직업 노트 ↗</a><button id="music">주제곡 듣기</button></div>
+  <div id="storage" role="status" hidden></div>
+</section>
+<button id="pause" class="glass" aria-label="일시정지 및 메뉴" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><span>메뉴</span></button>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<section id="cinema" hidden aria-label="이야기">
+  <div id="chapter"></div>
+  <button id="skip" class="glass">건너뛰기 <span>▶▏</span></button>
+  <div id="dialog">
+    <b id="speaker"></b>
+    <div id="line" aria-live="polite"></div>
+    <div id="story-actions"></div>
+  </div>
+</section>
+<section id="hud" hidden aria-label="주행">
+  <div id="nav">
+    <i id="maneuver" aria-hidden="true"></i>
+    <div></div><b></b>
+    <footer><small></small><em></em></footer>
+    <span class="progress"></span>
+  </div>
+  <canvas id="map" width="320" height="320" aria-label="남색은 현재 위치, 주황은 목적지"></canvas>
+  <div id="incoming" hidden></div>
+  <div id="traffic" hidden></div>
+  <div id="hint" role="status"></div>
+  <div id="controls">
+    <button data-k="left" aria-label="좌회전" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20v-7a5 5 0 0 0-5-5H4m5.5-5L4 8l5.5 5"/></svg></button>
+    <button data-k="right" aria-label="우회전" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-7a5 5 0 0 1 5-5h9m-5.5-5L20 8l-5.5 5"/></svg></button>
+    <i></i><button data-k="slow" aria-pressed="false" aria-keyshortcuts="C">서행</button>
+    <button data-k="down" aria-keyshortcuts="ArrowDown S Space">정지</button><button data-k="up" aria-keyshortcuts="ArrowUp W">출발</button>
+  </div>
+</section>
+<main id="phone" hidden aria-label="민재의 휴대폰">
+  <div class="screen">
+    <div class="status"><time>17:30</time><i></i>
+      <svg width="54" height="16" viewBox="0 0 54 16" aria-hidden="true"><path fill="currentColor" d="M1 13V10H4V13ZM6 13V7H9V13ZM11 13V5H14V13ZM16 13V2H19V13Z"/><g stroke="currentColor" fill="none" stroke-width="1.5"><rect x="26" y="3" width="22" height="10" rx="3"/><path d="M51 6v4"/></g><rect fill="currentColor" x="28" y="5" width="16" height="6" rx="1.5"/></svg>
+    </div>
+    <div id="app"></div>
+    <button id="moreApp" hidden aria-label="가려진 항목 더 보기">더 보기 ↓</button><div class="homebar"></div>
+  </div>
+</main>
+<section id="packing" hidden>
+  <header><h2>배달함 정리</h2><button data-pack="close">주문으로</button></header>
+  <div class="request"><strong>손님 요청</strong><span></span></div>
+  <footer><b>0 / 3</b><div><p role="status"></p><small></small></div><button data-pack="done">배달함 닫기</button></footer>
+</section>
+<div id="award" role="status" hidden></div>
+<div id="notice" role="status" hidden></div>
+<button id="sound" class="glass" hidden>소리</button>
+<button id="intro" aria-label="테크권 presents 건너뛰기">
+  <span><img src="art/techkwon.jpg" alt="">테크권<small>presents</small></span><em>건너뛰기　›</em>
+</button>
+<div id="flash"></div>
+<section id="bootIssue" hidden role="alert">
+  <div>
+    <h1>배달 준비를 마치지 못했어요</h1>
+    <p>최신 Chrome 또는 Safari에서 그래픽 가속과 WebGL 2를 사용할 수 있는지 확인해 주세요.</p>
+    <button onclick="location.reload()">다시 열기</button>
+    <a href="guide.html" target="_blank" rel="noopener">직업 노트 읽기 ↗</a>
+  </div>
+</section>
+<script>
+  const worldCanvas=document.getElementById('world')
+  function graphicsIssue(){
+    document.getElementById('bootIssue').hidden=false
+  }
+  worldCanvas.addEventListener('webglcontextcreationerror',graphicsIssue)
+  worldCanvas.addEventListener('webglcontextlost',e=>{
+    e.preventDefault()
+    document.querySelector('#bootIssue h1').textContent='그래픽 연결이 끊어졌어요'
+    document.querySelector('#bootIssue p').textContent='게임을 다시 열고 시작 화면에서 저장된 근무를 이어갈 수 있어요.'
+    graphicsIssue()
+  })
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

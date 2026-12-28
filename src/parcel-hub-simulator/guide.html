@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203144">
+<title>별빛 물류센터 · 택배 상하차 | 테크권 직업 노트 03</title>
+<link rel="icon" href="art/techkwon.jpg">
+<style>
+@font-face{font-family:P;src:url(vendor/PretendardVariable.woff2) format("woff2");font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#182f42;--sub:#52616a;--mint:#006e61;--rule:#d7dedb;--accent:#ffca71;--paper:#fffcf6;scroll-padding-top:85px}
+body{margin:0;color:var(--ink);background:var(--paper);font:490 18px/1.78 P,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #d7771a;outline-offset:4px}
+h1,h2,h3,p,table,ol,ul,figure{margin:0}
+h1,h2,h3{line-height:1.32;letter-spacing:-.045em;text-wrap:balance}
+p+p{margin-top:.7em}
+b,strong{font-weight:820}
+.wrap{max-width:1160px;padding-inline:40px;margin:auto}
+header{background:#465471;color:white}
+.mast{background:#1d3043}
+.mast .wrap,.brand,.actions,.links,.navlinks,.mast a,footer .wrap{display:flex;align-items:center}
+.mast .wrap,footer .wrap{justify-content:space-between;gap:18px}
+.mast .wrap{min-height:72px}
+.brand{font-size:17px;font-weight:820;gap:11px}
+.brand img{width:34px;height:34px;border-radius:9px;image-rendering:pixelated}
+.brand span{color:var(--accent)}
+.actions{gap:18px;font-size:15px;font-weight:780}
+.actions button,.actions a{min-height:42px}
+.actions button{background:transparent;border:none;color:#e7f5f4;padding:0 5px}
+.actions a{padding:0 16px;background:var(--accent);color:var(--ink);border-radius:10px;text-decoration:none}
+.banner{display:grid;grid-template-columns:1fr 53%;align-items:center}
+.banner div{padding:36px 0;z-index:1}
+.banner .kicker{font-size:16px;color:#ffe0a8;letter-spacing:.015em}
+h1{font-size:clamp(36px,4.65vw,59px);font-weight:930;margin:5px 0 13px}
+.banner p{font-size:19px;color:#f9f7ef;line-height:1.55;max-width:365px}
+.banner img{display:block;width:100%;align-self:end}
+nav{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--rule);background:#fffefbf7;backdrop-filter:blur(14px)}
+.navlinks{gap:clamp(22px,4vw,60px);justify-content:center}
+.navlinks a{font-size:17px;font-weight:800;text-decoration:none;color:#445966;padding:17px 2px 13px;border-bottom:4px solid transparent;white-space:nowrap}
+.navlinks a:hover,.navlinks [aria-current]{color:var(--mint);border-color:var(--mint)}
+.navlinks span{font-size:13px;letter-spacing:.02em;margin-right:7px;color:#795320}
+main.wrap{display:grid;grid-template-columns:203px minmax(0,1fr);gap:52px;padding-block:48px 70px}
+aside{align-self:start;position:sticky;top:94px;max-height:calc(100dvh - 114px);overflow:auto;display:grid;gap:10px;font-size:15px;line-height:1.48}
+aside b{font-size:14px;color:var(--mint);margin-top:12px}
+aside b:first-child{margin:0}
+aside a{color:#46606c;font-weight:640;text-decoration:none}
+aside a:hover{text-decoration:underline}
+aside .date{font-size:13px;color:var(--sub);padding-top:18px;border-top:1px solid var(--rule);margin-top:14px}
+article{max-width:792px;min-width:0}
+article>section+section{border-top:2px solid #88b4aa;padding-top:34px;margin-top:62px}
+section h2{font-size:clamp(26px,3vw,34px);font-weight:900;margin:4px 0 19px}
+.kicker{font-size:15px;font-weight:850;color:var(--mint);letter-spacing:.01em}
+h3{font-size:23px;font-weight:830;margin:32px 0 12px}
+.sources{display:flex;gap:6px 17px;flex-wrap:wrap;font-size:14px;font-weight:650;margin:10px 0 0;line-height:1.6}
+.sources a::after{content:" ↗";display:inline-block;margin-left:4px}
+table{margin:22px 0;border-collapse:collapse;font-size:16px;line-height:1.55;width:100%;table-layout:fixed}
+th,td{vertical-align:top;border-bottom:1px solid #d9dedb;text-align:left;padding:13px 15px}
+th{background:#e2f1eb;color:#0e5851;font-weight:820}
+thead th:first-child{width:19%}
+tbody th{font-weight:760;background:#edf4ee}
+.glossary{font-size:16px;color:#405863}
+.steps,.cases,.safety{list-style:none;padding:0}
+.steps{padding-left:14px}
+.steps li{position:relative;padding:0 0 18px 30px;border-left:2px solid #b2d3c9}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps li:before{content:attr(data-n);position:absolute;left:-16px;top:0;color:white;font-size:15px;font-weight:850;background:var(--mint);width:30px;line-height:30px;text-align:center;border-radius:50%}
+.steps h3{margin:0 0 3px;font-size:20px;line-height:1.45}
+.steps p{font-size:17px}
+@media screen{.sources+p{margin-top:19px}}
+.callout{margin-top:24px;background:#fff0d7;border-left:4px solid #d79844;padding:16px 22px;font-size:17px}
+.callout b{display:block;color:#805121}
+.cases{margin-top:20px;counter-reset:cases}
+.cases li{counter-increment:cases;position:relative;padding:25px 0 25px 52px;border-bottom:1px solid var(--rule)}
+.cases li:last-child{padding-bottom:0;border:0}
+.cases li:before{content:counter(cases,decimal-leading-zero);position:absolute;top:24px;left:0;color:var(--mint);font-size:22px;font-weight:890;line-height:1.35;letter-spacing:-.04em}
+.cases h3{margin:0 0 9px;font-size:22px}
+.cases p{font-size:17px}
+.safety{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;font-size:16px}
+.safety li{background:#ebf4f0;padding:16px 19px;border-radius:12px}
+.safety b{display:block;color:#145c56;font-size:18px}
+.questions{padding-left:26px;font-size:17px}
+.questions li{padding-left:5px;margin:8px 0}
+.questions li::marker{font-weight:800;color:var(--mint)}
+.pair{margin-top:20px;background:#f1f4f2;padding:18px 20px;border-radius:12px}
+.pair h3{margin:0 0 8px;font-size:21px}
+.pair p{font-size:17px}
+.worksheet{border:1px solid #adbfbb;border-radius:14px;padding:22px;margin-top:24px;background:white}
+.worksheet h3{margin:0 0 10px}
+.worksheet label{display:block;margin:16px 0 6px;font-weight:760;font-size:16px}
+textarea{padding:10px 12px;resize:vertical;width:100%;font:inherit;background:#fffcf7;line-height:1.5;color:inherit;border-radius:8px;border:1px solid #a5b5b7;display:block}
+.print-note{display:none;white-space:normal}
+.note{font-size:15px;color:var(--sub);margin-top:16px}
+.worksheet button{border:0;border-radius:9px;color:white;font-weight:780;margin-top:15px;background:var(--mint);padding:11px 16px;font-size:16px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-block:24px;font-size:15px}
+footer a{font-weight:760}
+.print-head{display:none}
+@media screen and (max-width:960px){
+ .wrap{padding-inline:26px}aside{display:none}main.wrap{display:block;padding-block:35px 45px}article{margin:auto}
+ .banner{grid-template-columns:1fr 49%}
+ .banner div{padding:25px 0}.banner p{font-size:17px}
+}
+@media screen and (max-width:680px){
+ body{font-size:17px;line-height:1.7}
+ .wrap{padding-inline:19px}
+ .mast .wrap{min-height:60px;gap:8px}
+ .brand{font-size:15px;gap:6px}.brand img{width:26px;height:26px}
+ .actions{gap:6px;font-size:13px}.actions a{padding:0 10px;min-height:36px}.actions button{font-size:13px}
+ .banner{display:block;text-align:center}.banner div{padding:22px 0 0}
+ .banner img{width:min(100%,356px);margin:0 auto}
+ .banner .kicker{font-size:14px}h1{font-size:clamp(31px,9.3vw,40px);margin:2px 0 8px}
+ .banner p{font-size:16px;max-width:320px;margin:auto}
+ .navlinks{gap:0;justify-content:space-between;padding-inline:14px}
+ .navlinks a{font-size:clamp(13px,3.75vw,16px);padding:14px 1px 10px}
+ .navlinks span{display:none}
+ main.wrap{padding-top:28px}
+ section h2{margin:2px 0 14px}section h3{font-size:21px}
+ article>section+section{margin-top:42px;padding-top:25px}
+ table,tbody,tr,th,td{display:block}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tbody th{padding:7px 10px;background:#dfefe8}
+ tbody td{padding:8px 6px;display:grid;grid-template-columns:75px 1fr;gap:10px}
+ tbody td:before{content:attr(data-label);font-size:14px;font-weight:750;color:#78532c}
+ .cases li{padding:19px 0}.cases li:before{font-size:19px;top:19px}
+ .cases h3{padding-left:34px;font-size:20px;margin-bottom:10px}
+ .steps p,.cases p,.questions,.pair p,.callout{font-size:16px}
+ .steps li{padding-left:23px}.steps h3{font-size:18px}
+ .callout,.pair,.worksheet{padding:15px}.safety{grid-template-columns:1fr}
+ .sources{font-size:14px}.questions{padding-left:19px}
+ .questions li{padding-left:2px}
+ footer .wrap{font-size:14px}.note{font-size:14px}
+}
+@media screen and (max-width:365px){.mast .wrap{padding-inline:12px}.brand img{display:none}.navlinks{padding-inline:10px}.navlinks a{font-size:13px}}
+@page{size:A4;margin:15mm 15mm 14mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html{scroll-padding:0}body{background:white;color:#15242c;font-size:10.8pt;line-height:1.5;letter-spacing:-.022em}
+ header,nav,footer,aside,.screenonly,textarea,button{display:none!important}
+ main.wrap{display:block;padding:0;max-width:none}article{max-width:none}
+ article>section+section{break-before:page;padding-top:0;margin:0;border:0}
+ body.activity-only article>section:not(#activity){display:none}body.activity-only #activity{break-before:auto}
+ .print-head{display:flex;justify-content:space-between;border-bottom:1.5pt solid #005448;color:#194438;padding-bottom:6pt;font-size:10pt;font-weight:760;margin-bottom:12pt}
+ section h2{margin:0 0 9pt;font-size:20pt}h3{margin:14pt 0 5pt;font-size:14pt}
+ p+p{margin-top:4pt}.sources{font-size:8.7pt;margin-top:4pt;line-height:1.4;gap:2pt 10pt}
+ a{color:#34585b;text-decoration:none}.sources a:after{display:none}
+ .kicker{display:none}
+ .steps p,.glossary,.questions,.pair p,.callout,.worksheet label,.safety{font-size:10.5pt}
+ .steps li{padding-left:20pt;padding-bottom:8pt}.steps li:before{width:18pt;line-height:18pt;left:-10pt;font-size:10pt}
+ .steps h3{font-size:12pt}
+ table{font-size:10pt;margin:10pt 0;line-height:1.45}th,td{padding:6pt 8pt}
+ .callout,.pair,.worksheet{margin-top:10pt;padding:9pt 12pt}
+ .cases{margin-top:4pt}.cases li{padding:5.8pt 0 5.8pt 26pt;break-inside:avoid}
+ .cases li:before{font-size:12pt;top:5.8pt}.cases h3{font-size:12.5pt;margin-bottom:4pt}.cases p{font-size:10pt;line-height:1.39}
+ .safety{gap:7pt;margin-top:6pt}.safety li{padding:7pt 9pt}.safety b{font-size:11pt}
+ .questions li{margin:4pt 0}.pair h3,.worksheet h3{font-size:13pt;margin:0 0 5pt}
+ .note{font-size:9pt;margin-top:8pt}
+ .print-note{display:block;white-space:normal;min-height:38pt;border-bottom:1px dotted #829390;break-inside:avoid}
+ .worksheet label{margin:7pt 0 3pt}
+ .worksheet{background:white;border-radius:0}
+ h2,h3,label{break-after:avoid}p,tr,.pair,.safety li{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="mast"><div class="wrap">
+   <div class="brand"><img src="art/techkwon.jpg" width="34" height="34" alt="">테크권 직업 노트 <span>03</span></div>
+   <div class="actions"><button type="button" data-print="all">전체 인쇄</button><a href="./index.html">게임 열기　→</a></div>
+ </div></div>
+ <div class="wrap banner">
+   <div><b class="kicker">별빛 물류센터</b><h1>택배 상하차의 하루</h1><p>집 앞 가게에서 주문한 책이 왜 밤사이<br>다른 도시까지 다녀왔을까?</p></div>
+   <img src="design/worker-carry.png" width="1560" height="830" style="height:auto" alt="안전모와 장갑을 착용한 세 동료가 함께 상자를 옮기는 게임 장면">
+ </div>
+</header>
+<nav aria-label="직업 노트 목차"><div class="wrap navlinks">
+ <a href="#work" aria-current="location"><span>01</span>하는 일</a>
+ <a href="#cases"><span>02</span>현장 이야기</a>
+ <a href="#people"><span>03</span>사람과 안전</a>
+ <a href="#activity"><span>04</span>수업 활동</a>
+</div></nav>
+<main class="wrap">
+<aside aria-label="세부 목차">
+ <b>실제 업무</b>
+ <a href="#work">두 현장의 차이</a>
+ <a href="#flow">하차부터 다음 인계까지</a>
+ <b>기사 속 여덟 장면</b>
+ <a href="#case1">01–02　명절과 교대</a>
+ <a href="#case3">03–04　오분류와 동선</a>
+ <a href="#case5">05–06　식사와 한파</a>
+ <a href="#case7">07–08　폭염과 자동화</a>
+ <b>사람과 안전</b>
+ <a href="#people">보람과 어려움</a>
+ <a href="#automation">자동화와 재확인</a>
+ <a href="#safety">함께 지킬 안전</a>
+ <b>수업 활동</b>
+ <a href="#activity">게임과 연결하기</a>
+ <a href="#practice">두 사람의 인계 연습</a>
+ <a href="#worksheet">나의 직업 노트</a>
+ <div class="date">자료 확인　2026. 12. 27.<br>인터넷에 연결하면 기사와<br>공식 자료를 열 수 있어요.</div>
+</aside>
+<article>
+
+<section id="work" aria-labelledby="w-title">
+ <div class="print-head"><span>테크권 직업 노트 03　·　별빛 물류센터 택배 상하차</span><span>01　하는 일</span></div>
+ <b class="kicker">01　하는 일</b>
+ <h2 id="w-title">같은 상자를 다루는 두 가지 일</h2>
+ <p>우리 동네 책이 다른 도시까지 갔다고 해서 꼭 길을 잘못 든 것은 아니다. 여러 동네의 상자를 한곳에 모은 뒤 목적지별로 나누면 멀리 돌아가는 것처럼 보일 수 있다. 그 갈림길을 <strong>허브 터미널</strong>이라고 부른다.</p>
+ <div class="sources"><a href="https://cjnews.cj.net/?p=7015" target="_blank" rel="noopener noreferrer">물류사 직원들이 설명한 허브 경유와 운송장</a></div>
+ <p>별빛 물류센터에서는 쌍둥이 선생님께 보낼 우비 두 벌이 한 상자에 담긴다. 창고에서는 두 벌이 다 들어갔는지 확인한다. 허브에 도착하면 그 상자가 달빛 돌봄교실로 가는 차를 타야 한다.</p>
+ <table aria-label="풀필먼트 센터와 허브 터미널 비교">
+  <thead><tr><th scope="col">확인할 점</th><th scope="col">주문을 준비하는 풀필먼트 센터</th><th scope="col">택배를 나누는 허브 터미널</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">무엇이 오나?</th><td data-label="주문 준비">판매할 상품과 주문 정보</td><td data-label="택배 분류">여러 곳에서 출발한 택배 상자</td></tr>
+   <tr><th scope="row">무슨 일을 하나?</th><td data-label="주문 준비">입고한 상품을 확인하고 보관한다. 주문이 들어오면 상품을 찾아 포장하고 내보낸다.</td><td data-label="택배 분류">짐을 내리고 운송장을 읽는다. 지역별로 나눠 행선지에 맞는 차량에 싣는다.</td></tr>
+   <tr><th scope="row">무엇을 보나?</th><td data-label="주문 준비">상품 바코드와 보관 위치, 색·크기·수량</td><td data-label="택배 분류">운송장 번호와 목적지 코드, 통로와 차량 정보</td></tr>
+   <tr><th scope="row">실수를 찾았다면?</th><td data-label="주문 준비">우비가 한 벌뿐이면 포장 전에 한 벌을 더 찾아온다.</td><td data-label="택배 분류">달빛행 짐이 노을행 통로에 왔다면 싣기 전에 목적지를 다시 확인한다.</td></tr>
+  </tbody>
+ </table>
+ <p class="glossary"><strong>집품</strong>은 주문한 물건을 보관 장소에서 꺼내는 일이다. <strong>집화</strong>는 여러 발송처에서 보낼 택배를 모으는 일이다. <strong>간선차</strong>는 터미널 사이를 잇는 차다. 한 건물에 주문 준비와 분류 시설이 함께 있는 곳도 있다.</p>
+ <div class="sources"><a href="https://www.cjlogistics.com/ko/newsroom/latest/LT_00000380" target="_blank" rel="noopener noreferrer">입고·검수·집품·포장 용어, 2024</a><a href="https://www.cjlogistics.com/ko/newsroom/latest/LT_00000286" target="_blank" rel="noopener noreferrer">곤지암에서 두 기능을 연결한 사례, 2022</a></div>
+ <h3 id="flow">하차부터 다음 인계까지</h3>
+ <ol class="steps">
+  <li data-n="1"><h3>먼저 온 동료에게 인계받기</h3><p>어느 차가 들어오고 어느 쪽에 짐이 밀렸는지 살핀다. 이전 근무자가 따로 둔 짐이 있다면 왜 뺐는지 묻는다. 안전한 통로와 도움을 요청할 사람도 확인한다.</p></li>
+  <li data-n="2"><h3>하차하고 운송장 읽기</h3><p>트럭에서 짐을 내리는 일이 하차다. 스캔하면 상자를 배송 기록과 연결할 수 있다. 겉면이 젖거나 모서리가 찌그러지지 않았는지는 따로 살핀다.</p></li>
+  <li data-n="3"><h3>지역별로 나누고 다시 확인하기</h3><p>자동 분류기가 읽지 못한 상자나 모양이 일정하지 않은 짐은 별도의 확인이 필요할 수 있다.</p>
+   <div class="sources"><a href="https://www.dailylog.co.kr/news/articleView.html?idxno=33" target="_blank" rel="noopener noreferrer">데일리로그 · 대전 터미널의 자동·수동 분류, 2010</a></div></li>
+  <li data-n="4"><h3>차에 싣고 다음 사람에게 넘기기</h3><p>행선지를 대조하고 짐이 쏠리거나 떨어지지 않게 싣는 일이 상차다. 지역에 도착한 상자는 배송기사가 방문 순서를 생각해 자기 차에 다시 싣는다.</p>
+   <div class="sources"><a href="https://www.kunews.ac.kr/news/articleView.html?idxno=32689" target="_blank" rel="noopener noreferrer">고대신문 · 배송기사 동행 취재, 2021</a></div></li>
+ </ol>
+ <div class="callout"><b>다음 동료에게 뭐라고 말할까?</b>“강변행 상자 한 개는 겉면이 젖어서 확인을 요청했어요. 아직 차에는 싣지 않았어요.” 어느 짐인지, 왜 멈췄는지, 무엇이 남았는지가 들린다.</div>
+</section>
+
+<section id="cases" aria-labelledby="c-title">
+ <div class="print-head"><span>테크권 직업 노트 03　·　별빛 물류센터 택배 상하차</span><span>02　현장 이야기</span></div>
+ <b class="kicker">02　현장 이야기</b>
+ <h2 id="c-title">기사에 담긴 여덟 장면</h2>
+ <p>기자가 직접 나른 상자와 일한 사람들이 기억하는 장면들이다. 그날의 근무 조건은 센터와 시기에 따라 다를 수 있다.</p>
+ <ol class="cases">
+  <li id="case1"><h3>다 내린 줄 알았는데 밥솥이 나왔다</h3>
+   <p>설을 앞두고 하차를 돕던 기자가 앞쪽 짐을 치우자 밥솥 상자가 수백 개 더 보였다. 한 대를 비우고 곧바로 다음 차가 들어오기도 했다. 처음 보인 상자 몇 개만으로 근무가 언제 끝날지 짐작하기 힘들었다.</p>
+   <div class="sources"><a href="https://ichannela.com/news/detail/000000079814.do" target="_blank" rel="noopener noreferrer">채널A · 설 대목 야간 상하차 체험, 2018년 2월</a></div></li>
+  <li id="case2"><h3>트럭이 떠났는데 오히려 바빠졌다</h3>
+   <p>군포 허브에서는 차가 바뀌는 동안에도 분류 설비가 계속 짐을 보냈다. 현장에서 일한 기자는 상자가 찢어지고 유제품이 터지는 일도 봤다. 회사는 인력 확보의 어려움을 설명하고 안전교육을 강조하겠다고 답했다.</p>
+   <div class="sources"><a href="https://bizhankook.com/articles/15058.html" target="_blank" rel="noopener noreferrer">비즈한국 · 군포 허브 일용직 체험과 회사 답변, 2018년 3월</a></div></li>
+  <li id="case3"><h3>배달하러 갈 상자가 다시 큰 트럭을 탔다</h3>
+   <p>여러 대리점에서 6년간 상하차를 한 이종철 작가는 잘못 온 상자를 찾아 간선차로 돌려보내던 일을 기억했다. 분류 실수 한 번에 다른 지역의 누군가가 그 짐을 또 옮겨야 했다.</p>
+   <div class="sources"><a href="https://byline.network/2019/10/10-82/" target="_blank" rel="noopener noreferrer">바이라인네트워크 · 이종철 작가 인터뷰, 2019.10.10 · 접속 제한 가능</a></div></li>
+  <li id="case4"><h3>옆 구역 짐 한 개를 골라내는 눈</h3>
+   <p>서울에서 일한 10년 차 배송기사는 자동 분류기와 보조 인력 덕분에 자기 구역과 이웃 구역의 짐을 구별하는 데 집중할 수 있었다. 아침에는 차에 싣는 순서를 정했다. 오후에 차 문을 열어 물건을 바로 찾기 위해서다.</p>
+   <div class="sources"><a href="https://www.kunews.ac.kr/news/articleView.html?idxno=32689" target="_blank" rel="noopener noreferrer">고대신문 · 터미널에서 동네까지 배송기사의 하루, 2021년 5월</a></div></li>
+  <li id="case5"><h3>밥을 먹고 다시 일어났더니</h3>
+   <p>지역 터미널에서 일해 본 정책기자는 상자를 나누고 차량의 빈틈에 맞춰 싣기를 반복했다. 자정에 식사하며 허리를 펴고 몸을 풀어도 통증이 남았다. 다음부터 자기 택배가 늦으면 조금 더 기다려 보겠다고 썼다.</p>
+   <div class="sources"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148883240" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑 · 명절 전 분류작업 체험, 2021년 2월</a></div></li>
+  <li id="case6"><h3>정수기 물도 언 아침</h3>
+   <p>서울 동남권 물류센터의 정수기 물이 얼었다. 한 작업자는 설을 앞두고 과일과 선물 상자가 늘었다고 말했다. 다른 작업자는 가족들이 활동할 때 자고 밤에 일하는 어려움을 이야기했다.</p>
+   <div class="sources"><a href="https://www.donga.com/news/amp/all/20240123/123184892/1" target="_blank" rel="noopener noreferrer">뉴스1·동아일보 · 한파 속 물류센터, 2024년 1월</a></div></li>
+  <li id="case7"><h3>해가 뜨기 전에도 더웠다</h3>
+   <p>대전에서 이른 아침 근무자가 쓰러져 병원으로 옮겨졌다. 동료는 화물칸의 열기를 언급했고, 당시 당국은 경위를 확인 중이었다. 별도로 2026년 파주에서 고용노동부는 밤에도 실제로 쉬고 체온을 낮출 수 있는지 점검했다.</p>
+   <div class="sources"><a href="https://www.yna.co.kr/view/AKR20240808152851063" target="_blank" rel="noopener noreferrer">연합뉴스 · 대전 이송 보도, 2024년 8월</a><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19730" target="_blank" rel="noopener noreferrer">고용노동부 · 파주 야간 점검, 2026년 7월</a></div></li>
+  <li id="case8"><h3>소포를 쏟는 기계 옆에 사람도 있었다</h3>
+   <p>물류신문이 찾은 중부권 우편물 물류센터에서는 기계가 운송용기를 뒤집어 소포를 공급했다. 같은 현장에서 사람이 직접 소포를 공급하는 작업도 이어졌다. 자동화 뒤에도 어떤 일이 남았는지 눈여겨보자.</p>
+   <div class="sources"><a href="https://www.klnews.co.kr/news/articleView.html?idxno=315641" target="_blank" rel="noopener noreferrer">물류신문 · 우편 물류센터와 택배 허브 야간 견학, 2025년 2월</a></div></li>
+ </ol>
+</section>
+
+<section id="people" aria-labelledby="p-title">
+ <div class="print-head"><span>테크권 직업 노트 03　·　별빛 물류센터 택배 상하차</span><span>03　사람과 안전</span></div>
+ <b class="kicker">03　사람과 안전</b>
+ <h2 id="p-title">잘 맞는 순간과 힘겨운 순간</h2>
+ <p>이종철 작가는 오전에 상하차를 하고 남은 시간에 그림을 그리려 했다. 몸을 움직이는 일이 잘 맞던 때도 있었고, 손목이 아파 일터를 옮긴 적도 있었다.</p>
+ <div class="sources"><a href="https://byline.network/2019/10/10-82/" target="_blank" rel="noopener noreferrer">바이라인네트워크 · 그림과 상하차 일을 병행한 경험, 2019</a></div>
+ <table aria-label="직업의 장점과 부담">
+  <thead><tr><th scope="col">관점</th><th scope="col">얻는 보람</th><th scope="col">함께 살필 부담</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">판단</th><td data-label="보람">잘못 온 상자 하나를 찾으면 다른 동료의 수고를 덜 수 있다.</td><td data-label="부담">짐이 몰릴 때에도 운송장과 행선지를 놓치지 않도록 집중해야 한다.</td></tr>
+   <tr><th scope="row">협력</th><td data-label="보람">정확히 짐을 실은 차가 떠나는 모습을 팀이 함께 본다.</td><td data-label="부담">앞뒤 공정의 속도가 다르면 한쪽에 일감이 쌓인다.</td></tr>
+   <tr><th scope="row">몸과 시간</th><td data-label="보람">움직이는 일이 적성에 맞거나 근무 외 시간에 다른 활동을 할 수 있다.</td><td data-label="부담">반복 작업은 손목과 허리에 부담이 되고, 야간 근무는 가족 일정에 영향을 준다.</td></tr>
+  </tbody>
+ </table>
+ <p>누가 분류를 맡는지도 중요하다. 배송기사의 아침 분류 작업이 길어지면 출발도 늦어질 수 있다. 국토교통부가 발표한 2026년 설 특별관리 계획에서 상하차·분류에 추가로 투입할 인력은 전국 약 2,500명이었다. 명절 기간에 한정된 계획이다.</p>
+ <div class="sources"><a href="https://www.kli.re.kr/kli/prdclView.es?mid=a10103010000&amp;pblct_sn=9804" target="_blank" rel="noopener noreferrer">한국노동연구원 · 노동리뷰 2023년 1월호, 박종식, 51쪽부터</a><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148958975" target="_blank" rel="noopener noreferrer">국토교통부 · 설 택배 특별관리, 2026</a></div>
+ <h3 id="automation">기계가 경고하면 누가 다시 확인할까?</h3>
+ <p>대전의 한 허브가 2022년에 시험한 장치는 운송장과 차량 정보를 비교했다. 중구행 짐이 마포행 차 앞에 오면 경고를 띄우는 방식이다. 두 지역은 회사가 기능을 설명하려고 든 예다. 곤지암에는 모양이 제각각인 짐을 모은 적재함을 옮기는 로봇이 들어왔다.</p>
+ <div class="sources"><a href="https://cjlogistics.com/ko/newsroom/news/NR_00000942" target="_blank" rel="noopener noreferrer">물류사의 운반 로봇과 오분류 경고 시험, 2022</a><a href="https://www.yna.co.kr/view/AKR20220504139800003" target="_blank" rel="noopener noreferrer">연합뉴스 · 도입한 설비와 시험 중인 설비, 2022</a></div>
+ <p>대전의 다른 허브는 2024년 개장 때 한 통로에 물량이 몰리면 짐을 나누고 파손 위험이 큰 짐은 따로 분류하는 설비를 소개했다. 센터마다 장비가 다르다. 경고가 뜰 때 어떤 정보를 다시 보고 누구에게 알릴지도 정해 두어야 한다.</p>
+ <div class="sources"><a href="https://news.koreanair.com/?p=22719" target="_blank" rel="noopener noreferrer">한진 · 대전 스마트 메가 허브 개장 자료, 2024</a></div>
+ <h3 id="safety">쉬고, 멈추고, 도움을 청할 수 있는 현장</h3>
+ <ul class="safety">
+  <li><b>무게만 보면 충분할까?</b>몇 번, 얼마나 멀리, 얼마나 빨리 옮기는지도 중요하다. 사업주는 작업 조건에 맞게 휴식 시간을 배분해야 한다. 다루기 힘든 짐에는 보조도구도 필요하다.
+   <div class="sources"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029039601" target="_blank" rel="noopener noreferrer">산업안전보건기준에 관한 규칙 제663~666조</a></div></li>
+  <li><b>벨트에 상자가 걸렸다면</b>손을 넣어 빼려 하지 않는다. 위험하면 작업을 멈추고 주변과 담당자에게 알린다. 정비 중 설비가 갑자기 켜지지 않도록 하는 절차도 필요하다.
+   <div class="sources"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1016700369" target="_blank" rel="noopener noreferrer">컨베이어 안전조치 제191~195조</a><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=13908" target="_blank" rel="noopener noreferrer">고용노동부 · 설비 점검</a></div></li>
+  <li><b>보행로와 차량 동선</b>통로에 짐이 쌓이면 사람이 차가 오가는 곳으로 밀릴 수 있다. 움직이는 차 근처로 떨어진 상자를 주우러 뛰어들지 않는다.
+   <div class="sources"><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=13908" target="_blank" rel="noopener noreferrer">고용노동부 · 물류 현장의 차량과 통행로 관리</a></div></li>
+  <li><b>누군가 쉬려면</b>물과 냉방시설이 있어도 교대할 사람이 없으면 쉬기 어렵다. 물량이 몰릴 때도 멈추고 동료에게 도움을 청할 수 있는지 살핀다.
+   <div class="sources"><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19730" target="_blank" rel="noopener noreferrer">고용노동부 · 야간 휴식과 작업 환경 점검</a></div></li>
+ </ul>
+</section>
+
+<section id="activity" aria-labelledby="a-title">
+ <div class="print-head"><span>테크권 직업 노트 03　·　별빛 물류센터 택배 상하차</span><span>수업 활동지</span></div>
+ <b class="kicker">04　수업 활동</b>
+ <h2 id="a-title">상자가 도착하기까지 누가 무엇을 했을까?</h2>
+ <p>별빛 물류센터와 강변·달빛·노을은 가상의 장소다. 게임은 여러 사람의 일을 한 번에 경험하도록 만들었다. 통로 색상과 칸 수, 시간과 보상은 체험을 위한 설정이다. 실제 안전교육과 임금 기준은 현장에서 별도로 확인한다.</p>
+ <div class="callout"><b>기억에 남는 장면 하나를 골라 보자.</b>도서관으로 가는 그림책, 머그컵과 곰 인형이 든 상자, 준호와 교대하던 순간. 내가 한 선택이 다음 사람에게 어떤 영향을 주었을까?</div>
+ <p class="screenonly">카트를 밀어 선반을 찾을 때 보던 ‘가-01’과 트럭을 고를 때 보던 ‘A 강변’은 무엇이 다를까? 상차 도전 5단계에서 3열에 놓인 짐의 표지를 보고, 그 위에 다른 짐을 올릴 수 없는 이유를 짝에게 설명해 보자.</p>
+ <h3>한 판을 마친 뒤 함께 이야기하기</h3>
+ <ol class="questions">
+  <li>똑같이 생긴 두 상자를 다른 차에 실을지 어떻게 판단할까?</li>
+  <li>스캔 결과는 정상인데 상자 바닥이 젖어 있다. 누구에게 무슨 말을 해야 할까?</li>
+  <li>트럭을 바꾸는 동안 짐이 계속 온다. 하차·분류·상차 담당자가 주고받을 신호를 정해 보자.</li>
+  <li>동료가 쉬는 동안에도 안전하게 일하려면 사람 수, 설비, 일정 중 무엇을 바꾸고 싶은가?</li>
+  <li>집 앞 가게에서 보낸 책이 다른 도시까지 갔다. 정상 경유와 오분류를 구별하려면 어떤 정보가 더 필요할까?</li>
+ </ol>
+ <div class="pair" id="practice">
+  <h3>짝 활동　·　다음 근무자에게 인계하기</h3>
+  <p>가상의 지역명과 상자 번호를 종이에 적는다. 첫 사람은 어떤 상자를 실었고 어느 짐의 확인이 남았는지 말한다. 둘째 사람은 이해한 내용을 자기 말로 되짚는다. 두 사람의 설명이 일치하는지 확인하고 역할을 바꾼다.</p>
+  <p>예를 들어 “달빛행 12번은 실었고 13번은 표지가 달라 확인을 요청했어요.” 실제 이름이나 주소는 쓰지 않는다.</p>
+ </div>
+ <div class="worksheet" id="worksheet">
+  <h3>나의 직업 노트</h3>
+  <label for="choice">내가 멈추거나 다시 확인한 순간과 그 이유</label>
+  <textarea id="choice" rows="2" maxlength="120"></textarea><div class="print-note"></div>
+  <label for="handover">다음 동료에게 남길 인계 한마디</label>
+  <textarea id="handover" rows="2" maxlength="120"></textarea><div class="print-note"></div>
+  <label for="after">이 일을 해 보기 전에는 몰랐던 것</label>
+  <textarea id="after" rows="2" maxlength="120"></textarea><div class="print-note"></div>
+  <p class="note screenonly">한 칸에 120자까지 쓸 수 있어요. 입력한 내용은 전송하거나 따로 저장하지 않아요. 기록을 남기려면 인쇄할 때 PDF로 저장하세요.</p>
+  <button type="button" data-print="activity">수업 활동지만 인쇄</button>
+ </div>
+ <p class="note">이 노트는 현장 취재와 인터뷰, 물류사 설명, 정부 자료를 바탕으로 했다. 개인의 경험과 특정 시점의 설비·운영 방식은 현재 모든 일터에 똑같이 적용되지 않는다. 자료 확인일은 2026년 12월 27일이다.</p>
+</section>
+</article>
+</main>
+<footer><div class="wrap"><a href="./index.html">← 게임으로 돌아가기</a><a href="#top">맨 위로 ↑</a></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('nav a')]
+const sections=tabs.map(a=>document.querySelector(a.hash))
+let previous=-1
+function setChapter(){
+  const pageEnd=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3
+  const index=pageEnd?sections.length-1:Math.max(0,sections.filter(s=>s.getBoundingClientRect().top<=95).length-1)
+  if(previous===index)return
+  previous=index
+  tabs.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+setChapter()
+window.addEventListener('scroll',setChapter,{passive:true})
+window.addEventListener('resize',setChapter)
+function preparePrint(){
+  for(const field of document.querySelectorAll('textarea')){
+    field.nextElementSibling.textContent=field.value
+  }
+}
+window.addEventListener('beforeprint',preparePrint)
+window.addEventListener('afterprint',()=>document.body.classList.remove('activity-only'))
+for(const button of document.querySelectorAll('[data-print]')){
+  button.addEventListener('click',()=>{
+    document.body.classList.toggle('activity-only',button.dataset.print==='activity')
+    preparePrint()
+    window.print()
+  })
+}
+</script>
+</body>
+</html>

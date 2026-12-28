@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142037">
+<title>테크권 직업 체험 · 민재의 밤과 한서윤의 하루</title>
+<meta name="description" content="민재와 서윤의 직업 체험 게임 여섯 편. 편의점, 배달, 물류센터, 카페, 음식점, 연회장에서 일해 보고 체험 수첩에 한 줄을 남겨 보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23142037'/%3E%3Cpath fill='%2373e3c9' d='M12 14h24l8 23-6 3-7-7H17l-7 7-6-3Z'/%3E%3Cpath stroke='%23142037' stroke-width='3' d='M10 24h10m-5-5v10m14-3h3m2-5h3'/%3E%3Cpath fill='%23ffcd73' d='m24 1 3 8 7 3-7 3-3 8-3-8-7-3 7-3Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:P;src:url('fonts/PretendardVariable.woff2') format('woff2');font-style:normal;font-weight:100 950;font-display:swap}
+:root{--paper:#fffbf1;--ink:#182b3c;--sub:#49616b;--leaf:#125e59;--night:#172943;--gold:#ffc66f;--line:#dddbca;--edge:clamp(20px,6vw,84px);--wrap:1180px}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:530 17px/1.6 P,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.028em;word-break:keep-all;scroll-behavior:smooth}
+body,p,h1,h2,h3,h4,ol,figure,ul{margin:0}
+button,a,summary{touch-action:manipulation;cursor:pointer}
+button,a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
+button{border:0;background:none;padding:0}strong,h1,h2,h3,h4,b{font-weight:860}h1,h2,h3,h4{line-height:1.23;letter-spacing:-.051em}
+svg{display:block;flex:none}img{display:block;max-width:100%}
+svg.i{width:1.19em;height:1.19em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(var(--wrap),100% - 2 * var(--edge));margin-inline:auto}
+:is(a,button,summary):focus-visible{outline:3px solid #df642f;outline-offset:5px;border-radius:6px}
+.hero :focus-visible,.mast :focus-visible,.library :focus-visible,footer :focus-visible{outline-color:#ffe094}
+.hide,.jump{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.jump:focus{position:fixed;z-index:12;top:10px;left:12px;clip-path:none;width:auto;height:auto;padding:10px 18px;background:white}
+.mast{color:#fff9eb;background:#142037;position:relative;z-index:3;border-bottom:1px solid #fff2ce28}
+.mast .wrap,.brand,.links,nav>a,.print,.btn,.more,.tabset,.bar,.edition,.type,.front,.research,.edition h3,.line,.note-links a,.credits{display:flex;align-items:center}
+.mast .wrap,.bar,.credits{justify-content:space-between}
+.mast .wrap{min-height:70px}
+.brand{font-weight:930;font-size:24px;gap:10px;letter-spacing:-.055em}
+.brand svg{width:41px;height:36px}
+.links{gap:clamp(22px,3.2vw,46px);font-size:16px;font-weight:720}
+.links a,.print{min-height:44px;gap:6px}
+.print{font-size:15px;color:#ffe5ad;font-weight:770}
+.mast a:hover,.mast button:hover,footer a:hover{color:#7de6cb}
+.hero{position:relative;isolation:isolate;background:#18233c;color:#fff9e9;overflow:hidden}
+.back,.shade{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+.back{object-fit:cover;object-position:62% 52%}
+.shade{z-index:-1;background:linear-gradient(90deg,#111b3491,transparent 60%),linear-gradient(0deg,#131d3861,transparent 43%)}
+.front{position:relative;height:clamp(440px,36.4vw,555px)}
+.cast{position:absolute;bottom:-5%;height:102%;width:auto;max-width:none;right:-.7%;pointer-events:none;filter:drop-shadow(1px 11px 34px #12152e30);animation:enter .72s .1s both}
+.copy{position:relative;width:52%;padding-bottom:10px;animation:enter .57s ease-out both}
+.pretitle{display:flex;gap:.64em;align-items:center;color:#ffe2ad;font-weight:785;font-size:clamp(16px,1.47vw,21px)}
+.pretitle span{color:#76e3c5;font-size:15px}
+h1{font-size:clamp(68px,7.6vw,107px);font-weight:950;line-height:1.025;width:max-content;position:relative;transform:rotate(-3deg) skewX(-4deg);margin:.1em 0 .36em -.03em;letter-spacing:-.07em;text-shadow:0 .05em #22233b}
+h1 b{color:var(--gold);font-weight:inherit}
+h1 svg{width:100%;height:auto;position:absolute;left:1%;top:85%;overflow:visible}
+.hero .line{font-size:clamp(17px,1.44vw,21px);font-weight:615;color:#fff4df;line-height:1.55}
+.actions{display:flex;align-items:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.btn,.more{justify-content:center;gap:10px;font-weight:810;width:max-content}
+.btn{background:#ffcd78;color:#182a3d;border-radius:12px;padding:14px 23px;min-height:49px;transition:transform .22s,background .22s}
+.btn:hover{background:#ffe0a0;transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.more{font-size:16px;line-height:1.45;min-height:43px;gap:6px}
+.more:hover{text-decoration:underline;text-underline-offset:.3em}
+@keyframes enter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.browse{padding-top:50px;padding-bottom:78px}
+.bar h2{display:flex;align-items:center;gap:15px}
+.bar h2 small{font:670 15px/1.3 P,sans-serif;letter-spacing:-.025em;color:var(--sub)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:#526568;margin:8px 0 0 44px;font-variant-numeric:tabular-nums}
+.bar{gap:15px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(30px,3vw,40px);font-weight:925}
+.tabset{gap:6px;padding:5px;background:#edece2;border-radius:13px;font-size:16px;font-weight:750}
+.tabset a{display:flex;align-items:center;justify-content:center;color:#486069;padding:8px 21px;min-height:40px;border-radius:9px;transition:color .18s,background .18s}
+.tabset a[aria-selected=true]{background:var(--leaf);color:white;box-shadow:0 2px 4px #11363115}
+.tabset a:not([aria-selected=true]):hover{background:#dfe5d9;color:#13524e}
+.vol{--accent:#22436b;border-top:1px solid var(--line);padding-top:28px}
+.vol+.vol{margin-top:45px;--accent:var(--leaf)}
+.vol.chosen{animation:enter .35s ease-out both}
+.vol[hidden]{display:none}
+.edition{gap:18px;margin-bottom:21px;flex-wrap:wrap}
+.edition h3{font-size:26px;gap:10px;color:var(--accent);font-weight:895}
+.edition b{font-size:15px;background:var(--accent);color:white;letter-spacing:0;padding:5px 10px;border-radius:5px}
+.edition p{font-size:16px;color:var(--sub);font-weight:575}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,29px)}
+.work{position:relative;display:flex;flex-direction:column;align-items:stretch}
+.art{position:relative;overflow:hidden;border-radius:15px;aspect-ratio:16/9;background:#e8d5ab}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform .34s cubic-bezier(.2,.66,.4,1)}
+.work:first-child .art img[src*="01."]{object-fit:cover;object-position:50%}
+.work:has(.primary:hover) .art img,.work:has(.primary:focus-visible) .art img{transform:scale(1.04)}
+.type{font-size:15px;color:var(--accent);font-weight:800;margin:18px 0 5px;gap:7px}
+.type span{font-size:10px;color:#a18866}
+.work h4{font-size:clamp(22px,1.88vw,27px);font-weight:875}
+.work p{font-size:16px;color:#465963;font-weight:550;line-height:1.55;margin-top:9px;margin-bottom:18px}
+.launch{display:flex;align-items:center;gap:18px;margin-top:auto}
+.primary{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 20px;font-weight:790;background:var(--accent);color:#fffdfa;border-radius:10px;font-size:16px;min-height:46px;transition:background-color .2s}
+.primary svg.i{width:1.03em;height:1.03em}
+.primary:hover{background:#111f34}
+.primary:after{content:"";position:absolute;inset:0;z-index:1}
+.primary:focus-visible:after{outline:3px solid #df642f;outline-offset:7px;border-radius:15px}
+.launch .more{position:relative;z-index:2;color:var(--leaf);font-size:15px}
+.ranking{padding:74px 0 69px;background:#f3eddc;color:var(--ink);border-top:1px solid #eee2ce}
+.stats{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.2fr);gap:clamp(42px,6vw,102px);align-items:center}
+.kicker{display:flex;align-items:center;gap:9px;color:var(--leaf);margin-bottom:13px;font-size:15px;font-weight:855;letter-spacing:.024em}
+.rank-copy h2{margin-bottom:19px}
+.rank-copy p{color:#354f55;line-height:1.68}
+.rank-copy p+p{margin-top:12px}
+.rank-copy strong{color:#235a4b}
+.rank-copy a{margin-top:12px;color:var(--leaf)}
+.chart{list-style:none;padding:0}
+.chart li+li{margin-top:16px}
+.item{display:grid;grid-template-columns:2.2em auto 1fr;gap:7px;align-items:baseline;line-height:1.4;font-size:17px}
+.item span{color:var(--leaf);font-size:15px;font-weight:800}
+.item b{font-weight:720}
+.item strong{text-align:right;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.rail{height:9px;margin:6px 0 0 calc(2.2 * 17px + 7px);background:#dedcca;border-radius:8px;overflow:hidden}
+.rail i{display:block;width:var(--fraction);height:100%;border-radius:inherit;background:#2b8274;transform-origin:left;transition:transform .65s}
+.chart li:nth-child(n+4) .rail i{background:#6e8792}
+.pending .rail i{transform:scaleX(.05)}
+.note{font-size:14px;color:#4f6268;line-height:1.65}
+.source{margin-top:27px;border-top:1px solid #d5d1be;padding-top:18px}
+.source a{text-decoration:underline;text-underline-offset:3px;color:#174f48}
+summary{display:flex;align-items:center;gap:10px;list-style:none;font-size:16px;min-height:44px;font-weight:800;color:var(--leaf)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";font-size:21px}
+details[open] summary::before{content:"−"}
+table{width:100%;border-collapse:collapse;margin-bottom:11px;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid #d7d0bc}
+th:first-child{text-align:left}
+thead th{color:#404f54;font-size:14px}
+thead th span{display:inline-block}
+.library{background:#153b41;color:#fff8e3;padding:72px 0}
+.research{justify-content:space-between;gap:44px}
+.research p{max-width:29em;line-height:1.72;color:#d6e7df;margin-top:14px}
+.research .kicker{color:#7be9c8}
+.research .actions{gap:16px 23px}
+.note-links{list-style:none;padding:0;width:min(42%,412px);flex-shrink:0;border-top:1px solid #ffffff4a}
+.note-links a{gap:15px;padding:14px 2px;font-size:18px;border-bottom:1px solid #ffffff4a;font-weight:690}
+.note-links a span{color:#93dbc9;font-size:15px}
+.note-links a svg{margin-left:auto;transition:transform .22s}
+.note-links a:hover svg{transform:translateX(4px)}
+.note-links a:hover{color:var(--gold)}
+footer{background:#102a32;color:#bacdcb;font-weight:620;font-size:14px}
+.credits{padding-block:21px;gap:8px}
+.credits a{display:flex;align-items:center;gap:5px;padding:8px}
+.printbit{display:none}
+@media(min-width:1021px) and (max-height:780px){
+ .front{height:clamp(383px,53vh,413px)}
+ .browse{padding-top:35px}
+ .bar{margin-bottom:15px}
+ .vol{padding-top:20px}
+ .edition{margin-bottom:16px}
+}
+@media(max-width:1020px){
+  .front{height:420px}
+  .cast{height:auto;width:56%;right:-4%;bottom:0}
+  .hero .line{font-size:17px}
+  .actions{gap:18px}
+  .work p{font-size:15px}
+  .work h4{font-size:23px}
+  .stats{gap:32px;grid-template-columns:.85fr 1fr}
+  .item{font-size:16px}
+}
+@media(max-width:820px){
+  .mast .wrap{min-height:62px}
+  .links{gap:18px}
+  .links a,.print{font-size:14px}
+  .brand{font-size:21px}
+  .hero h1{font-size:64px}
+  .hero .line{font-size:16px}
+  .front{height:365px}
+  .hero .actions{gap:12px}
+  .hero .btn,.hero .more{font-size:15px}
+  .hero .btn{padding:12px 17px}
+  .hero .actions{margin-top:17px}
+  .grid{gap:27px 21px}
+  .work h4{font-size:21px}
+  .launch{gap:11px}
+  .primary{font-size:15px;padding-inline:14px}
+  .launch .more{font-size:14px}
+  .edition{gap:7px 15px}
+  .stats{grid-template-columns:1fr}
+  .rank-copy h2 br{display:none}
+  .library,.ranking{padding-block:50px}
+  .research{gap:24px;align-items:flex-start}
+}
+@media(max-width:700px){
+  :root{--edge:clamp(18px,5.3vw,32px)}
+  .mast .wrap{min-height:58px}
+  .brand{gap:6px;font-size:20px}
+  .brand svg{width:32px;height:29px}
+  .links{gap:15px}
+  .links a:first-child{display:none}
+  .print span{display:none}
+  .print{min-width:32px;justify-content:center;font-size:17px}
+  .front{height:auto;display:block;text-align:center;padding-top:34px}
+  .back{object-position:70% 50%}
+  .shade{background:linear-gradient(180deg,#111c37ed,#17213cc1 44%,#17213c7a 51%,transparent 67%)}
+  .copy{width:100%;padding:0}
+  .pretitle,.actions{justify-content:center}
+  .hero h1{font-size:clamp(61px,13vw,78px);margin:.13em auto .35em}
+  .hero .line{display:block}
+  .hero .actions{gap:19px;margin-top:17px}
+  .cast{position:relative;display:block;width:min(104%,443px);height:auto;margin:14px auto 0;right:auto;bottom:auto;max-height:310px;object-fit:contain;object-position:bottom}
+  .browse{padding:34px 0 48px}
+  .bar{gap:17px;margin-bottom:21px}.bar h2{width:100%;gap:10px;justify-content:space-between}.bar h2 small{font-size:14px}
+  .tabset{width:100%;font-size:15px;gap:4px}
+  .tabset a{flex:1;padding:8px}
+  .vol{padding-top:21px}
+  .vol+.vol{margin-top:35px}
+  .edition{display:block;margin-bottom:18px}
+  .edition h3{font-size:24px;margin-bottom:7px}
+  .edition p{font-size:15px}
+  .grid{grid-template-columns:1fr;gap:33px}
+  .work h4{font-size:25px}
+  .work p{font-size:16px;margin-bottom:15px}
+  .type{margin-top:13px}
+  .launch{gap:20px}
+  .primary{font-size:16px;padding:11px 18px}
+  .launch .more{font-size:15px}
+  .stats{gap:21px}
+  .rank-copy p{font-size:16px}
+  .ranking,.library{padding-block:41px}
+  .rank-copy h2 br{display:block}
+  .rank-copy h2{font-size:31px}
+  .item{gap:3px;font-size:15px;grid-template-columns:2.1em auto 1fr}
+  .rail,.scale{margin-left:35px}
+  th,td{font-size:14px;padding:9px 4px}
+  thead th{font-size:12px}
+  .research{display:block}
+  .research .actions{justify-content:flex-start;margin-top:19px}
+  .research p{font-size:16px}
+  .note-links{width:100%;margin-top:29px}
+  .note-links a{font-size:17px}
+  .credits{font-size:13px}
+}
+@media screen and (min-width:480px) and (max-height:500px) and (orientation:landscape){
+  .mast .wrap{min-height:clamp(48px,15vh,60px)}
+  .hero .front{display:flex;height:auto;min-height:clamp(210px,100dvh - 75px,365px);text-align:left;padding-block:10px 14px}
+  .hero .copy{width:56%;padding:0}
+  .hero .cast{position:absolute;right:-2%;bottom:0;width:49%;height:100%;max-height:none;margin:0;object-fit:contain;object-position:right bottom}
+  .hero .shade{background:linear-gradient(90deg,#111c37eb,#192242c5 40%,transparent 76%)}
+  .hero .pretitle{justify-content:flex-start;font-size:clamp(13px,2.2vw,16px)}
+  .hero h1{font-size:clamp(43px,16dvh,68px);margin:.09em 0 .32em}
+  .hero .line{font-size:clamp(13px,4.3dvh,16px);line-height:1.38}
+  .hero .actions{justify-content:flex-start;gap:12px;margin-top:13px;flex-wrap:nowrap}
+  .hero .btn,.hero .more{min-height:44px;font-size:clamp(13px,2.4vw,16px);gap:6px;padding-block:9px}
+  .hero .btn{padding-inline:14px}
+}
+@media(max-width:398px){
+  .bar h2 small{font-size:13px}.links{gap:9px}
+  .links a{font-size:13px}
+  .brand svg{width:26px}
+  .brand{font-size:18px}
+  .cast{width:100%}
+  .hero .actions{gap:14px}
+  .hero .more,.hero .btn{font-size:14px}
+  .hero .btn{padding:10px 13px}
+  .item{font-size:14px}
+  .links a svg{display:none}
+  .credits a{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pending .rail i{transform:none}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  :root{--edge:0}
+  html,body,.ranking,.library,.mast,.hero,footer{background:white!important;color:#142d34!important;font:500 10pt/1.48 P,sans-serif;letter-spacing:-.02em;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .mast,.back,.cast,.shade,.actions,.links,.tabset,.hero .line,.pretitle,h1 svg,.launch,.more,.kicker svg,summary,.note-links svg,.credits a,.jump,footer{display:none!important}
+  .front,.copy,.browse,.work,.edition,.stats,.research,.note-links,.vol,.vol[hidden],.printbit{display:block;width:100%;height:auto;margin:0;padding:0;text-align:left;animation:none}
+  h1{font-size:25pt!important;transform:none;text-shadow:none;margin:0 0 2mm!important;color:#102b37}
+  h1 .hide{clip-path:none;position:static;width:auto;height:auto}
+  h1 b{color:#12635b}
+  .printbit{font-size:10.5pt;color:#3f565c}
+  .bar{display:none}
+  .vol,.vol+.vol,.vol[hidden]{margin:6mm 0 0;padding:4mm 0 0;break-inside:avoid;animation:none!important}
+  .byline{display:flex;gap:7mm;margin-top:4mm}
+  .byline b{flex:1;border-bottom:1px solid #a0907e;padding-bottom:2mm}
+  .scale{font-size:8pt;margin:1mm 0 0 9mm}
+  .edition{margin-bottom:3mm}
+  .edition h3{font-size:17pt;margin:0 0 1mm;gap:2mm}
+  .edition p{font-size:10.5pt}
+  .edition b{font-size:10pt;padding:1mm 2mm}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .art{border-radius:2mm}
+  .type{font-size:9pt;margin:2.5mm 0 1mm;gap:1mm}
+  .work h4{font-size:13pt}
+  .work p{font-size:10pt;margin:1.75mm 0}
+  .work .printbit{font-size:9.2pt;font-weight:750;color:#174e4d}
+  .ask{margin-top:7mm;border:1px solid #d0c9b8;padding:4mm 5mm;font-size:10.5pt}
+  .ask b{font-size:12pt}
+  .answerline{height:9mm;border-bottom:1px dotted #9f9a91}
+  .ranking{break-before:page;padding:0;border:0}
+  .kicker{font-size:10pt;margin-bottom:1mm}
+  .rank-copy h2,.library h2{font-size:20pt;margin:0 0 2mm}
+  .rank-copy h2 br{display:none}
+  .rank-copy p,.rank-copy p+p,.research p,.note{max-width:none;font-size:10pt;line-height:1.5;color:#25434a;margin:1mm 0}
+  .chart{margin-top:5mm}
+  .chart li+li{margin-top:2mm}
+  .item,.item span{font-size:10.5pt;line-height:1.45}
+  .rail{margin:1mm 0 0 9mm;height:1.25mm}
+  .rail i{transform:none!important}
+  .source{margin:4mm 0;padding-top:2mm}
+  .library{padding:4mm 0 0}
+  .research .kicker,.note-links a span,.note-links a{color:#15564c}
+  .note-links{display:grid;grid-template-columns:repeat(2,1fr);margin-top:2mm}
+  .note-links a,.note-links a span{padding:1mm 0;font-size:10pt}
+  th,td,thead th{font-size:9pt;padding:1.25mm}
+  a{color:inherit}
+}
+
+/* 작품별 미리보기와 브라우저에 남기는 체험 수첩 */
+[hidden]:not(.vol){display:none!important}
+#paper{display:none}
+.work .launch{gap:clamp(10px,1.25vw,18px);flex-wrap:wrap}
+.work .primary{white-space:nowrap}
+.peek,.book-launch,.plain,.secondary,.recent,.recent strong,.recent a,.entry-top,.done,
+.sheet-head,.sheet-actions,.journal-tools,.close-sheet{display:flex;align-items:center}
+.peek,.plain,.secondary,.book-launch{font-weight:780;line-height:1.25;gap:6px}
+.book-launch{color:#8dedcf;min-height:44px;white-space:nowrap}
+.peek{color:var(--accent);font-size:15px;min-height:44px;position:relative;z-index:2}
+.peek:hover,.plain:hover,.recent a:hover{text-decoration:underline;text-underline-offset:.24em}
+.launch .more{margin-left:auto}
+.recent{gap:9px 17px;margin:0 0 19px;flex-wrap:wrap;font-size:15px}
+.recent strong,.recent a{gap:6px;line-height:1.35}
+.recent strong{font-weight:770;color:#546668}
+.recent a{color:var(--leaf);font-weight:745;min-height:36px}
+.recent a svg.i{width:.92em}
+.recent a+a{border-left:1px solid #dad7c9;padding-left:15px}
+.recent button{display:flex;align-items:center;gap:5px;min-height:40px;color:var(--leaf);font-size:14px;font-weight:780;margin-left:auto}
+.recent button:hover{color:var(--leaf)}
+dialog{color:var(--ink);background:var(--paper);border:none;box-shadow:0 24px 100px #05122761;padding:0;border-radius:20px;max-width:calc(100vw - 34px);max-height:min(900px,94vh);max-height:min(900px,94dvh);width:838px;overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog::backdrop{background:#0b192fba;backdrop-filter:blur(4px)}
+.sheet-head,.sheet-actions{padding:20px 28px;gap:15px;flex:none}
+.sheet-head{justify-content:space-between;border-bottom:1px solid var(--line)}
+.sheet-head h2,#confirm-title{font-size:clamp(24px,2.7vw,34px)}
+.eyebrow{font-size:14px;color:var(--leaf);margin-bottom:3px;font-weight:805}
+.close-sheet{flex:0 0 44px;justify-content:center;height:44px;border-radius:50%;background:#edeadf;color:#2b4348}
+.close-sheet:hover{background:#d9e5d9}
+.sheet-body{overflow:auto;overscroll-behavior:contain;padding:24px 28px;font-size:16px;line-height:1.53}
+.sheet-body h3{font-size:18px;margin:0 0 9px}
+.sheet-actions{background:#f5f1e6;border-top:1px solid var(--line);font-size:16px;justify-content:flex-end;color:var(--ink);padding-block:16px}
+.sheet-actions .btn,.secondary{padding:11px 20px;min-height:46px;justify-content:center;border-radius:11px}
+.sheet-actions .btn{background:var(--leaf);color:white}
+.sheet-actions .btn:hover{background:#104b49}
+.sheet-actions :focus-visible{outline-color:#bd5027}
+.secondary{color:var(--leaf);background:var(--paper);border:1px solid #c6d7c7}
+.secondary:hover{background:#e2ece0}
+.feature{display:grid;grid-template-columns:1.02fr 1fr;gap:26px}
+#preview-art :is(img,video){display:block;background:#0e2433;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:14px}
+#illustration-choice{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+#illustration-choice [hidden]{display:none}
+#clip-toggle{display:flex;align-items:center;gap:5px}
+#clip-toggle .i{width:15px;height:15px}
+#clip-error{font-size:14px;color:#8a332a}
+@media(max-width:370px){#illustration-choice{gap:10px}#illustration-choice button{font-size:13px!important}#clip-toggle .i{display:none}}
+#illustration-choice button{font-size:14px;min-height:40px;color:#425959;font-weight:700}
+#illustration-choice button[aria-pressed=true]{color:var(--leaf);text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:2px}
+#preview-synopsis{color:#44565d;margin-top:9px}
+.steps ol{padding:0;list-style:none;counter-reset:step;margin-bottom:20px}
+.steps li{display:flex;gap:10px;align-items:baseline;counter-increment:step}
+.steps li+li{margin-top:10px}
+.steps li::before{content:counter(step);color:var(--leaf);font-size:14px;font-weight:855;flex:0 0 25px;text-align:center;border-radius:50%;line-height:25px;background:#d8eee2}
+#preview-controls{color:#44565d}
+.think{margin-top:21px;padding:16px 19px;background:#f2ebd7;border-left:4px solid #df9851;border-radius:0 9px 9px 0}
+.think h3{font-size:14px;margin:0 0 4px;color:#875125}
+.think p{font-size:17px;font-weight:720}
+#journal{width:935px}
+#journal .sheet-body{padding-top:19px;padding-bottom:13px}
+#journal-help{font-weight:745}
+.fine,#journal-status{font-size:14px;line-height:1.4;color:#536569}
+.fine{margin-top:4px}
+#entries{margin:18px 0 3px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.entry{display:flex;flex-direction:column;min-width:0;background:#fffef9;border:1px solid #e3dfd0;border-radius:12px;padding:5px 15px 13px}
+.entry:has(:checked){border-color:#71ac99;background:#f3fbf5}
+.entry-top{gap:9px;margin-bottom:3px}
+.entry-no{font-size:14px;font-weight:820;font-variant-numeric:tabular-nums;color:#fff;background:var(--night);padding:1px 6px;border-radius:4px}
+.entry[data-volume="seoyun"] .entry-no,.entry:has(:checked) .entry-no{background:var(--leaf)}
+.entry .entry-title{font-size:17px;line-height:1.3;margin:0;letter-spacing:-.038em}
+.done{margin-left:auto;gap:5px;flex:none;min-height:44px;cursor:pointer;font-size:14px;font-weight:730;color:var(--leaf)}
+.done input{appearance:auto;accent-color:var(--leaf);width:19px;height:19px;margin:0;cursor:pointer}
+.thought{display:flex;flex-direction:column;flex:1;line-height:1.45}
+.thought span{display:block;font-size:14px;color:#485f63}
+.thought input{margin-top:auto;width:100%;min-width:0;font:550 16px P,sans-serif;color:var(--ink);letter-spacing:inherit;border:0;border-bottom:1px solid #b4c6be;background:transparent;height:40px;padding:4px 2px 0}
+.thought input::placeholder{color:#647573}
+.thought input:focus-visible{outline:2px solid #207c6e;outline-offset:1px;border-radius:4px}
+.journal-tools{justify-content:space-between;gap:15px}
+.plain{font-size:14px;min-height:44px;color:var(--leaf)}
+#erase{color:#85432c}
+#journal-status{margin-right:auto;font-weight:665;max-width:26em}
+#journal-status.warn{color:#9b3c21}
+#confirm-change{width:448px}
+#confirm-change form{overflow:auto}
+#confirm-title{font-size:24px}
+#confirm-copy{margin-top:14px}
+#confirm-change.caution .btn{background:#963d25}
+@media screen{
+  html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+}
+@media(max-width:1050px){
+  .launch .more{gap:2px}
+  .work .primary{padding-inline:13px;gap:6px;font-size:15px}
+  .work .launch{gap:8px 13px}
+  .links{gap:21px}
+}
+@media(min-width:701px) and (max-width:910px){
+  .work .primary{font-size:14px;padding-inline:11px}
+  .work .primary svg,.launch .more svg{display:none}
+  .work .launch{gap:8px}
+  .peek,.launch .more{font-size:14px}
+  .links{gap:16px}
+}
+@media(max-width:790px){
+  #entries{grid-template-columns:1fr}
+  #journal .sheet-actions{flex-wrap:wrap;justify-content:center;gap:9px}
+  #journal-status{flex:1 0 100%;max-width:100%;text-align:center}
+}
+@media(max-width:700px){
+  .links{gap:16px}
+  .book-launch{font-size:14px}
+  .work .launch{gap:13px}
+  .work .primary{padding-inline:17px;font-size:16px}
+  .feature{grid-template-columns:1fr;gap:17px}
+  #preview-art{width:min(100%,429px);margin:auto}
+  .steps li+li{margin-top:7px}
+  .sheet-head,.sheet-actions,.sheet-body,#journal .sheet-body{padding:14px 18px}
+  .sheet-actions{gap:10px}
+  .sheet-actions .btn,.secondary{flex:1;padding:11px 7px;font-size:15px}
+  dialog{border-radius:15px;max-width:calc(100vw - 20px);max-height:95dvh}
+  .sheet-head{gap:9px}
+  .sheet-head h2{font-size:23px}
+  .entry{padding-inline:12px}
+  .entry .entry-title{font-size:16px}
+  .recent{gap:6px 13px}
+  .recent a+a{padding-left:0;border:none}
+  .recent strong{flex:1 0 45%;order:-2}
+  .recent button{order:-1}
+  .entry-top{gap:6px}
+  .entry-no{font-size:13px}
+  .think{margin-top:16px}
+}
+@media(max-width:510px){
+  .links a[href="#notes"]{display:none}
+  .sheet-actions .i{width:16px;height:16px}
+  .close-sheet{flex-basis:40px;height:40px}
+}
+@media(max-width:380px){
+  .links{gap:10px}
+  .links a,.links button{font-size:13px}
+  .book-launch svg,.launch .more svg{display:none}
+  .work .launch{gap:8px}
+  .sheet-head,.sheet-actions,.sheet-body,#journal .sheet-body{padding:12px}
+  .entry{padding-inline:9px}
+}
+@media(max-height:490px) and (min-width:525px){
+  .feature{grid-template-columns:.92fr 1fr;gap:14px}
+  .sheet-body{font-size:15px}
+}
+@media(max-height:490px){
+  .sheet-head,.sheet-actions{padding-block:8px}
+  .sheet-head h2{font-size:21px}
+  .sheet-head .eyebrow{display:none}
+  .sheet-actions .btn,.secondary{padding:7px;min-height:40px}
+  .close-sheet{height:40px}
+}
+@media print{
+  .recent,dialog[open]{display:none!important}
+  .journal-printing>main{display:none!important}
+  .journal-printing #paper{display:block;text-align:left}
+  #paper .eyebrow{font-size:11pt}
+  #paper h2{font-size:24pt;margin-bottom:2mm}
+  #paper p{font-size:10.3pt}
+  #paper-entries{border-top:1pt solid #1a635b;margin-top:5mm}
+  .paper-entry{padding:4mm 0 3mm;break-inside:avoid;border-bottom:1px solid #b9c8c1}
+  .paper-entry h3{font-size:13pt;letter-spacing:-.03em;margin-bottom:1mm}
+  .paper-entry span{float:right;color:#245f57;font-size:10pt}
+  .paper-entry .response{min-height:11mm;border-bottom:1px dotted #8f988f;margin-top:1.4mm;font-weight:730;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap}
+  #paper .paper-note{margin-top:5mm;font-weight:750}
+}
+/* 첫 근무 뒤 이웃에게서 받은 엽서 */
+#post-office{margin-top:60px;color:#fff7df;background:#203a49;position:relative;overflow:hidden;border-radius:20px;padding:30px 34px 28px;isolation:isolate;display:grid;grid-template-columns:minmax(210px,1fr) 2.2fr;gap:36px;align-items:center}
+#post-office::before{content:"";position:absolute;inset:10px;pointer-events:none;border:1px dashed #ffedc05c;border-radius:14px;z-index:-1}
+#post-office h3{font-size:clamp(21px,1.9vw,29px);display:flex;align-items:center;gap:13px}
+#post-guide{margin-top:9px;font-size:15px;line-height:1.58;color:#dae8e8}
+#stamp-count{display:inline-block;white-space:nowrap;background:#ffe099;border-radius:25px;color:#253746;font-size:14px;letter-spacing:0;padding:5px 12px}
+#mail-link{color:#145947;font-weight:795;font-size:15px;letter-spacing:-.03em;text-decoration:underline;text-underline-offset:4px}
+#mail-link[hidden]{display:none}
+.postage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.postage:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,1fr);max-width:464px;justify-self:center;width:100%;gap:22px}
+.postage button{color:inherit;text-align:center;display:flex;align-items:center;flex-direction:column;gap:1px;line-height:1.32}
+.postage img{width:100%;height:auto;aspect-ratio:1;filter:grayscale(.87) sepia(.23);opacity:.62;transition:transform .22s,opacity .22s;transform:rotate(-3deg);margin:5px 0 10px}
+.postage button:nth-child(even) img{transform:rotate(3deg)}
+.postage button.posted img{filter:drop-shadow(0 3px 4px #0005);opacity:1}
+.postage button:hover img,.postage button:focus-visible img{transform:translateY(-5px);opacity:1}
+.postage button.arrived img{box-shadow:0 0 22px #f4c864ab}
+.postage button:focus-visible{outline-color:#ffcd6c}
+.postage strong{font-size:15px}
+.postage small{font-size:13px;color:#b0c5c8;font-weight:645}
+.postage .posted small{color:#ffda87}
+#letter{width:760px}
+#letter .sheet-body{padding:20px;background:#efe9dc}
+#letter canvas{display:block;width:100%;height:auto;box-shadow:1px 3px 9px #35210d21}
+#letter .lock{display:flex;gap:23px;align-items:center;padding:14px}
+#letter .lock img{width:26%;height:auto;filter:grayscale(.62);rotate:-4deg}
+#letter .lock p{font-size:17px;line-height:1.65}
+#letter[open] [hidden]{display:none}
+#letter .sheet-actions{gap:10px}
+#letter-status{margin-right:auto;font-size:14px;color:#48616b}
+#letter-copy{margin-top:12px;color:#395461}
+@media(min-width:630px){#letter-copy{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}}
+@media(max-width:1080px){
+ #post-office{display:block}
+ #post-office>div:first-child{text-align:center}
+ #post-office h3{justify-content:center}
+ #post-guide{margin:7px auto 20px;max-width:580px}
+ .postage{margin:auto;gap:17px;max-width:760px}
+}
+@media(max-width:700px){
+ #post-office{margin-top:41px;padding:24px}
+ #post-guide{font-size:14px}
+ .postage{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .postage:has(>:last-child:nth-child(3)){gap:12px}
+ #letter .sheet-actions{flex-wrap:wrap}
+ #letter-status{width:100%}
+ #letter .sheet-body{padding:13px}
+ #letter .lock{padding:0;gap:12px}
+ #letter .lock p{font-size:15px}
+ .postage strong{font-size:14px}
+ #mail-link{font-size:14px}
+}
+@media(max-width:400px){.postage{gap:13px 10px}.postage small{font-size:12px}#post-office{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.postage img{transition:none}}
+@media print{#post-office,#mail-link,#letter{display:none!important}}
+
+#guest-unavailable{display:none;background:#fce2cc;padding:10px 14px;margin-bottom:14px}
+#guest-unavailable:target{display:block}
+.try{margin-top:21px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:22px}
+.try h3{font-size:16px;margin-bottom:3px}
+.try p{font-size:14px;color:#49616b}
+#guest-play{flex:none;font-size:15px;min-height:42px;padding:9px 18px}
+@media(max-width:560px){.try{display:block}#guest-play{display:flex;width:100%;margin-top:10px}}
+@media print{.try,#guest-unavailable{display:none!important}}
+/* 수업에서 한 탭으로 진행하고, 활동을 한 장으로 정리한다. */
+#lesson-open{display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap;font-weight:790;color:#fff5d9;padding:7px 14px;min-height:38px;border-radius:99px;border:1px solid #ffe5ad99}
+#lesson-open:hover,#lesson-open:focus-visible,html[data-lesson] #lesson-open{color:var(--night);background:#ffce7e}
+#lesson-panel[hidden],#journal-undo[hidden],#lesson-done[hidden],#mail-status:empty,.try[hidden]{display:none}
+#lesson-panel{display:flex;align-items:center;gap:15px;padding:17px 20px;background:#e0f3ec;border:1px solid #a4cfbe;border-radius:15px;margin-bottom:27px;color:#194a43}
+#lesson-panel b{display:inline-flex;gap:7px;align-items:center;font-size:18px}
+#lesson-panel p{font-size:14px;margin-top:3px}
+#lesson-panel>div{flex:auto}
+#lesson-panel .secondary,#lesson-panel .btn{padding:10px 16px;min-height:43px;flex:none;font-size:15px}
+#lesson-panel .secondary{background:#fffcf2}
+#lesson-panel .btn{background:var(--leaf);color:white}
+#lesson-done{padding:12px 18px 14px;border-left:5px solid #e09e42;background:#fff0c9;margin:0 0 16px;font-size:15px}
+#lesson-done button{color:var(--leaf);margin-left:12px;font-weight:820;text-decoration:underline;text-underline-offset:4px}
+#lesson-intro,#lesson-finish{width:564px}
+#lesson-summary{margin-bottom:11px;font-size:17px}
+#lesson-warning,#backup-status{color:#963d25}
+#finish-confirm{background:#963d25}
+.lesson-steps{background:#f4eedc;padding:17px 20px 17px 44px;border-radius:14px;margin:16px 0}
+.lesson-steps li+li{margin-top:8px}
+.lesson-steps li::marker{color:var(--leaf);font-weight:900}
+#mail-status{display:block;color:#ffdf9b;font-size:15px;margin-top:7px}
+#activity{width:815px}
+#card-wrap{touch-action:pan-x pan-y pinch-zoom}
+#activity .sheet-body{background:#e4e1d7;padding:16px}
+#activity-picture{width:100%;height:auto;display:block;box-shadow:0 4px 13px #13254420}
+#activity-picture[hidden]{display:none}
+#activity-picture.big{width:1050px;max-width:none}
+#card-zoom{margin-right:auto;min-width:61px;justify-content:center}
+#card-warning:not(:empty){margin:10px auto 18px;font-weight:670}
+#journal .sheet-actions{gap:9px;flex-wrap:wrap}
+#journal .sheet-actions button{padding-inline:14px}
+#journal-status{flex:1;min-width:140px}
+.journal-tools{flex-wrap:wrap;gap:5px 16px}
+#journal-undo{color:#913f2b;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:1050px){.links{gap:15px}#lesson-open{font-size:14px;padding-inline:12px}}
+@media(max-width:860px){.links>a:first-child{display:none}#lesson-open .i{display:none}}
+@media(max-width:710px){
+  .links>a[href="#ranking"],.links .print{display:none}
+  #lesson-panel{display:grid;grid-template-columns:1fr 1fr;padding:15px;gap:10px}
+  #lesson-panel>div{grid-column:1/-1}
+  #lesson-panel button{width:100%;justify-content:center}
+  #lesson-panel .btn,#lesson-panel .secondary{font-size:14px;padding-inline:8px}
+  #lesson-panel p{font-size:14px}
+  #activity .sheet-body{padding:10px}
+  #activity-picture.big{width:760px}
+  #journal .sheet-actions button{flex:1;white-space:nowrap;font-size:14px;padding-inline:8px}
+  #journal-status{flex:1 0 100%}
+  #journal .sheet-actions .i{display:none}
+  #lesson-open{padding:6px 11px;min-height:36px}
+}
+@media(max-width:390px){
+ #journal .sheet-actions{gap:6px}
+ #journal .sheet-actions button{padding:8px 5px;font-size:13px}
+ .journal-tools button{font-size:13px}
+ #lesson-open{padding-inline:8px}
+}
+@media print{
+ #lesson-panel,#lesson-done,#activity,#lesson-intro,#lesson-finish,#card-paper{display:none!important}
+ body.card-printing> :not(#card-paper){display:none!important}
+ body.card-printing #card-paper{display:block!important;width:auto;height:auto;max-width:180mm;max-height:263mm;margin:auto}
+}
+#chooser{width:1090px;background:#122038;color:var(--paper);border:1px solid #ffffff32}
+#chooser .sheet-head{border:none;padding-bottom:6px}
+#chooser .eyebrow{color:#78e4c9;letter-spacing:.06em}
+#chooser .close-sheet{color:#fff8e7;background:#ffffff14}
+#chooser .close-sheet:hover{background:#ffffff28}
+#chooser :focus-visible{outline-color:#ffcd77}
+#all-jobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:16px 26px 20px;overflow:auto;overscroll-behavior:contain}
+#all-jobs a{display:block;min-width:0;overflow:hidden;position:relative;isolation:isolate;background:#283d54;height:clamp(126px,min(27dvh,18.5vw),196px);border-radius:14px;box-shadow:0 0 0 1px #f6efd01a;font-weight:800;color:var(--paper)}
+#all-jobs a:before,#all-jobs img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#all-jobs img{object-fit:cover;object-position:var(--face,70%) center;z-index:-2;transition:transform .24s ease}
+#all-jobs a:before{content:"";background:linear-gradient(0deg,#071426fa 0%,#0b1a39ac 20%,#0b1a3900 56%)}
+#all-jobs a:hover,#all-jobs a:focus-visible{box-shadow:0 0 0 3px #ffcf79}
+#all-jobs a:hover img,#all-jobs a:focus-visible img{transform:scale(1.055)}
+#all-jobs b{position:absolute;top:10px;left:10px;line-height:1.2;padding:4px 7px;border-radius:6px;background:#102038ea;border:1px solid #fff3ce47;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#all-jobs a:last-child b{background:#ffce7e;color:#17253a;border-color:transparent}
+#all-jobs span{position:absolute;display:block;left:14px;bottom:12px;font-size:clamp(19px,1.9vw,24px);line-height:1.1;text-shadow:0 2px 5px #061326}
+#all-jobs small{display:block;margin-bottom:4px;color:#ffe6b1;font-size:13px;font-weight:720}
+.pick-more{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 26px 10px}
+.pick-more a{display:flex;align-items:center;gap:6px;min-height:44px;color:#d8e7f7;font-size:15px;font-weight:735}
+.pick-more .i{color:#7ce4c6}
+#chooser a:focus-visible{outline-offset:3px}
+@media(max-width:760px) and (min-height:501px){
+ #all-jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 14px}
+ #all-jobs a{height:clamp(73px,calc((94dvh - 181px)/5),154px);border-radius:10px}
+ #all-jobs a:before{background:linear-gradient(65deg,#09182aea,#09182a4f 52%,transparent 80%),linear-gradient(0deg,#09182a6b,transparent 55%)}
+ #all-jobs img{object-position:var(--face,70%) 43%}
+ #all-jobs span{left:9px;bottom:8px;font-size:17px}
+ #all-jobs b{top:7px;left:8px;font-size:11px;padding:2px 5px}
+ #all-jobs small{font-size:11.5px;margin-bottom:2px}
+ #chooser .sheet-head{padding:13px 14px 4px;line-height:1.1}
+ #chooser h2{font-size:clamp(18px,5.4vw,23px)}
+ #chooser .eyebrow{font-size:12px;margin-bottom:5px}
+ .pick-more{padding:0 14px 4px;gap:4px}
+ .pick-more a{font-size:13px;gap:4px}
+}
+@media(max-height:500px){
+ #chooser .sheet-head{padding:6px 14px 0}
+ #chooser .eyebrow,#all-jobs small{display:none}
+ #chooser .close-sheet{height:38px;flex-basis:38px}
+ #all-jobs{gap:8px;padding:8px 14px}
+ #all-jobs a{height:clamp(72px,calc((94dvh - 118px)/2),158px);border-radius:9px}
+ #all-jobs b{font-size:11px;left:6px;top:6px;padding:2px 4px}
+ #all-jobs span{font-size:clamp(13px,2.65vw,18px);left:8px;bottom:7px}
+ .pick-more{padding:0 14px 4px}
+ .pick-more a{font-size:13px;min-height:38px}
+}
+@media(max-width:495px) and (max-height:500px){
+ #all-jobs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#summer-link{background:#18324a;color:#fff8e7;border-top:1px solid #ffe6b438}
+#summer-link:not([hidden]){display:block}
+#summer-link:not([hidden])+#series{scroll-margin-top:60px}
+#summer-link .wrap{display:flex;align-items:center;gap:13px;min-height:59px;font-weight:755}
+#summer-link b{font-size:14px;letter-spacing:.015em;color:#ffcf80}
+#summer-link strong{font-size:17px;font-weight:800}
+#summer-link span{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#8ef2d3;margin-left:auto}
+#summer-link:focus-visible{outline-offset:-4px}
+#summer-link:hover{background:#20435e}
+@media(max-width:520px){#summer-link .wrap{gap:8px;min-height:53px}#summer-link b{font-size:13px}#summer-link strong{font-size:15px}#summer-link span{font-size:0;gap:0}#summer-link .i{font-size:17px}}
+@media print{#summer-link:not([hidden]){display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="hide" aria-hidden="true">
+ <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="pencil" viewBox="0 0 24 24"><path d="M16 4l4 4M5 15 17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19l-5 1 1-5Z"/><path d="M5 15l4 4"/></symbol>
+ <symbol id="notebook" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M2 7h4M2 12h4M2 17h4M9 3v18M12 10l2 2 3-4"/></symbol>
+ <symbol id="history" viewBox="0 0 24 24"><path d="M3 3v6h6M4 8a9 9 0 1 1 .2 8M12 7v5l3 2"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5m-11 0h11v11"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.8a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.8l-12 7.2a1 1 0 0 1-1.5-.9Z"/></symbol>
+ <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3"/><path d="M6 14h12v7H6zm11-2h1"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v15c2-1 6-2 10 1 4-3 8-2 10-1V5c-2-1-6-2-10 1v15"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 2v13m-5-5 5 5 5-5"/></symbol>
+</svg>
+<a class="jump" href="#series">작품 목록으로 건너뛰기</a>
+<header class="mast" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="테크권 직업 체험, 처음으로">
+      <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#73e3c9" d="M12 9h23q7 0 8 8l4 17q0 7-7 6l-8-8H16l-8 8Q1 41 1 34l4-17q1-8 7-8Z"/>
+      <path d="M9 21h10m-5-5v10" stroke="#132238" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="31" cy="24" r="2.7" fill="#132238"/><circle cx="37" cy="18" r="2.7" fill="#132238"/>
+      <path d="m24 0 3 6 7 2-7 3-3 6-3-6-7-3 7-2Z" fill="#ffcd73" stroke="#142037" stroke-width="1.5"/></svg>
+      테크권
+    </a>
+    <nav class="links" aria-label="주요 메뉴">
+      <a href="#series">작품 목록</a>
+      <a href="#ranking">학생 알바 순위</a>
+      <a href="#notes">현장 탐구 노트</a>
+      <button type="button" id="lesson-open" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#book"/></svg>수업 모드</button>
+      <button type="button" id="journal-open" class="book-launch" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#notebook"/></svg>체험 수첩</button>
+      <button class="print" type="button" id="print-list" aria-label="작품 목록과 조사표 인쇄"><svg class="i" aria-hidden="true"><use href="#print"/></svg><span>목록 인쇄</span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <img class="back" src="pub-assets/town.svg" width="1600" height="650" alt="">
+    <div class="shade"></div>
+    <div class="wrap front">
+      <div class="copy">
+        <div class="pretitle">민재의 밤<span aria-hidden="true">✦</span>한서윤의 하루</div>
+        <h1><span class="hide">테크권 </span>직업 <b>체험</b>
+          <svg viewBox="0 0 390 42" aria-hidden="true"><path fill="#71e5c3" d="M5 32Q156 8 331 12L242 18 330 17Q146 25 12 38L66 29Z"/><path fill="#ffcf74" d="m361 1 6 13 13 6-13 4-6 14-5-14-13-4 13-6Z"/></svg>
+        </h1>
+        <p class="line">마트 계산대부터 주말 연회장까지.<br>오늘은 내가 이 동네에서 일해요.</p>
+        <div class="actions">
+          <a class="btn" href="#series">게임 고르기<svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="more" href="fieldbook.html">탐구 노트 읽기<svg class="i" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <img class="cast" src="pub-assets/duo.svg" fetchpriority="high" alt="별빛 물류센터에서 일하는 민재와 새벽 한 잔의 바리스타 서윤">
+    </div>
+  </div>
+  <a id="summer-link" hidden><div class="wrap"><b>7~10편</b><strong>진우의 여름과 100번 주문</strong><span>새 일터 고르기<svg class="i" aria-hidden="true"><use href="#out"/></svg></span></div></a>
+  <section class="wrap browse" id="series" aria-labelledby="shelf">
+    <p class="printbit byline"><b>고른 직업</b><b>날짜</b></p>
+    <p role="alert" id="guest-unavailable">이 브라우저에서 기록 분리를 준비할 수 없어 일회 체험을 시작하지 않았어요.</p>
+    <div id="lesson-done" role="status" hidden>이 탭의 수업 기록을 지웠어요. 새 학생이 시작할 수 있어요.<button type="button" id="leave-lesson">일반 모음으로</button></div>
+    <p role="alert" id="lesson-error" tabindex="-1" hidden>이 탭에 수업 기록을 남길 수 없어 게임을 열지 않았어요. 브라우저의 저장 설정을 확인해 주세요.</p>
+    <section id="lesson-panel" aria-label="진행 중인 수업" hidden>
+      <div><b><svg class="i" aria-hidden="true"><use href="#book"/></svg>수업 모드</b><p>이 탭에서만 이어져요. 마치기 전에 활동 카드를 저장하세요.</p></div>
+      <button id="lesson-card" type="button" class="btn">활동 카드 보기</button>
+      <button id="lesson-end" type="button" class="secondary">수업 마치기</button>
+    </section>
+    <div class="bar" id="all">
+      <h2 id="shelf">작품 고르기<small aria-live="polite" id="selection-count">게임 6편</small></h2>
+      <a id="mail-link" href="#post-office" hidden>동네 우체통</a>
+      <div class="tabset" role="tablist" aria-label="주인공별 작품 선택">
+        <a role="tab" id="all-tab" href="#all" aria-selected="true" aria-controls="volumes">전체</a>
+        <a role="tab" id="minjae-tab" href="#minjae" aria-selected="false" aria-controls="volumes">민재 편</a>
+        <a role="tab" id="seoyun-tab" href="#seoyun" aria-selected="false" aria-controls="volumes">서윤 편</a>
+      </div>
+    </div>
+    <div id="recent" class="recent" hidden><strong><svg class="i" aria-hidden="true"><use href="#history"/></svg>최근 연 게임</strong><button type="button" id="recent-note"><svg class="i" aria-hidden="true"><use href="#pencil"/></svg>한 줄 남기기</button></div>
+    <div id="volumes" role="tabpanel" aria-labelledby="all-tab">
+      <section class="vol" id="minjae" aria-labelledby="vol0">
+        <div class="edition"><h3 id="vol0"><b>1권</b>민재의 밤</h3><p>혼자 시작한 첫 알바에서 아빠와 함께하는 마지막 야간 근무까지.</p></div>
+        <div class="grid">
+          <article class="work">
+            <figure class="art"><img src="covers/01.jpg" alt="입영 편지를 들고 마트 앞에서 손을 흔드는 민재" width="960" height="540"></figure>
+            <div class="type">1탄 <span aria-hidden="true">◆</span> 편의점 알바</div>
+            <h4>우리동네 마트</h4>
+            <p>입대까지 100일. 계산대에 줄이 늘어설 때 바닥에 물이 쏟아졌어요. 무엇부터 할까요?</p>
+            <div class="launch">
+              <a class="primary" href="games/01.html" aria-label="우리동네 마트 게임 시작"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+            </div>
+            <div class="printbit">체험 게임</div>
+          </article>
+          <article class="work">
+            <figure class="art"><img src="covers/02.jpg" alt="민트색 배달 스쿠터를 타고 골목으로 나선 민재" width="960" height="540"></figure>
+            <div class="type">2탄 <span aria-hidden="true">◆</span> 배달 라이더</div>
+            <h4>배달 라이더 체험</h4>
+            <p>여자친구 생일까지 한 달. 배달료에서 운행비를 빼고 사진 앨범을 살 돈을 모아요.</p>
+            <div class="launch">
+              <a class="primary" href="games/02.html" aria-label="배달 라이더 체험 게임 시작"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+            </div>
+            <div class="printbit">체험 게임</div>
+          </article>
+          <article class="work">
+            <figure class="art"><img src="covers/03.jpg" alt="별빛 물류센터에서 마주한 민재와 아빠" width="960" height="540"></figure>
+            <div class="type">3탄 <span aria-hidden="true">◆</span> 택배 상하차</div>
+            <h4>아빠의 마지막 야간 근무</h4>
+            <p>별빛 물류센터에서 아빠와 닷새를 보내요. 깨지기 쉬운 짐은 어디에 실을까요?</p>
+            <div class="launch">
+              <a class="primary" href="games/03.html" aria-label="아빠의 마지막 야간 근무 게임 시작"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+              <a class="more" href="fieldbook.html#hub" aria-label="택배 상하차 직무 조사 읽기">직무 조사 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="printbit">체험 게임</div>
+          </article>
+        </div>
+      </section>
+      <section class="vol" id="seoyun" aria-labelledby="vol1">
+        <div class="edition"><h3 id="vol1"><b>2권</b>한서윤의 하루</h3><p>첫차 기사님의 커피 한 잔에서 가족이 함께 앉을 한 자리까지.</p></div>
+        <div class="grid">
+          <article class="work">
+            <figure class="art"><img src="covers/04.jpg" alt="아침 햇살이 드는 카페에서 라테를 두 손으로 든 서윤" width="960" height="540"></figure>
+            <div class="type">4탄 <span aria-hidden="true">◆</span> 카페 알바</div>
+            <h4>새벽 한 잔</h4>
+            <p>스물두 살 서윤은 필름 카메라를 고치려고 카페에 출근해요. 같은 색 음료 두 잔의 주인을 찾아요.</p>
+            <div class="launch">
+              <a class="primary" href="games/04.html" aria-label="새벽 한 잔 게임 시작"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+              <a class="more" href="fieldbook.html#cafe" aria-label="카페 알바 직무 조사 읽기">직무 조사 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="printbit">체험 게임</div>
+          </article>
+          <article class="work">
+            <figure class="art"><img src="covers/05.jpg" alt="붉은 앞치마의 서윤이 국수 한 상을 들고 있는 동네 식당" width="1280" height="720"></figure>
+            <template><img src="pub-assets/diner.svg" alt="창가 3번 식탁에 나갈 국수 두 그릇과 양념장 한 종지" width="960" height="540"></template>
+            <div class="type">5탄 <span aria-hidden="true">◆</span> 음식점 홀서빙</div>
+            <h4>한 상의 온도</h4>
+            <p>점심시간, 국수 두 그릇에 양념장은 한 종지. 따로 달라고 한 손님은 어느 쪽일까요?</p>
+            <div class="launch">
+              <a class="primary" href="games/05.html" aria-label="한 상의 온도 게임 시작"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+              <a class="more" href="fieldbook.html#diner" aria-label="한 상의 온도 직무 조사 읽기">직무 조사 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="printbit">체험 게임</div>
+          </article>
+          <article class="work">
+            <figure class="art"><img src="covers/06.jpg" alt="꽃을 들고 연회장 원탁을 준비하는 서윤" width="1280" height="720"></figure>
+            <template><img src="pub-assets/banquet.svg" alt="꽃을 올린 연회장 원탁 옆 의자에 놓인 가방" width="960" height="540"></template>
+            <div class="type">6탄 <span aria-hidden="true">◆</span> 웨딩홀·뷔페 연회장 보조</div>
+            <h4>결혼식이 시작되기 전</h4>
+            <p>일곱 명이 함께 앉고 싶어 해요. 가방 하나만 놓인 여덟 자리 원탁으로 안내해도 될까요?</p>
+            <div class="launch">
+              <a class="primary" href="games/06.html" aria-label="결혼식이 시작되기 전 게임 시작"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+              <a class="more" href="fieldbook.html#banquet" aria-label="결혼식이 시작되기 전 직무 조사 읽기">직무 조사 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="printbit">체험 게임</div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <section id="post-office" aria-labelledby="post-title">
+      <div><h3 id="post-title">동네 우체통 <span id="stamp-count" aria-live="polite"></span></h3><strong id="mail-status" role="status"></strong><p id="post-guide"></p></div>
+      <div class="postage">
+        <button type="button" data-stamp="1" aria-haspopup="dialog"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdGFtcDAxIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYxY2MiIHN0cm9rZT0iI2NiYTU3YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMCAxMGg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNVoiLz48cGF0aCBmaWxsPSIjNzAzODQwIiBkPSJNMTkgMTloMjgydjI4MkgxOVoiLz48cGF0aCBmaWxsPSIjZmNlNmI5IiBkPSJNMjIgMjJoMjc2djI3NkgyMloiLz48cGF0aCBmaWxsPSIjZWQ5YzczIiBkPSJNMjUgMjVoMjcwdjI3MEgyNVoiLz4KPGc+CjxwYXRoIGZpbGw9IiNkMDc5NjAiIGQ9Ik0yNSA1MmgyNzB2MzlIMjVaIi8+CjxwYXRoIGZpbGw9IiNlNWVhZDYiIGQ9Ik0zMyA4MkgyODhWMTg3SDMzWiIvPgo8cGF0aCBmaWxsPSIjYTljY2JiIiBkPSJNMzMgODJoMTc3TDc1IDE3N0gzM1pNMTkwIDEzOGw3Mi01M2gyNnY5OWgtOThaIi8+CjxwYXRoIGZpbGw9IiNmZmYzY2MiIGQ9Ik04MCA4NWgxMXY4N0g4MFpNMTY5IDgzaDEzdjkyaC0xM1pNMjQ3IDgwaDEwdjk3aC0xMFoiLz4KPHBhdGggZmlsbD0iIzkwNDA0MiIgZD0iTTI1IDMyaDI3MHY0M2MtOCAxMy0yMyAxMy0zMCAwLTggMTMtMjMgMTMtMzAgMC04IDEzLTIzIDEzLTMwIDAtOCAxMy0yMyAxMy0zMCAwLTggMTMtMjMgMTMtMzAgMC04IDEzLTIzIDEzLTMwIDAtOCAxMy0yMyAxMy0zMCAwLTggMTMtMjMgMTMtMzAgMC04IDEzLTIzIDEzLTMwIDBaIi8+CjxwYXRoIGZpbGw9IiNkZDU4NTAiIGQ9Ik0yNSAyNWgyNzB2NDNxLTE1IDE5LTMwIDAtMTUgMTktMzAgMC0xNSAxOS0zMCAwLTE1IDE5LTMwIDAtMTUgMTktMzAgMC0xNSAxOS0zMCAwLTE1IDE5LTMwIDAtMTUgMTktMzAgMC0xNSAxOS0zMCAwWiIvPgo8cGF0aCBmaWxsPSIjZmZmMGJmIiBkPSJNNjQgMjVoMjhsLTcgNDNxLTE1IDE5LTMwIDBaTTEyMSAyNWgyOGwtNCA0M3EtMTUgMTktMzAgMFpNMTczIDI1aDI3bDUgNDNxLTE1IDE5LTMwIDBaTTIyOCAyNWgyN2wxMCA0M3EtMTUgMTktMzAgMFoiLz4KPHBhdGggZmlsbD0iI2E2NWM0MCIgZD0iTTI1IDE3MGgyNzB2MTI1SDI1WiIvPjxwYXRoIGZpbGw9IiNmZmNiNzkiIGQ9Ik0yNSAxNzdoMjcwdjEwN0gyNVoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2U4MTRlIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0yNSAyMTFoMjcwTTI1IDI1MWgyNzBNMTE4IDE3N2wtMjcgMTA3TTIzMyAxNzdsMjAgMTA3Ii8+CjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIyNTIiIHJ4PSIxMjUiIHJ5PSIyMyIgZmlsbD0iIzg3MzUzMSIgb3BhY2l0eT0iLjM5Ii8+CjwvZz4KPGcgc3Ryb2tlPSIjNTczNjMxIiBzdHJva2Utd2lkdGg9IjMuMiI+CjxwYXRoIGZpbGw9IiNmYmYwYzciIGQ9Ik02NCA5MWg3NXE0IDAgNCA1djM0bDE2IDMwdjI3SDQydi0yN2wxNy0zMFY5N3EwLTYgNS02WiIvPgo8cGF0aCBmaWxsPSIjNDM4NTg1IiBkPSJNNjcgOTloNjh2MjRINjdaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzVlZWRiIiBzdHJva2Utd2lkdGg9IjMuNCIgZD0iTTEwMCAxMDZoMjZtLTE1IDloMTUiLz4KPHBhdGggZmlsbD0iI2U0YjU4NiIgZD0iTTUxIDE1NWgxMDBsOSA4djIySDQydi0yMVoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjE1MDQ2IiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNiAxMSIgZD0iTTY3IDEzNmg2Nk02MCAxNDdoODIiLz4KPHBhdGggZmlsbD0iIzU2M2Q0MSIgZD0iTTY4IDE1NWgxNjNsLTkgNTRINjhaIi8+CjxwYXRoIGZpbGw9IiNlMjk3M2MiIGQ9Ik0xMjAgMTY2Yy0zLTEzIDQtNDMgMTQtNjMgNy0xNCAxNy0yMyAyOS0xNyAxMyA2IDEyIDE5IDcgMzJsLTIxIDUyWiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmU0YTUiIHN0cm9rZS13aWR0aD0iNiIgZD0iTTE0NyA5OGwxMiA5bS0yMSA1IDE1IDEwbS0yMiA1IDE1IDEwIi8+CjxwYXRoIGZpbGw9IiM2MTk4NTQiIGQ9Ik05MiAxNjZxLTI0LTYtMTUtMjYgOC02IDE0LTEtMi0xOCAxMy0yMCAxMyAwIDE2IDE1IDE1LTkgMTkgNyA1IDE1LTEwIDI3WiIvPgo8cGF0aCBmaWxsPSIjZTU0ZjQ3IiBkPSJNMTQxIDE2OGMtMTUtMjAtMS0zNCAxMy0zMCA3LTExIDMwLTggMzEgMTBsLTYgMTlaIi8+CjxwYXRoIGZpbGw9IiNlNTY4NGYiIGQ9Ik01MCAxNzFoMjA1bC0yOCA4MEg2OFoiLz4KPHBhdGggZmlsbD0iI2JkM2EzYyIgZD0iTTQ5IDE2NGgyMDN2MjFINDlaIi8+CjxwYXRoIHN0cm9rZT0iIzE3NGY0YyIgc3Ryb2tlLXdpZHRoPSIxMCIgZmlsbD0ibm9uZSIgZD0iTTc2IDE3Nmw5Ni04MSA1MiA2OSIvPgo8cGF0aCBzdHJva2U9IiM4NmM1YTAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgZD0iTTc3IDE3M2w5NC04MCIvPgo8cGF0aCBmaWxsPSIjZmZhZDUzIiBkPSJNMzkgMTYzaDE1OXYxOEgzOVoiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxNzIiIHI9IjgiIGZpbGw9IiNmYWU4YjkiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODAzNjM2IiBzdHJva2Utd2lkdGg9IjExIiBkPSJNNzggMTk5bDUgMzRtMTctMzQgNCAzNG0xOC0zNCAzIDM0bTE4LTM0IDIgMzRtMTgtMzR2MzQiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkMzgzIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik01OSAxODhoMTEwTTcyIDI0M2gxMDAiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSg1IDIyNCAxOTEpIiBzdHJva2U9IiM1NjM0M2QiIHN0cm9rZS13aWR0aD0iMy40Ij4KPHBhdGggZmlsbD0iI2M0NDY0ZSIgZD0iTTE3OSAxMzZsMTUtMjZoNjVsMTYgMjZ2MTIybC0yMyA4aC03M1oiLz4KPHBhdGggZmlsbD0iI2YyYTI5YiIgZD0iTTI1NCAxMzZoMjF2MTIybC0yMyA4WiIvPgo8cGF0aCBmaWxsPSIjZmZlNWNkIiBkPSJNMTc5IDEzNmg3NHYxMzBoLTc0WiIvPgo8cGF0aCBmaWxsPSIjZjI4NDkxIiBkPSJNMTc5IDEzNmg3NGwtMTMtMjZoLTQ2Wk0xOTQgMTAwaDY1djEyaC02NVoiLz4KPHBhdGggZmlsbD0iI2VkNjU3NiIgc3Ryb2tlPSJub25lIiBkPSJNMTgxIDE1MHExMyAxNCAyNCAxdDI0IDAgMjIgMHYtMTRoLTcwWk0xODEgMjM1cTE5LTExIDM3IDB0MzMgMHYyOWgtNzBaIi8+CjxwYXRoIGZpbGw9IiNlMzM0NTEiIGQ9Ik0yMTcgMTgxYy02LTgtMjgtNC0yNCAxMiAyIDE0IDE3IDI3IDIzIDI5IDEwLTQgMjQtMjAgMjQtMzEgMC0xMy0xNC0xOC0yMy0xMFoiLz4KPHBhdGggZmlsbD0iIzQ1ODc1YiIgZD0iTTIxNyAxODFxLTEwLTE0LTE5LThsNyA4LTUgNSAxNS0yIDkgNiAzLTcgMTAtMy05LTYtOSAzLTMtMTEtNSAzWiIvPgo8cGF0aCBzdHJva2U9IiNmZmYzYmIiIHN0cm9rZS13aWR0aD0iMy4yIiBkPSJNMjA1IDE5M3YybTExIDF2Mm0xMi02djJtLTYgMTF2Mm0tMTItMnYyIi8+CjxwYXRoIHN0cm9rZT0iI2ZmZWRlZCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTk3IDI0OGgzN00yMDEgMTIzaDI1Ii8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3MmUzNCIgc3Ryb2tlLXdpZHRoPSI5IiBkPSJNMjM3IDExNVY4N2wxOC04Ii8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjdlMiIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMjM3IDExNVY4N2wxOC04Ii8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgb3BhY2l0eT0iLjE0NSI+PHBhdGggc3Ryb2tlPSIjNjMyZDI3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iLjIgNSAuNiA5IC4zIDExIDIgMTkgLjcgNSIgZD0iTTI3IDI5aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDciLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSg5MCAxNjAgMTYwKSIgc3Ryb2tlPSIjZmZmZGUyIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iLjcgMTAgLjIgMyAuMTIgMTEgLjUgOSAuMyA2IiBkPSJNMjcgMjloMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgNyIvPjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzAzODQwIiBzdHJva2Utd2lkdGg9IjIuNSIgZD0iTTI1IDI1SDI5NVYyOTVIMjVaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMgMzQpIj48cGF0aCBmaWxsPSIjNzAzODQwIiBvcGFjaXR5PSIuNDUiIGQ9Ik0yIDNINjFWMzhMNTQgNDZIMloiLz48cGF0aCBmaWxsPSIjYjczNjQ2IiBzdHJva2U9IiNmZmVkYzUiIHN0cm9rZS13aWR0aD0iMi42IiBkPSJNMCAwSDU4VjM1TDUxIDQzSDBaIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNWQ3IiBzdHJva2Utd2lkdGg9IjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggOSkiPjxwYXRoIGQ9Ik05IDFDMCAxIDAgMjMgOSAyM0MxOCAyMyAxOCAxIDkgMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMSAwKSIgZD0iTTQgN0wxMCAyVjIzTTQgMjNIMTYiLz48L2c+PC9nPgo8L3N2Zz4K" width="320" height="320" alt=""><strong>편의점</strong><small>받는 방법</small></button>
+        <button type="button" data-stamp="2" aria-haspopup="dialog"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdGFtcDAyIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYxY2MiIHN0cm9rZT0iI2NiYTU3YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMCAxMGg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNVoiLz48cGF0aCBmaWxsPSIjMTc0YzUxIiBkPSJNMTkgMTloMjgydjI4MkgxOVoiLz48cGF0aCBmaWxsPSIjZmNlNmI5IiBkPSJNMjIgMjJoMjc2djI3NkgyMloiLz48cGF0aCBmaWxsPSIjOTlkZmQ0IiBkPSJNMjUgMjVoMjcwdjI3MEgyNVoiLz4KPGNpcmNsZSBjeD0iMjExIiBjeT0iODkiIHI9IjQ4IiBmaWxsPSIjZmZmMGFlIi8+CjxwYXRoIGQ9Ik0yNSAxMjRxMzAtMzggNjYtMjEgNDYtNTUgOTIgMCAyMSAyNCA1MCAzIDMxLTIxIDYyLTF2MTA4SDI1WiIgZmlsbD0iIzU5OTc4YyIvPgo8cGF0aCBmaWxsPSIjY2RlMWFkIiBkPSJNMjUgMTQwcTQ0LTQ4IDExNy01IDI3IDE4IDczLTQgNDAtMjQgODAtN3Y2OUgyNVoiLz4KPHBhdGggZmlsbD0iI2ZmZjVjZSIgZD0iTTk1IDYycTQtMTIgMTUtMTBjMS0xNSAyNS0xNiAzMCAwcTExLTIgMTUgMTBabTEyNiAxMnE0LTggMTUtOGM0LTE0IDI3LTExIDI5IDFxMTQtMSAxNyA3WiIvPgo8ZyBmaWxsPSIjZmZlMWExIj4KPHBhdGggZD0iTTI1IDEyN2g0MHY3MkgyNVpNMTEzIDEwOWgzMHY5N2gtMzBaTTEzMyAxMzJoMzB2NjFoLTMwWk0yNTAgMTE3aDQ1djg0aC00NVoiLz4KPHBhdGggZmlsbD0iI2NhNzM1MCIgZD0iTTI1IDExOGg0NnYxMEgyNVpNMTA4IDEwMmgzOXYxMGgtMzlabTEzNyA2aDUwdjEwaC01MFoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTQ4NTgyIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1kYXNoYXJyYXk9IjUgOSIgZD0iTTMxIDE0MGgzM201NC0xN2gyN20tMTIgMThoMjdtOTYtOWgzNG0tMzQgMTNoMzQiLz4KPC9nPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM0NDg0ODIiIHN0cm9rZS13aWR0aD0iMy41IiBkPSJNMjUgOTJxNTYtOCA5MC00NSA1MSAyOCAxODAgMzZNMTE1IDM5djY0bS0xNC01NWgyOCIvPgo8cGF0aCBmaWxsPSIjZTliNTY3IiBkPSJNMjUgMTg3aDI3MHYxMDhIMjVaIi8+CjxwYXRoIGZpbGw9IiM1MzkxOTMiIGQ9Ik0yNSAyMDNoMjcwdjc5SDI1WiIvPgo8cGF0aCBzdHJva2U9IiNmZmYxYzMiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTI1IDIxMGgyNzBNMjUgMjcxaDI3MCIvPgo8ZWxsaXBzZSBjeD0iMTY2IiBjeT0iMjQ4IiByeD0iMTE0IiByeT0iMTUiIG9wYWNpdHk9Ii41IiBmaWxsPSIjMTUzOTRjIi8+CjxnIHN0cm9rZT0iIzE2Mzk0NiIgc3Ryb2tlLXdpZHRoPSI0Ij4KPGcgZmlsbD0iIzI1MzQ0NCI+PGNpcmNsZSBjeD0iNzgiIGN5PSIyMjIiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMjI3IiBjeT0iMjIyIiByPSIzNCIvPjwvZz4KPGcgZmlsbD0iI2Y2ZTVhZiI+PGNpcmNsZSBjeD0iNzgiIGN5PSIyMjIiIHI9IjIyIi8+PGNpcmNsZSBjeD0iMjI3IiBjeT0iMjIyIiByPSIyMiIvPjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5Yjk3IiBzdHJva2Utd2lkdGg9IjUiIGQ9Ik03OCAyMDd2MzBtLTE1LTE1aDMwbTEzNC0xNXYzMG0tMTUtMTVoMzAiLz4KPHBhdGggZmlsbD0iI2YxNmMyYiIgZD0iTTE4NCAxMDRoODV2NjRoLTg1eiIvPgo8cGF0aCBmaWxsPSIjYWU0NTI4IiBkPSJNMjUxIDEwNGgxOHY2NGgtMThaIi8+CjxyZWN0IHg9IjE4MCIgeT0iOTUiIHdpZHRoPSI5MyIgaGVpZ2h0PSIxNSIgcng9IjUiIGZpbGw9IiNmZmE2NDciLz4KPHBhdGggZmlsbD0iI2ZmZjVjZiIgc3Ryb2tlPSJub25lIiBkPSJNMTg5IDE0NGg1OHY3aC01OFpNMjA3IDEyNGwxMi02IDEyIDYtMTIgNlptMCAzIDExIDZ2MTBsLTExLTZabTE0IDYgMTAtNnYxMGwtMTAgNloiLz4KPHJlY3QgeD0iMjQxIiB5PSIxMDQiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxOSIgcng9IjIiIGZpbGw9IiMyODQwNTAiLz4KPHBhdGggZD0iTTE4NiAxNjVoOTF2OWgtOTFaIiBmaWxsPSIjMmM0NjU0Ii8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNiIgZD0iTTcwIDEzOSA2MyA5NmwtMTMtNE04OCAxMjBsMzEtNDgiLz4KPGVsbGlwc2UgY3g9IjUxIiBjeT0iOTIiIHJ4PSIxMiIgcnk9IjkiIGZpbGw9IiNmZmYyYzciLz4KPGVsbGlwc2UgY3g9IjEyMCIgY3k9IjY5IiByeD0iMTMiIHJ5PSI5IiBmaWxsPSIjMWI1NTVjIi8+CjxwYXRoIGQ9Ik02OCAxMjlxLTEyIDMwLTE0IDYxbDM1LTQgMTEtNjBaIiBmaWxsPSIjNjdkN2JkIi8+CjxwYXRoIGQ9Ik01MCAxMzdsMTctMzNxMjYtNiA0MiAxNWwyMi02IDQgMTAtMjcgMTAtMTMgMjAtMjctNFoiIGZpbGw9IiMyMmE4OGUiLz4KPHBhdGggZD0iTTQ4IDExMHEtMTMgMTMtNSAyOWwyMiA0cTE3LTEzIDUtMzJaIiBmaWxsPSIjZmZlMDkzIi8+CjxlbGxpcHNlIGN4PSI1MiIgY3k9IjEyNSIgcng9IjExIiByeT0iMTUiIGZpbGw9IiNmZmY3YzkiLz4KPHBhdGggZD0iTTc4IDE0NXExMiA4IDIwIDIxbDIzIDQ0aDI2cTE5LTkgMTgtNDNsMzMgM3ExNC0xIDM0IDkgMzUgMTEgMzIgMzRoLTgxbC0xNiAxNC01OS0zLTM0LTU1WiIgZmlsbD0iIzM4YmJhMSIvPgo8cGF0aCBkPSJNMTQ0IDE1MHEtOCAzLTYgMTNsNyA4aDYxcTEwLTMgNi0xMmwtOS05WiIgZmlsbD0iIzkxNDkzMyIvPgo8cGF0aCBkPSJNMTQ1IDE2MGg1OXE2IDAgNyA0bC01IDdoLTYxWiIgZmlsbD0iIzQ5MmUzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xNTEgMjEzcTE2LTM3IDU0LTM3IDQ4LTEgNTQgMzdaIiBmaWxsPSIjNjhkNGI0Ii8+CjxwYXRoIGQ9Ik0xMDkgMjIyaDYybDIyLTE3aDM2djE4aC0zNGwtMTcgOGgtNjdaIiBmaWxsPSIjMjk0MjU3Ii8+CjxwYXRoIGQ9Ik00MCAyMDVxMjctNDggNjktMTNsNCAxNnEtMjctMjEtNjMgNloiIGZpbGw9IiM1ZGQ1YjgiLz4KPHBhdGggZD0iTTgxIDE5Mmw0IDMwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjgiLz4KPGNpcmNsZSBjeD0iODQiIGN5PSIyMjIiIHI9IjYiIGZpbGw9IiNlY2JlNzciLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQ1YzYyIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0xNzggMjAyaDI0bS0yMS03aDI0bS0xOC03aDIzIi8+CjxwYXRoIHN0cm9rZT0iI2U1ZmZkZSIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBkPSJNNTMgMTk4cTE0LTEzIDMwLTExbTctMjggMTMgMThtMTUgMzloMjZtNjctMzVxMTktMSAyOSAxMCIvPgo8cGF0aCBkPSJNMjU0IDE4NGgxNHYxNGgtMTBaIiBmaWxsPSIjZWE0ZDM2Ii8+CjwvZz4KPHBhdGggc3Ryb2tlPSIjZmZlZGJiIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xODggNjVoLTE4bTI2LTExaC0xMG04OCAxNzRoMTNtLTEwIDloOCIvPgo8ZyBmaWxsPSJub25lIiBvcGFjaXR5PSIuMTQ1Ij48cGF0aCBzdHJva2U9IiM2MzJkMjciIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIuMiA1IC42IDkgLjMgMTEgMiAxOSAuNyA1IiBkPSJNMjcgMjloMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgNyIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDkwIDE2MCAxNjApIiBzdHJva2U9IiNmZmZkZTIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIuNyAxMCAuMiAzIC4xMiAxMSAuNSA5IC4zIDYiIGQ9Ik0yNyAyOWgyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3Ii8+PC9nPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxNzRjNTEiIHN0cm9rZS13aWR0aD0iMi41IiBkPSJNMjUgMjVIMjk1VjI5NUgyNVoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMyAzNCkiPjxwYXRoIGZpbGw9IiMxNzRjNTEiIG9wYWNpdHk9Ii40NSIgZD0iTTIgM0g2MVYzOEw1NCA0NkgyWiIvPjxwYXRoIGZpbGw9IiMxMjZmNjgiIHN0cm9rZT0iI2ZmZWRjNSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGQ9Ik0wIDBINThWMzVMNTEgNDNIMFoiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY1ZDciIHN0cm9rZS13aWR0aD0iNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCA5KSI+PHBhdGggZD0iTTkgMUMwIDEgMCAyMyA5IDIzQzE4IDIzIDE4IDEgOSAxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxIDApIiBkPSJNMiA4UTIgMSA5IDFDMTUgMSAxOCA2IDE0IDExTDIgMjNIMTYiLz48L2c+PC9nPgo8L3N2Zz4K" width="320" height="320" alt=""><strong>배달</strong><small>받는 방법</small></button>
+        <button type="button" data-stamp="3" aria-haspopup="dialog"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdGFtcDAzIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYxY2MiIHN0cm9rZT0iI2NiYTU3YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMCAxMGg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNVoiLz48cGF0aCBmaWxsPSIjMjAzNjU0IiBkPSJNMTkgMTloMjgydjI4MkgxOVoiLz48cGF0aCBmaWxsPSIjZmNlNmI5IiBkPSJNMjIgMjJoMjc2djI3NkgyMloiLz48cGF0aCBmaWxsPSIjNjE4NGI0IiBkPSJNMjUgMjVoMjcwdjI3MEgyNVoiLz4KPGNpcmNsZSBjeD0iMjMzIiBjeT0iNzIiIHI9IjMwIiBmaWxsPSIjZmZkZDg5Ii8+CjxwYXRoIGZpbGw9IiNiYWUyZjEiIG9wYWNpdHk9Ii41NSIgZD0iTTY3IDk5cTUtMTEgMTYtOCA2LTEyIDE4LTYgMTAtMjEgMzMtNSAxMS0xIDE2IDExaDE5bDQgOFptMTI2LTM0cTEwLTExIDIxLTcgOC0xMyAyMyAxaDE4bDYgNloiLz4KPHBhdGggZmlsbD0iIzNiNTk4NyIgZD0iTTI1IDE0MlY5M2gyMVY3OGgyMHYzNmg0NVY5NGgzMlY3OGgxNHYxNGgxMnY0OGg3MlY5N2gyOVY3MWgyNXYxMjhIMjVaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmZDk4NCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSI0IDEwIiBkPSJNMTUwIDEwOWgxOG04MCAxaDM1TTMwIDExMWg0MW0tNDEgMTNoNTQiLz4KPHBhdGggZmlsbD0iIzg2YjVkMSIgZD0iTTI1IDEyNmgyNzB2MTA0SDI1WiIvPgo8cGF0aCBmaWxsPSIjMzE1OThkIiBkPSJNMjUgMTE2bDEwNS01MCAxNjUgNTR2MTZIMjVaIi8+CjxwYXRoIGZpbGw9IiM2MjhlYzIiIGQ9Ik0yNSAxMTkgMTMwIDc1bDE2NSA0OHY1SDI1WiIvPgo8cGF0aCBmaWxsPSIjZjVjODc1IiBkPSJNMjUgMTM2aDI3MHY3SDI1WiIvPgo8cGF0aCBmaWxsPSIjMzQ1Mjc3IiBkPSJNNDYgMTQ4aDYydjY1SDQ2Wm04NCAwaDYydjY1aC02MlptODMgMGg2MXY2NWgtNjFaIi8+CjxwYXRoIGZpbGw9IiNmZmNiNzkiIGQ9Ik01MSAxNTZoNTJ2NTdINTFabTg0IDBoNTJ2NTdoLTUyWm04MyAwaDUxdjU3aC01MVoiLz4KPHBhdGggZmlsbD0iIzRhNjI3NiIgZD0iTTI1IDIwOWgyNzB2ODZIMjVaIi8+CjxwYXRoIHN0cm9rZT0iI2U0YWQ1NCIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMjUgMjM5bDI4LTIxbTI0MiAzMC0xOS0yMU00NCAyOTVsNzQtNTltMTcwIDU5LTM2LTU1Ii8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5MzY1OCIgc3Ryb2tlLXdpZHRoPSIzLjYiIGQ9Ik01MiAxNDd2MzVtOTYtMzV2NDRtOTQtNDR2NDIiLz4KPHBhdGggZmlsbD0iI2ZmZmFiOSIgZD0iTTM4IDE3Mmg0OXY3SDM4Wm05MS0xNGg1NXY2aC01NVptODYgMmg0M3Y2aC00M1oiLz4KPGcgZmlsbD0iI2ZmYjI0MSIgc3Ryb2tlPSIjMjEzNzU3IiBzdHJva2Utd2lkdGg9IjMiPgo8cmVjdCB4PSIxMDkiIHk9IjgwIiB3aWR0aD0iNDIiIGhlaWdodD0iMjkiIHJ4PSI0Ii8+CjxwYXRoIHN0cm9rZT0iI2ZmZjJjYyIgZmlsbD0ibm9uZSIgZD0ibTExNiA5MSAxNCA3IDE0LTdtLTE0IDh2NW0tMTQtMTMgMTQtNiAxNCA2Ii8+CjwvZz4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjI0NiIgcng9IjEyNSIgcnk9IjE5IiBmaWxsPSIjMTIyNjQwIiBvcGFjaXR5PSIuNjgiLz4KPGcgc3Ryb2tlPSIjMTkyZjRiIiBzdHJva2Utd2lkdGg9IjQiPgo8cGF0aCBmaWxsPSIjZmZmMGM5IiBkPSJNNDggMTI5IDE2MiAxMTdsMjYgMTJ2ODNsLTEyNSAxMy0xNS02WiIvPgo8cGF0aCBmaWxsPSIjZDlhOTc4IiBkPSJNMTYxIDExOGwyNSAxMXY4NWwtMjUgNFoiLz4KPHBhdGggZmlsbD0iIzNjNzZhZSIgZD0iTTQ4IDE2NmwxMTMtMTB2MjJMNDggMTkwWiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGZpbGw9IiNlYTc0NDUiIGQ9Im00OCAxODkgMTEzLTExdjlMNDggMTk4WiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGZpbGw9IiNmZGYyZDAiIGQ9Im0xMDYgMTYxIDIyLTEgMTIgNS0xMCA1LTI0IDEgNi01WiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGZpbGw9IiMxOTJjNDQiIGQ9Ik01OSAyMTlsMTE1LTkgOTQgNHYxOGwtMTU4IDEyLTUxLTExWiIvPgo8ZyBmaWxsPSIjMjAzMDQ5Ij48Y2lyY2xlIGN4PSIxMTUiIGN5PSIyMzQiIHI9IjIyIi8+PGNpcmNsZSBjeD0iMTk4IiBjeT0iMjMxIiByPSIyNCIvPjxjaXJjbGUgY3g9IjI1MSIgY3k9IjIyNyIgcj0iMTkiLz48L2c+CjxnIGZpbGw9IiNkYWUxZDgiPjxjaXJjbGUgY3g9IjExNSIgY3k9IjIzNCIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxOTgiIGN5PSIyMzEiIHI9IjEyIi8+PGNpcmNsZSBjeD0iMjUxIiBjeT0iMjI3IiByPSI5Ii8+PC9nPgo8cGF0aCBmaWxsPSIjM2U4NWM4IiBkPSJtMTc0IDE0MiA2My01IDE4IDEyIDE3IDQxdjM0bC01MSA0LTE0LTIwLTMzIDJaIi8+CjxwYXRoIGZpbGw9IiM3YWJhZGQiIGQ9Im0xNzQgMTQyIDYzLTUgMTggMTItNDkgNVoiLz4KPHBhdGggZmlsbD0iIzI5NjhhYSIgZD0iTTIwNiAxNTRsNDktNSAxNyA0MXYzM2wtNDkgNS0xNy0xOFoiLz4KPHBhdGggZmlsbD0iIzIzNDM1ZiIgZD0ibTIxNSAxNjEgMzYtNCAxMyAyOS00NCA0WiIvPgo8cGF0aCBmaWxsPSIjYmZlN2VkIiBzdHJva2U9Im5vbmUiIGQ9Im0yMTggMTYzIDE3LTItMTEgMjVoLTJabTI1LTIgNi0xLTEwIDI0LTcgMVoiLz4KPHBhdGggZmlsbD0iIzIyM2Q1YiIgZD0iTTE4MCAxNTFsMTkgNiA2IDI3LTI1LTVaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMy41IiBkPSJNMTgxIDE5MWgxMG03MSAzIDItMTdoMTN2MTNtLTY5LTMtOC0xOWgtNyIvPgo8cGF0aCBmaWxsPSIjZmZjNzViIiBkPSJtMjE3IDIwMiAxMiAxdjEwaC0xMFptNDItMSAxMS0ydjExbC0xMSAxWiIvPgo8cGF0aCBmaWxsPSIjZWVlOWQyIiBkPSJtMjE5IDIxNiA1Ni01djEzbC01MiA2WiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMiIGQ9Im0yMzcgMTk5IDE2LTJtLTE1IDggMTUtMiIvPgo8L2c+CjxnIHN0cm9rZT0iIzY0M2MzMSIgc3Ryb2tlLXdpZHRoPSIzLjQiPgo8cGF0aCBmaWxsPSIjZWY5NDQxIiBkPSJtNjAgMTY4IDQ3LTYgMjQgMTN2NDJsLTQ4IDgtMjMtMTRaIi8+CjxwYXRoIGZpbGw9IiNmZmQxN2IiIGQ9Im02MCAxNjggNDctNiAyNCAxMy00OSA2WiIvPgo8cGF0aCBmaWxsPSIjZmJiNzU4IiBkPSJtODIgMTgxIDQ5LTZ2NDJsLTQ5IDhaIi8+CjxwYXRoIGZpbGw9IiNmNmVkZDEiIHN0cm9rZT0ibm9uZSIgZD0ibTc3IDE2OCAxMi0yIDI2IDEydjEzbC0xMiAydi0xMloiLz4KPHBhdGggZmlsbD0iI2Q4ODEzYyIgZD0ibTM2IDIxOSA2MS05IDMwIDE4djM5bC02MCAxMC0zMS0xNVoiLz4KPHBhdGggZmlsbD0iI2VlYjY1YyIgZD0ibTY3IDIzNSA2MC03djM5bC02MCAxMFoiLz4KPHBhdGggZmlsbD0iI2ZmZDg4NyIgZD0ibTM2IDIxOSA2MS05IDMwIDE4LTYwIDdaIi8+CjxwYXRoIGZpbGw9IiNkNDcyMzUiIGQ9Im0xMDkgMjE3IDM2LTcgMjEgOXY0MGwtMzYgOS0yMS0xMloiLz4KPHBhdGggZmlsbD0iI2ZlYzc2MCIgZD0ibTEwOSAyMTcgMzYtNyAyMSA5LTM2IDdaIi8+CjxwYXRoIGZpbGw9IiNmMDk3NDIiIGQ9Im0xMzAgMjI2IDM2LTd2NDBsLTM2IDlaIi8+CjxwYXRoIGZpbGw9IiNmZmYzY2IiIHN0cm9rZT0ibm9uZSIgZD0ibTU1IDIxOCAxNS0zIDI4IDE2djE4bC0xNCAydi0xOFptNzggMjAgMjYtNXYxM2wtMjYgNVoiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNzggMjY0aDExbS0xMS02aDE2bTQzLTE1IDE3LTMiLz4KPC9nPgo8ZyBmaWxsPSJub25lIiBvcGFjaXR5PSIuMTQ1Ij48cGF0aCBzdHJva2U9IiM2MzJkMjciIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIuMiA1IC42IDkgLjMgMTEgMiAxOSAuNyA1IiBkPSJNMjcgMjloMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgNyIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDkwIDE2MCAxNjApIiBzdHJva2U9IiNmZmZkZTIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIuNyAxMCAuMiAzIC4xMiAxMSAuNSA5IC4zIDYiIGQ9Ik0yNyAyOWgyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3Ii8+PC9nPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMyMDM2NTQiIHN0cm9rZS13aWR0aD0iMi41IiBkPSJNMjUgMjVIMjk1VjI5NUgyNVoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMyAzNCkiPjxwYXRoIGZpbGw9IiMyMDM2NTQiIG9wYWNpdHk9Ii40NSIgZD0iTTIgM0g2MVYzOEw1NCA0NkgyWiIvPjxwYXRoIGZpbGw9IiMyNDUwOWEiIHN0cm9rZT0iI2ZmZWRjNSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGQ9Ik0wIDBINThWMzVMNTEgNDNIMFoiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY1ZDciIHN0cm9rZS13aWR0aD0iNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCA5KSI+PHBhdGggZD0iTTkgMUMwIDEgMCAyMyA5IDIzQzE4IDIzIDE4IDEgOSAxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxIDApIiBkPSJNMiA0UTktMSAxNCAzQzE3IDggMTMgMTIgOCAxMkMxNyAxMSAxOSAyMCAxMiAyM1E3IDI1IDIgMjEiLz48L2c+PC9nPgo8L3N2Zz4K" width="320" height="320" alt=""><strong>물류센터</strong><small>받는 방법</small></button>
+        <button type="button" data-stamp="4" aria-haspopup="dialog"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdGFtcDA0IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYxY2MiIHN0cm9rZT0iI2NiYTU3YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMCAxMGg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNVoiLz48cGF0aCBmaWxsPSIjNjQzZTQwIiBkPSJNMTkgMTloMjgydjI4MkgxOVoiLz48cGF0aCBmaWxsPSIjZmNlNmI5IiBkPSJNMjIgMjJoMjc2djI3NkgyMloiLz48cGF0aCBmaWxsPSIjZmZiNTdiIiBkPSJNMjUgMjVoMjcwdjI3MEgyNVoiLz4KPHBhdGggZmlsbD0iI2VjODA1OCIgZD0iTTI1IDI1aDI3MHY3MkgyNVoiLz4KPHBhdGggZmlsbD0iI2ZjOTg1OSIgZD0iTTI1IDY3aDI3MHY0NEgyNVoiLz4KPGNpcmNsZSBjeD0iMjA4IiBjeT0iOTIiIHI9IjUxIiBmaWxsPSIjZmZkYjgzIi8+CjxjaXJjbGUgY3g9IjIwOCIgY3k9IjkyIiByPSI0MiIgZmlsbD0iI2ZmZjNiMCIvPgo8cGF0aCBmaWxsPSIjZmZlNmFlIiBkPSJNMTA3IDY4cTMtOCAxMy05IDExLTE5IDI1LTMgMTItNCAyMiAxMlptMTMyIDE3cTYtMTEgMTQtOCAxMy0yMiAyNSAxIDktMyAxNiA3WiIvPgo8cGF0aCBmaWxsPSIjYzg2YTQ0IiBkPSJNMjUgMTYzdi01NWwyNS0xNiAzMCAyMlY5OWgyMWwxMS0xMiAyNiAxMnYxMWgyN3YtOWgxNHYyMGg2M1Y5NWgyMFY2NGgxNXYyOWgxOHY3MFoiLz4KPHBhdGggZmlsbD0iIzY0M2I0MCIgZD0iTTI1IDEzOHE0Mi0yMyA3OC0xMGwyNy0xOCAzMCAyMCAzMS0xMCAzMyA0IDQ2LTI0IDI1IDN2MTE1SDI1WiIvPgo8cGF0aCBzdHJva2U9IiNmZmM0ODAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iMyA2IiBkPSJNOTEgMTA2aDE5bTUgMGgxM20xMjkgMTBoMjUiLz4KPHBhdGggZmlsbD0iI2M0OTk3MCIgZD0iTTI1IDE1MWgyNzB2NDZIMjVaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmZjJjMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIxMyAxNSIgZD0iTTI1IDE2NmgyNjkiLz4KPGcgc3Ryb2tlPSIjMzQzNjNlIiBzdHJva2Utd2lkdGg9IjMiPgo8cGF0aCBmaWxsPSIjMTQ3NzZiIiBkPSJNODEgMTcydi01MnEwLTE2IDE1LTE2bDk0LTYgMjggMTBxOSA0IDEwIDE3djQ2bC0zOCA4WiIvPgo8cGF0aCBmaWxsPSIjMzU5OTg4IiBkPSJtODEgMTIzIDEwNC00IDggNTYtMTEyIDFaIi8+CjxwYXRoIGZpbGw9IiMyOTNlNDAiIGQ9Im05MSAxMjUgODgtMyAzIDI2LTkxIDNaTTE5MyAxMTlsMjQgNSA1IDIyLTI2IDFaIi8+CjxwYXRoIGZpbGw9IiNmODk1NTQiIHN0cm9rZT0ibm9uZSIgZD0iTTg3IDE1NGg4NnY4SDg3WiIvPgo8cGF0aCBzdHJva2U9IiNmNmQ2YTEiIGQ9Ik0xMDkgMTI2djIybTIwLTIydjIwbTE4LTIwdjIwbTE5LTIxdjIwIi8+CjxwYXRoIHN0cm9rZT0iI2IzZTNjYyIgZD0ibTEwMiAxMjgtNyAxM200My0xMi00IDhtMjItMTEtNSAxMW00My0xMCA2IDExIi8+CjxwYXRoIGZpbGw9IiNmZmQ0NzciIGQ9Ik05NyAxNzJhMTMgMTMgMCAxIDAgMjYgMCAxMyAxMyAwIDEgMC0yNiAwTTE2OSAxNzJhMTMgMTMgMCAxIDAgMjYgMCAxMyAxMyAwIDEgMC0yNiAwIiBzdHJva2Utd2lkdGg9IjgiLz4KPHBhdGggZD0iTTU2IDExNnY5MWg5di05MVoiIGZpbGw9IiNmNWQyOTMiLz4KPGNpcmNsZSBjeD0iNjAiIGN5PSIxMTAiIHI9IjI2IiBmaWxsPSIjMjQ1NzU1Ii8+CjxwYXRoIGZpbGw9IiNmZmVmZDIiIHN0cm9rZT0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTAgOTZoMjBxNCAwIDQgNXYxOWgtM3Y0aC01di00SDU0djRoLTV2LTRoLTN2LTE5cTAtNSA0LTVabTAgNnY4aDIwdi04Wm0yIDExYTIgMiAwIDEgMCAwIDQgMiAyIDAgMSAwIDAtNFptMTYgMGEyIDIgMCAxIDAgMCA0IDIgMiAwIDEgMCAwLTRaIi8+CjxyZWN0IHg9IjQ1IiB5PSIxNDAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNyIgcng9IjIiIGZpbGw9IiNmZmYwYzciLz4KPHBhdGggc3Ryb2tlPSIjY2Q0ZTM1IiBkPSJNNTIgMTQ4aDE2bS0xNiA5aDltLTkgMTBoMTYiLz4KPC9nPgo8cGF0aCBmaWxsPSIjYzA3MTQwIiBkPSJNMjUgMTk2aDI3MHY5OUgyNVoiLz4KPHBhdGggZmlsbD0iI2U2OWI1NyIgZD0iTTI1IDIwMmgyNzB2MzlIMjVaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkwNDgzMSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMjUgMjQxaDI3ME0yNSAyNTdoMjcwTTU3IDIwM2wtMzIgNDBtMjYwLTM4IDEwIDIxIi8+CjxlbGxpcHNlIGN4PSIxNzIiIGN5PSIyNTgiIHJ4PSIxMTIiIHJ5PSIyMSIgZmlsbD0iIzdmNDEzNCIvPgo8ZyBzdHJva2U9IiM0NTMxMzIiIHN0cm9rZS13aWR0aD0iMy43Ij4KPGVsbGlwc2UgY3g9IjE2OCIgY3k9IjI0OCIgcng9IjEwMiIgcnk9IjI1IiBmaWxsPSIjZjFjNTk3Ii8+CjxlbGxpcHNlIGN4PSIxNjgiIGN5PSIyNDQiIHJ4PSIxMDIiIHJ5PSIyMyIgZmlsbD0iI2ZmZjVjZiIvPgo8ZWxsaXBzZSBjeD0iMTY4IiBjeT0iMjQ1IiByeD0iNzMiIHJ5PSIxNSIgZmlsbD0iI2JiNjQ1MCIvPgo8cGF0aCBmaWxsPSIjZmZmMGJhIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTYgMTgxcTU0LTM1IDYyIDJjOSAzOS00MiA1My03NCA0Mmw4LTEzcTQwIDEwIDUyLTE5IDQtMjItMzggMVoiLz4KPHBhdGggZmlsbD0iIzE5Njc1ZiIgZD0iTTkwIDE2NWMwIDUzIDI0IDc4IDQ2IDg0cTI4IDggNTktMWMyNy04IDQyLTM3IDQzLTg1WiIvPgo8cGF0aCBmaWxsPSIjMTA1MDRmIiBzdHJva2U9Im5vbmUiIGQ9Ik0yMzIgMTc5cS0yNiA1Ny0xMTYgNTRjMTcgMjMgOTUgMzcgMTE2LTU0WiIvPgo8ZWxsaXBzZSBjeD0iMTY0IiBjeT0iMTY1IiByeD0iNzUiIHJ5PSIyOCIgZmlsbD0iI2ZmZjFjNSIvPgo8ZWxsaXBzZSBjeD0iMTY0IiBjeT0iMTY2IiByeD0iNjUiIHJ5PSIyMSIgZmlsbD0iI2FjNTQyZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjljNTcyIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xMTAgMTgwcS0yOC0yMiAyOC0yOHQ4MiAxME0xMTcgMjE4cTYgMTEgMTcgMTQiLz4KPHBhdGggZmlsbD0iI2ZmZjJjZSIgZD0iTTE2MSAxNzlxLTcyLTI0LTI5LTE4IDEwIDcgMjAgOC0zOS0yMS03LTEzIDQgNSAxMCA3LTgtMTIgNS0xMSAxMS0yIDYgMTIgMTctMTUgMjUtOC0yIDYtMjAgMTMgMTgtMyAzMC0xMCAxOSA3LTMwIDIwWiIvPgo8cGF0aCBzdHJva2U9IiNmZmYyY2UiIHN0cm9rZS13aWR0aD0iMyIgZD0iTTE2MCAxNjNsNCAyMCIvPgo8cGF0aCBmaWxsPSIjZmZjYjY3IiBkPSJNMTQzIDIyMGEyMSAxOCAwIDAgMSA0MiAwWiIvPgo8cGF0aCBzdHJva2U9IiNmZmYzYzUiIHN0cm9rZS13aWR0aD0iMyIgZD0iTTEzOSAyMjVoNTBtLTQyIDZoMzRNMTU4IDE5N3YtMm0xNiAzIDMtM20tMzQgOS02LTNtNDcgNCA3LTUiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmQ0IiBzdHJva2Utd2lkdGg9IjUiIGQ9Ik0xNTggMTMzYy0xOS0xNiAxOC0yMi0yLTQzbTI4IDM5Yy0yMS0xNyAxNi0yNC0xLTUyIi8+CjxnIGZpbGw9IiM2NTM4MzIiIHN0cm9rZT0iIzRjMzAyOSIgc3Ryb2tlLXdpZHRoPSIyIj4KPGVsbGlwc2UgY3g9IjU4IiBjeT0iMjM1IiByeD0iMTYiIHJ5PSI5IiB0cmFuc2Zvcm09InJvdGF0ZSgzMCA1OCAyMzUpIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iMjU2IiByeD0iMTMiIHJ5PSI4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjMgNTAgMjU2KSIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYmM3NiIgc3Ryb2tlLXdpZHRoPSIyLjYiIGQ9Ik00NiAyMjlxNCA1IDEzIDVsMTAgN20tMzAgMTkgMTAtNiAxMS0xIi8+CjxnIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii4xNDUiPjxwYXRoIHN0cm9rZT0iIzYzMmQyNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9Ii4yIDUgLjYgOSAuMyAxMSAyIDE5IC43IDUiIGQ9Ik0yNyAyOWgyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3Ii8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoOTAgMTYwIDE2MCkiIHN0cm9rZT0iI2ZmZmRlMiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9Ii43IDEwIC4yIDMgLjEyIDExIC41IDkgLjMgNiIgZD0iTTI3IDI5aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDciLz48L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY0M2U0MCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0yNSAyNUgyOTVWMjk1SDI1WiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzIDM0KSI+PHBhdGggZmlsbD0iIzY0M2U0MCIgb3BhY2l0eT0iLjQ1IiBkPSJNMiAzSDYxVjM4TDU0IDQ2SDJaIi8+PHBhdGggZmlsbD0iI2E4NDcyOSIgc3Ryb2tlPSIjZmZlZGM1IiBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTAgMEg1OFYzNUw1MSA0M0gwWiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjVkNyIgc3Ryb2tlLXdpZHRoPSI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDkpIj48cGF0aCBkPSJNOSAxQzAgMSAwIDIzIDkgMjNDMTggMjMgMTggMSA5IDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjEgMCkiIGQ9Ik0xMyAyM1YxTDEgMTdIMTgiLz48L2c+PC9nPgo8L3N2Zz4K" width="320" height="320" alt=""><strong>카페</strong><small>받는 방법</small></button>
+        <button type="button" data-stamp="5" aria-haspopup="dialog"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdGFtcDA1IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYxY2MiIHN0cm9rZT0iI2NiYTU3YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMCAxMGg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNVoiLz48cGF0aCBmaWxsPSIjNWIzNDMwIiBkPSJNMTkgMTloMjgydjI4MkgxOVoiLz48cGF0aCBmaWxsPSIjZmNlNmI5IiBkPSJNMjIgMjJoMjc2djI3NkgyMloiLz48cGF0aCBmaWxsPSIjZmZjZTc4IiBkPSJNMjUgMjVoMjcwdjI3MEgyNVoiLz4KPHBhdGggZmlsbD0iI2Y1YWY1NCIgZD0iTTI1IDI1aDI3MHY1N0gyNVoiLz4KPHBhdGggZmlsbD0iIzg3NDgzNSIgZD0iTTI1IDgwaDI3MHY5SDI1Wk03MyA4NWg5djcwaC05Wm03MCAwaDl2NzBoLTlabTcwIDBoOXY3MGgtOVpNMjUgMTEwaDI3MHY3SDI1WiIvPgo8cGF0aCBmaWxsPSIjYjc1MDMwIiBkPSJNMjUgMjVoMjcwdjQ2bC0xNSAzLTM2LTYtNi0yMy0xIDIzLTQ0IDctNC0yOC00IDI1LTM5LTEtNC0zMi0yIDMwLTQ2IDQtMy0zMC0yIDI1LTY0IDRaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3YjM2OSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNOTggNjJsMzYtM20xOCAyaDI3bTE5IDMgMzItNG0xNy0zIDMyIDVoMTMiLz4KPHBhdGggZD0iTTEwNSAyNWg5djEzbTEwMi0xM3YxMiIgc3Ryb2tlPSIjNzA0NTJlIiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZmlsbD0iI2YyOGYyZCIgZD0iTTg5IDQ4cTAtMTMgMjAtMTN0MjAgMTN2MjFxMCAxNC0yMCAxNFQ4OSA2OVptMTA4LTJxMC0xMiAxOS0xMnQxOSAxMnYyM3EwIDExLTE5IDExdC0xOS0xMVoiIHN0cm9rZT0iIzg1M2UyOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGY4NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNOTUgNTFoMjltLTI5IDdoMjltLTI5IDdoMjltODAtMTdoMjVtLTI1IDhoMjVtLTI1IDhoMjUiLz4KPHBhdGggZmlsbD0iI2NmN2M0MyIgZD0iTTI1IDE0N2gyNzB2MTQ4SDI1WiIvPgo8cGF0aCBmaWxsPSIjYTk2MTM2IiBkPSJNMjUgMTcwaDI3MHYxMEgyNVoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzU0MzMxIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yNSAxNTFoMjcwbS0yNzAgODJoMjcwTTY2IDE1MmwtNDEgNzRtMTg5LTczIDc0IDE0MiIvPgo8cGF0aCBmaWxsPSIjNzEzZDJmIiBkPSJNMjUgMjA5bDIyOS0zMyA0MSAyN3Y3NWwtMjM5IDE3LTMxLTI3WiIvPgo8cGF0aCBmaWxsPSIjNTAyZTJjIiBkPSJNMjUgMjE4bDIyOC0zNSA0MiAzNHY1M0w1NyAyODhsLTMyLTI4WiIvPgo8ZWxsaXBzZSBmaWxsPSIjMjcxZjIyIiBvcGFjaXR5PSIuNyIgY3g9IjEzNCIgY3k9IjI1NCIgcng9Ijc5IiByeT0iMTciLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmYmUzIiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik0xMDIgMTE5Yy0xOC0xNiAxMi0xOSAxLTM2bTI4IDMyYy0xNS0xNSAxMy0yNyAwLTQ1bTMwIDQ5Yy0xOC0xOCAxMi0yMCAwLTM2Ii8+CjxnIHN0cm9rZT0iIzUxMmYyOSIgc3Ryb2tlLXdpZHRoPSI0Ij4KPHBhdGggZmlsbD0iIzE5NDc1MSIgZD0iTTkyIDIzNXYxN3E0MCAxOCA4NCAwdi0xN1oiLz4KPHBhdGggZmlsbD0iIzIxNGU1NiIgZD0iTTM0IDE1OWM1IDYzIDU1IDkyIDk4IDkyczk0LTIyIDEwMy04N1oiLz4KPHBhdGggZmlsbD0iIzQyNzY3NCIgc3Ryb2tlPSJub25lIiBkPSJNMzkgMTY1cTMgNDMgNDkgNjcgMzEgMTAgNjEgOC00MC0xNC00Ni03MloiLz4KPGVsbGlwc2UgY3g9IjEzNSIgY3k9IjE1OSIgcng9IjEwMSIgcnk9IjU1IiBmaWxsPSIjZmZmMWNiIi8+CjxlbGxpcHNlIGN4PSIxMzUiIGN5PSIxNjIiIHJ4PSI5MCIgcnk9IjQ1IiBmaWxsPSIjY2E3MjJjIiBzdHJva2U9IiNiMDc5NDMiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZWxsaXBzZSBjeD0iMTM1IiBjeT0iMTY2IiByeD0iODciIHJ5PSIzOSIgZmlsbD0iI2U1YTc0NCIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmM2I4IiBzdHJva2Utd2lkdGg9IjUiPgo8cGF0aCBkPSJNNjMgMTUwYzEwIDgtMiAzOSA1NSA0NyA0NiA3IDEwMi0xNSA4OC0zOC04LTEzLTMwLTEyLTMyLTUtOCAxOC03MyAzMi04NSA1Ii8+CjxwYXRoIGQ9Ik01OSAxNTlxLTMgMjIgMzUgMjl0ODQtNGMyOS03IDE3LTMxIDAtMTctMTMgMTUtNzAgMjgtOTYgMXEtMjAtMjIgMTctMzQiLz4KPHBhdGggZD0iTTEwOCAxOTRjLTMzLTIwLTU5LTIxLTM1LTQzcTE5LTIzIDc1LTZ0LTE4IDMwYy0yMiAzLTU0LTYtNDEtMTcgMTktMTkgNzkgNyAxMDUtMTIiLz4KPHBhdGggZD0iTTgzIDEzN2MtMTUgMzIgNjEgNjUgODYgMzFxMTktMjEgMjQtMiIvPgo8L2c+CjxwYXRoIGZpbGw9IiNmZmYwYmMiIGQ9Ik04MiAxMzJjLTI4IDE3IDYgMzEgMzUgMTdzLTgtMzUtMzUtMTdaIiBzdHJva2U9IiNhMDViMjciIHN0cm9rZS13aWR0aD0iMiIvPgo8ZWxsaXBzZSBjeD0iOTgiIGN5PSIxMzkiIHJ4PSIxMyIgcnk9IjkiIGZpbGw9IiNmZmE3MTQiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzU1YzM2IiBzdHJva2Utd2lkdGg9IjgiIGQ9Ik0xMzEgMTMybDM3IDI3bS01MS0yMSAzNiAyNW0tNDItMTQgMzEgMjQiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWViNzQxIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xMjkgMTMwbDM2IDI2bS00NS0xNCAzMCAyMW0tNDEtMTMgMzAgMTkiLz4KPHBhdGggc3Ryb2tlPSIjMjUyYzMzIiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik05OCAxNTBsMjkgMTJtLTMxIDAgMjEgOG0tMjQtMyAzNi0xOG0tMjMgMjQgMjMtMTgiLz4KPHBhdGggc3Ryb2tlPSIjZmE4YjM4IiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik0xMzUgMTcxbDI2LTEybS0xNSAxNyAyNi0xM20tMTcgMTcgMjAtMTEiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTE4MTM1IiBzdHJva2Utd2lkdGg9IjQuOCIgZD0iTTczIDE2NGE1IDQgMCAxIDAgMSAwbTQ5IDE4YTUgNCAwIDEgMCAxIDBtNjEtNDVhNCAzIDAgMSAwIDEgMG0tNSAzOWE0IDMgMCAxIDAgMSAwIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTZiMyIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNNjEgMjExcTM1IDM0IDkzIDMxbS02Ny0yMiA5IDdtMy0zIDEwIDZtNC0zIDEwIDUiLz4KPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBzdHJva2U9IiM3MDM4MjgiIHN0cm9rZS13aWR0aD0iOCIgZD0ibTE0NiAxNTggMTE5LTgzTTE1MyAxNjRsMTI2LTcyIi8+CjxwYXRoIHN0cm9rZT0iI2UxOWQ1NSIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Im0xNDYgMTU3IDExOS04M00xNTMgMTYzbDEyNi03MiIvPgo8cGF0aCBzdHJva2U9IiMyNjRjNGQiIHN0cm9rZS13aWR0aD0iOSIgZD0ibTIzMyA5NyAzMi0yMm0tMjIgMzggMzYtMjEiLz48L2c+CjxlbGxpcHNlIGN4PSIyMzciIGN5PSIyNjEiIHJ4PSI0NyIgcnk9IjEwIiBmaWxsPSIjMzIyNDI4Ii8+CjxnIHN0cm9rZT0iIzVkMzIyYyIgc3Ryb2tlLXdpZHRoPSIzIj4KPHBhdGggZmlsbD0iI2ZmZTRiMiIgZD0iTTE5MyAyMjlxNCAzMiA0NCAzMnQ0NS0zM1oiLz4KPGVsbGlwc2UgY3g9IjIzNyIgY3k9IjIyOCIgcng9IjQ1IiByeT0iMjMiIGZpbGw9IiNmZmYyY2QiLz4KPGVsbGlwc2UgY3g9IjIzNyIgY3k9IjIzMCIgcng9IjM1IiByeT0iMTQiIGZpbGw9IiM5NzI1MTYiLz4KPC9nPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlOTVlMjAiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTIxMyAyMzBxMTMtMTQgMzgtNCIvPgo8cGF0aCBkPSJNMjE3IDIzMmw4LTRtMTggOSA4LTRtLTE2LTkgNy0zIiBzdHJva2U9IiM3NWExNGMiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNMjMwIDIzNmgxbTExLThoMW0xMi0xaDFtLTI3LThoMSIgc3Ryb2tlPSIjZmZlN2EyIiBzdHJva2Utd2lkdGg9IjQiLz4KPGcgZmlsbD0ibm9uZSIgb3BhY2l0eT0iLjE0NSI+PHBhdGggc3Ryb2tlPSIjNjMyZDI3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iLjIgNSAuNiA5IC4zIDExIDIgMTkgLjcgNSIgZD0iTTI3IDI5aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDciLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSg5MCAxNjAgMTYwKSIgc3Ryb2tlPSIjZmZmZGUyIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iLjcgMTAgLjIgMyAuMTIgMTEgLjUgOSAuMyA2IiBkPSJNMjcgMjloMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgNyIvPjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWIzNDMwIiBzdHJva2Utd2lkdGg9IjIuNSIgZD0iTTI1IDI1SDI5NVYyOTVIMjVaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMgMzQpIj48cGF0aCBmaWxsPSIjNWIzNDMwIiBvcGFjaXR5PSIuNDUiIGQ9Ik0yIDNINjFWMzhMNTQgNDZIMloiLz48cGF0aCBmaWxsPSIjYTczNDIxIiBzdHJva2U9IiNmZmVkYzUiIHN0cm9rZS13aWR0aD0iMi42IiBkPSJNMCAwSDU4VjM1TDUxIDQzSDBaIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNWQ3IiBzdHJva2Utd2lkdGg9IjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggOSkiPjxwYXRoIGQ9Ik05IDFDMCAxIDAgMjMgOSAyM0MxOCAyMyAxOCAxIDkgMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMSAwKSIgZD0iTTE1IDJINEwzIDEyUTE2IDYgMTYgMTdDMTYgMjQgNiAyNiAyIDIxIi8+PC9nPjwvZz4KPC9zdmc+Cg==" width="320" height="320" alt=""><strong>국숫집</strong><small>받는 방법</small></button>
+        <button type="button" data-stamp="6" aria-haspopup="dialog"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdGFtcDA2IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYxY2MiIHN0cm9rZT0iI2NiYTU3YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMCAxMGg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNWg1YTUgNSAwIDAgMCAxMCAwaDVoNWE1IDUgMCAwIDAgMTAgMGg1aDVhNSA1IDAgMCAwIDEwIDBoNXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NXY1YTUgNSAwIDAgMCAwIDEwdjV2NWE1IDUgMCAwIDAgMCAxMHY1djVhNSA1IDAgMCAwIDAgMTB2NWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNWgtNWE1IDUgMCAwIDAtMTAgMGgtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNXYtNWE1IDUgMCAwIDAgMC0xMHYtNVoiLz48cGF0aCBmaWxsPSIjNGMzODVkIiBkPSJNMTkgMTloMjgydjI4MkgxOVoiLz48cGF0aCBmaWxsPSIjZmNlNmI5IiBkPSJNMjIgMjJoMjc2djI3NkgyMloiLz48cGF0aCBmaWxsPSIjZTJhZGMyIiBkPSJNMjUgMjVoMjcwdjI3MEgyNVoiLz4KPHBhdGggZmlsbD0iIzk2NTU3OCIgZD0iTTI1IDI1aDI3MHYyNzBIMjVaIi8+CjxwYXRoIGZpbGw9IiNmZmM2YTgiIGQ9Ik02NyAxODVWMTExQzY3IDEgMjQ2IDEgMjQ2IDExMXY3NFoiLz4KPHBhdGggZmlsbD0iI2ZmZGZhOCIgZD0iTTgwIDE3M3YtNjRjMC04OSAxNTQtODkgMTU0IDB2NjRaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NiODE2YiIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMTU4IDM1djExMU04MCA5OWgxNTBtLTcwLTEgNTMtNDNtLTU3IDQzLTQ5LTQzIi8+CjxwYXRoIGZpbGw9IiNjMzZhODQiIGQ9Ik0yNSAyNWg3OXEwIDcxLTQ4IDk1bDE4IDc1LTQ5IDI1Wm0yNzAgMGgtNzFxMCA2NSAzOSA5M2wtMjAgNzQgNTIgMjBaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwOWY5NyIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNODcgMzJxLTIgNTMtNDAgNzZsLTkgNThtMjA2LTEzMnExIDM5IDMwIDY5bDkgNTkiLz4KPHBhdGggc3Ryb2tlPSIjZmZjZTc4IiBzdHJva2Utd2lkdGg9IjYiIGQ9Im0yOCAxMjMgMjktOG0yMDQtMSAzMiA5Ii8+CjxwYXRoIGZpbGw9IiNmZmYwYjkiIGQ9Ik0yNSAxNzlxMTktNDAgNDUtMjl0MzkgMzRoMTEwcTEyLTQzIDQ3LTQwbDI5IDEwdjEwMUgyNVoiLz4KPHBhdGggZmlsbD0iIzQxNzE2YiIgZD0iTTI1IDE4NXExMy0zNyAzOS0yOXQyOCAyOGgxMzVxOS0zNyAzOS0zNCAxNSAyIDI5IDEzdjY5SDI1WiIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3NTQ1NTMiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTQ4IDg4cTMyIDMxIDY2IDN0OTUtMXEzMSAyOCA3OS0xOCIvPgo8ZyBmaWxsPSIjZmZmNWJhIj48Y2lyY2xlIGN4PSI2NSIgY3k9IjEwMiIgcj0iNSIvPjxjaXJjbGUgY3g9IjkxIiBjeT0iMTAyIiByPSI1Ii8+PGNpcmNsZSBjeD0iMjI1IiBjeT0iMTAxIiByPSI2Ii8+PGNpcmNsZSBjeD0iMjUzIiBjeT0iOTciIHI9IjUiLz48Y2lyY2xlIGN4PSIyNzIiIGN5PSI4NyIgcj0iNCIvPjwvZz4KPHBhdGggZmlsbD0iI2QxOGE5MiIgZD0iTTI1IDIwM3ExMzItNjMgMjcwIDB2OTJIMjVaIi8+CjxwYXRoIGZpbGw9IiNmY2RmYjciIGQ9Ik0yNSAyMTVoMjcwdjgwaC0yMWwtOS00NS04IDQ1aC00NGwtOC00NS0xMyA0NWgtNTFsLTEyLTM5LTUgMzlINzhsLTUtNTMtMTQgNTNIMjVaIi8+CjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIyMTgiIHJ4PSIxMzkiIHJ5PSI1MyIgZmlsbD0iIzc4M2U1YiIvPgo8cGF0aCBmaWxsPSIjZmZmMmNmIiBkPSJNMjUgMjA2YzExLTI4IDc1LTUwIDEzNS01MHMxMjQgMjIgMTM1IDUwdjIyYy0xMCAyNC03NyA0Mi0xMzUgNDJTMzYgMjUyIDI1IDIyOFoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGRhMTc3IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yOCAyMzNRMTMyIDMwMSAyOTAgMjMzIi8+CjxlbGxpcHNlIGZpbGw9IiNlM2FkOGYiIGN4PSIxNTMiIGN5PSIxODYiIHJ4PSI1NSIgcnk9IjEyIi8+CjxnIHN0cm9rZT0iIzY4NDA1MyIgc3Ryb2tlLXdpZHRoPSIzIj4KPHBhdGggZmlsbD0iI2I4NmE0MyIgZD0iTTEzMyAxMThsLTExIDE0cS05IDI0IDIwIDQybC03IDlxMjIgNyA0NCAwbC04LTlxMzYtMjUgMjAtNDNsLTEwLTEzWiIvPgo8cGF0aCBmaWxsPSIjZTNhMTUxIiBkPSJNMTM4IDEyMWMtMTQgMTUtMTcgMzUgMTIgNTFsLTMgMTRoMTR2LTY2WiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGY4NiIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMTI4IDEzMmg1NW0tNDYgMjZxMjAgOSA0MCAwbS0zOSAyNWgzNyIvPgo8L2c+CjxwYXRoIGZpbGw9IiMyMDYzNTMiIGQ9Ik0xNTIgMTM1UTk2IDEyMyA4MyA5MHEzMSAzIDQ2IDIxUTk4IDczIDExMyA1MXEzMSA4IDMxIDM0IDI1LTU1IDU3LTQyLTIgMjUtMTkgNDMgMTYtMTYgNDctMTAtMSAyNy0zMyAzMiAyOC04IDMzIDE0LTQ3IDExLTc3IDEzWiIvPgo8cGF0aCBmaWxsPSIjNTk5MzU5IiBkPSJNMTkyIDExOXExMy0yNyAzNS0zNC0xIDIxLTM1IDM0Wm0tNjQgMTNROTAgMTI0IDgxIDEwNXEzMS0xIDQ3IDI3Wm0yMS00MHEtMTUtMjMtMS01MCAxNyAyMyAxIDUwWiIvPgo8ZyBzdHJva2U9IiNhMjRkNjEiIHN0cm9rZS13aWR0aD0iMi41Ij4KPHBhdGggZmlsbD0iI2ZmZjJjYiIgZD0iTTExNCA3OXEtMi0yMCAxOC0xOCAxMi0xOSAyOCAwIDE4IDQgMTMgMjAgNyAyMS0xNSAxOC0xMiAyMS0yNiAxLTE5IDItMTgtMjFaIi8+CjxwYXRoIGZpbGw9IiNmNDZkNzAiIGQ9Ik0xNjcgNjVxMTYtMTMgMjcgMyAxNC0yIDE1IDE1IDkgMTAtOSAxOWwtMjEgN3EtMzgtMTAtMTItNDRaIi8+CjxwYXRoIGZpbGw9IiNmNWEzOGQiIGQ9Ik0xMDkgOTZxMTYtMTYgMjktMyAyMy0zIDIwIDIxIDIgMTktMjIgMjAtOSAxMy0yNCAwLTE2IDQtMTctMTMtNS0xNiAxNC0yNVoiLz4KPHBhdGggZmlsbD0iI2ZmZTBiNyIgZD0iTTE1NCAxMTNxOS0xNSAyMi03IDE1LTggMjIgOCA4IDIyLTE1IDI3LTE2IDExLTIyLTQtMjEgMy03LTI0WiIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FhNDQ1YyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTc2IDc1Yy0xMiAxNiAxMiAyNSAyMCAxMXMtMTgtMTMtMTQtNGw2IDNtLTcwIDE4Yy0xNSAxMy00IDI4IDE1IDIxczYtMjQtOC0xNy0zIDEyIDUgOCIvPgo8ZyBmaWxsPSIjZmJhZDRhIj48Y2lyY2xlIGN4PSIxNDQiIGN5PSI3OCIgcj0iOSIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjEyMiIgcj0iOCIvPjxjaXJjbGUgY3g9Ijk0IiBjeT0iOTYiIHI9IjYiLz48Y2lyY2xlIGN4PSIyMDciIGN5PSIxMDMiIHI9IjYiLz48L2c+CjxnIHN0cm9rZT0iIzc2NDg1NyIgc3Ryb2tlLXdpZHRoPSIzIj4KPHBhdGggZmlsbD0iI2E2YzljZCIgZD0iTTU0IDEyMmg0OGwtNSA1OHEtOCAxMy0xNiAxNHYyMGwxOCA2SDU2bDE4LTZ2LTIxcS0xNC0yLTE3LTE1WiIvPgo8ZWxsaXBzZSBjeD0iNzgiIGN5PSIxMjIiIHJ4PSIyNCIgcnk9IjYiIGZpbGw9IiNmOGY1ZGIiLz4KPHBhdGggZmlsbD0iIzY3OWI5ZSIgc3Ryb2tlPSJub25lIiBkPSJNNTggMTUwcTE4IDggNDAgMGwtNCAyOHEtMTUgMjAtMzEgMVoiLz4KPHBhdGggc3Ryb2tlPSIjZmZmNmRiIiBzdHJva2Utd2lkdGg9IjUiIGQ9Ik02NCAxMzRsNCAzOG0xNiAxMSA2LTgiLz4KPHBhdGggZmlsbD0iI2Q4ZDRkYSIgZD0iTTIzOSAxMjhoMzVsLTMgNzFxLTEwIDYtMjkgMVoiLz4KPHBhdGggZmlsbD0iIzgwOWJhZCIgc3Ryb2tlPSJub25lIiBkPSJNMjQzIDE1N2gyN2wtMiAzOGgtMjJaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmZjdkZiIgZD0ibTI0NyAxMzcgMiA0NW0xNS0xN3YxOCIvPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMTI5IiByeD0iMTciIHJ5PSI1IiBmaWxsPSIjZmZmMGQ5Ii8+CjwvZz4KPGVsbGlwc2UgY3g9IjE2NCIgY3k9IjIzMyIgcng9IjkxIiByeT0iMjgiIGZpbGw9IiNkYjlmODMiLz4KPGVsbGlwc2UgY3g9IjE2NCIgY3k9IjIyNyIgcng9Ijg2IiByeT0iMjgiIGZpbGw9IiNmZmZlZmEiIHN0cm9rZT0iI2FiNmI1YSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxlbGxpcHNlIGN4PSIxNjQiIGN5PSIyMjYiIHJ4PSI3NCIgcnk9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGI3NjkiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgMTYzIDIxNSkiIHN0cm9rZT0iIzc2Mzk1MyIgc3Ryb2tlLXdpZHRoPSIzIj4KPHBhdGggZD0iTTEwMiAxOTRoMTE4cTI1LTEgMjUgMjR0LTI1IDIzSDEwM1oiIGZpbGw9IiNjOTUwNmEiLz4KPHBhdGggZmlsbD0iI2Y5OGM4OCIgc3Ryb2tlPSJub25lIiBkPSJNMTA3IDE5N2gxMThxMTUgMSAxNiAxNWwtMTM0IDEyWiIvPgo8cGF0aCBmaWxsPSIjZTc2ODc4IiBkPSJtMTkyIDIwMiAzMy0yMyAxOCAyMi0xNiAyOC0zNi04WiIvPgo8ZWxsaXBzZSBjeD0iMTA1IiBjeT0iMjE3IiByeD0iMjIiIHJ5PSIyMyIgZmlsbD0iI2ZmYWVhMCIvPgo8cGF0aCBkPSJNMTAxIDIzM2MtMTktNy03LTM0IDctMjdzMCAyMy01IDExIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0xNDkgMTk0cTE1IDIxIDAgNDdoMzBxMTYtMjIgMC00N1oiIGZpbGw9IiNlNWFkNTAiLz4KPHBhdGggc3Ryb2tlPSIjZmZmNGM1IiBmaWxsPSJub25lIiBkPSJNMTU2IDE5OXExMSAxNyAxIDM2bTE5LTM1cTkgMTcgMCAzNSIvPgo8ZWxsaXBzZSBjeD0iMTY4IiBjeT0iMjE4IiByeD0iMTAiIHJ5PSIxMSIgZmlsbD0iIzIwNmQ1YiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii4xNDUiPjxwYXRoIHN0cm9rZT0iIzYzMmQyNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9Ii4yIDUgLjYgOSAuMyAxMSAyIDE5IC43IDUiIGQ9Ik0yNyAyOWgyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3Ii8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoOTAgMTYwIDE2MCkiIHN0cm9rZT0iI2ZmZmRlMiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9Ii43IDEwIC4yIDMgLjEyIDExIC41IDkgLjMgNiIgZD0iTTI3IDI5aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDdoMjY2bTAgN2gtMjY2bTAgN2gyNjZtMCA3aC0yNjZtMCA3aDI2Nm0wIDdoLTI2Nm0wIDciLz48L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRjMzg1ZCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0yNSAyNUgyOTVWMjk1SDI1WiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzIDM0KSI+PHBhdGggZmlsbD0iIzRjMzg1ZCIgb3BhY2l0eT0iLjQ1IiBkPSJNMiAzSDYxVjM4TDU0IDQ2SDJaIi8+PHBhdGggZmlsbD0iIzczNDA3NiIgc3Ryb2tlPSIjZmZlZGM1IiBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTAgMEg1OFYzNUw1MSA0M0gwWiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjVkNyIgc3Ryb2tlLXdpZHRoPSI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDkpIj48cGF0aCBkPSJNOSAxQzAgMSAwIDIzIDkgMjNDMTggMjMgMTggMSA5IDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjEgMCkiIGQ9Ik0xNCAyUTItMSAyIDE2QzIgMjYgMTYgMjYgMTYgMTdDMTYgOCA0IDkgMiAxNiIvPjwvZz48L2c+Cjwvc3ZnPgo=" width="320" height="320" alt=""><strong>연회장</strong><small>받는 방법</small></button>
+      </div>
+    </section>
+    <div class="printbit ask"><b>한 장면을 골라 보세요</b><p>직원이 잠깐 멈추거나 동료를 부른 덕분에 누구에게 어떤 도움이 되었나요?</p><div class="answerline"></div><div class="answerline"></div><div class="answerline"></div></div>
+  </section>
+  <section class="ranking" id="ranking" aria-labelledby="ranking-title">
+    <div class="wrap">
+      <div class="stats">
+        <div class="rank-copy">
+          <div class="kicker">2024년 청소년 실태조사</div>
+          <h2 id="ranking-title">학생들이 가장 오래<br> 일한 업종은?</h2>
+          <p>2024년에 아르바이트를 해 본 <strong>중·고등학생 611명</strong>에게 그해 가장 오래 일한 업종을 물었어요.</p>
+          <p>상위 세 업종에서 서윤의 일터를 골랐어요. 카페에서 한 잔을 맡고, 음식점에서 한 상을, 연회장에서 여러 식탁을 돌봅니다.</p>
+          <a class="more" href="fieldbook.html#ranking">조사 기준과 출처 보기<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div>
+        <ol class="chart" aria-label="아르바이트 경험 중고생의 주된 업종 상위 5개">
+          <li><div class="item"><span>1위</span><b>음식점·식당·레스토랑</b><strong>47.9%</strong></div><div aria-hidden="true" class="rail"><i style="--fraction:95.8%"></i></div></li>
+          <li><div class="item"><span>2위</span><b>뷔페·웨딩홀·연회장</b><strong>10.2%</strong></div><div aria-hidden="true" class="rail"><i style="--fraction:20.4%"></i></div></li>
+          <li><div class="item"><span>3위</span><b>카페·베이커리·아이스크림</b><strong>7.7%</strong></div><div aria-hidden="true" class="rail"><i style="--fraction:15.4%"></i></div></li>
+          <li><div class="item"><span>4위</span><b>패스트푸드점</b><strong>5.9%</strong></div><div aria-hidden="true" class="rail"><i style="--fraction:11.8%"></i></div></li>
+          <li><div class="item"><span>5위</span><b>편의점·소형마트</b><strong>4.9%</strong></div><div aria-hidden="true" class="rail"><i style="--fraction:9.8%"></i></div></li>
+        </ol>
+        <div class="scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span></div>
+        </div>
+      </div>
+      <div class="source">
+        <p class="note">음식점 47.9%는 홀서빙, 주방, 계산 등 여러 직무를 함께 집계한 비율이에요.</p>
+        <p class="note">여성가족부, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/203/1018/2025/CLIKC2904841755506219_attach_5.pdf#page=265" target="_blank" rel="noopener">「2024년 청소년 매체이용 및 유해환경 실태조사」 표 Ⅲ-80, 247쪽<span class="hide"> 원문 새 창에서 열기</span></a> · 무응답 제외</p>
+      </div>
+      <details id="school">
+        <summary>중학생과 고등학생 응답 비교하기</summary>
+        <table>
+          <caption class="hide">중고생 전체 상위 다섯 업종의 학교급별 응답 비율</caption>
+          <thead><tr><th scope="col">주요 업종</th><th scope="col">전체 <span>611명</span></th><th scope="col">중학생 <span>94명</span></th><th scope="col">고등학생 <span>517명</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">음식점·식당·레스토랑</th><td>47.9%</td><td>33.2%</td><td>50.6%</td></tr>
+            <tr><th scope="row">뷔페·웨딩홀·연회장</th><td>10.2%</td><td>3.5%</td><td>11.4%</td></tr>
+            <tr><th scope="row">카페·베이커리·아이스크림</th><td>7.7%</td><td>3.7%</td><td>8.4%</td></tr>
+            <tr><th scope="row">패스트푸드점</th><td>5.9%</td><td>1.2%</td><td>6.7%</td></tr>
+            <tr><th scope="row">편의점·소형마트</th><td>4.9%</td><td>10.0%</td><td>4.0%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">전체 응답에서 상위 5개 업종을 골라 같은 순서로 표시했어요. 중학생은 응답자 수가 적어 해석에 주의가 필요해요.</p>
+      </details>
+      <p class="printbit">작품 속 민재와 서윤은 성인입니다. 가상의 야간·새벽 근무를 학생의 실제 근무 조건으로 적용하지 않습니다.</p>
+      <div class="printbit ask"><b>우리 동네에서는 어떨까요?</b><p>등하굣길에서 만나는 일터를 떠올리며 표의 결과와 다른 점을 적어 보세요.</p><div class="answerline"></div><div class="answerline"></div></div>
+    </div>
+  </section>
+  <section class="library" id="notes" aria-labelledby="notes-title">
+    <div class="wrap research">
+      <div>
+        <div class="kicker"><svg class="i" aria-hidden="true"><use href="#book"/></svg>현장 탐구 노트</div>
+        <h2 id="notes-title">아르바이트의 하루</h2>
+        <p>실제 일터를 다룬 기사와 인터뷰를 읽고, 작품 속 장면과 비교해 보세요. 수업에서 함께 나눌 질문도 담았어요.</p>
+        <div class="actions">
+          <a class="btn" href="fieldbook.html">전체 읽기<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="more" download="테크권-현장-탐구-노트.pdf" href="fieldbook.pdf">인쇄용 PDF 저장<svg class="i" aria-hidden="true"><use href="#save"/></svg></a>
+        </div>
+      </div>
+      <ul class="note-links">
+        <li><a href="fieldbook.html#hub"><span>3탄</span>택배 상하차<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="fieldbook.html#cafe"><span>4탄</span>카페 알바<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="fieldbook.html#diner"><span>5탄</span>음식점 홀서빙<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="fieldbook.html#banquet"><span>6탄</span>웨딩홀·뷔페 연회장 보조<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap credits"><span>테크권 직업 체험</span><a href="#top">맨 위로<svg class="i" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+<dialog id="letter" aria-labelledby="letter-title">
+  <header class="sheet-head">
+    <div><div class="eyebrow" id="sender">동네 우체통</div><h2 id="letter-title">고마운 이웃에게</h2></div>
+    <button type="button" class="close-sheet" aria-label="엽서 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <div class="lock"><p id="how-to-get"></p></div>
+    <canvas id="letter-art" width="1680" height="1030" aria-hidden="true"></canvas>
+    <p id="letter-copy"></p>
+  </div>
+  <footer class="sheet-actions">
+    <span id="letter-status" role="status"></span>
+    <button type="button" class="secondary" id="letter-note">수첩에 쓰기</button>
+    <button type="button" class="btn" id="letter-save">엽서 저장</button>
+    <a class="btn" id="letter-play">게임 시작</a>
+  </footer>
+</dialog>
+<dialog id="chooser" aria-labelledby="chooser-title">
+  <div class="sheet-head">
+    <div><div class="eyebrow" id="chooser-mode">직업 체험　01 — 10</div><h2 id="chooser-title">오늘은 어디서 일할까요?</h2></div>
+    <button type="button" class="close-sheet" aria-label="게임 선택 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </div>
+  <div id="all-jobs"></div>
+  <nav class="pick-more" aria-label="작품 소개">
+    <a href="#series" id="pick-early">1~6편 미리보기 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+    <a id="pick-late">7~10편 미리보기 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a>
+  </nav>
+</dialog>
+<dialog id="preview" aria-labelledby="preview-title">
+  <header class="sheet-head">
+    <div><div class="eyebrow" id="preview-role"></div><h2 id="preview-title"></h2></div>
+    <button type="button" class="close-sheet" aria-label="미리보기 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <section class="feature">
+      <div>
+        <figure id="preview-art"></figure>
+        <div id="illustration-choice">
+          <button type="button" aria-pressed="true">게임 화면</button>
+          <button type="button" id="clip-toggle" aria-pressed="false" aria-label="첫 근무 16초 무음 영상 재생"><svg class="i" aria-hidden="true"><use href="#play"/></svg>영상 16초</button>
+          <button type="button" aria-pressed="false">이야기 그림</button>
+        </div>
+        <p id="clip-error" role="status"></p>
+        <p id="preview-synopsis"></p>
+      </div>
+      <div class="steps"><h3>게임에서 할 일</h3><ol id="preview-steps"></ol>
+        <h3>조작 방법</h3><p id="preview-controls"></p>
+      </div>
+    </section>
+    <section class="think">
+      <h3>한 장면을 떠올려 봐요</h3>
+      <p id="preview-question"></p>
+    </section>
+    <div class="try">
+      <div><h3>공용 컴퓨터로 한 번만 해 볼까요?</h3><p>내 기록은 그대로 두고 처음부터 체험해요. 일회 체험은 새로고침하거나 나가면 진도와 우표가 남지 않아요.</p></div>
+      <a id="guest-play" class="secondary">일회 체험　→</a>
+    </div>
+  </div>
+  <footer class="sheet-actions">
+    <button type="button" class="secondary" id="from-preview"><svg class="i" aria-hidden="true"><use href="#pencil"/></svg>수첩에 쓰기</button>
+    <a class="btn" id="preview-play"><svg class="i" aria-hidden="true"><use href="#play"/></svg>게임 시작</a>
+  </footer>
+</dialog>
+
+<dialog id="journal" aria-labelledby="journal-title" aria-describedby="journal-help">
+  <header class="sheet-head">
+    <div><div class="eyebrow" id="journal-tally"></div><h2 id="journal-title">내 체험 수첩</h2></div>
+    <button type="button" class="close-sheet" aria-label="수첩 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p id="journal-help">직접 해 본 게임에 표시해 보세요. 감상은 쓰고 싶을 때만 한 줄 남겨요.</p>
+    <p class="fine"><span id="location-note">이 브라우저에만 자동 저장돼요.</span> 이름이나 연락처는 적지 마세요. <span id="computer-note">공용 기기에서는 첫 화면의 수업 모드를 사용하세요. 수첩을 지워도 게임 진도와 우표는 남아요.</span></p>
+    <div id="entries"></div>
+    <section class="journal-tools" aria-label="수첩 관리">
+      <button type="button" class="plain" id="import"><svg class="i" aria-hidden="true"><use href="#upload"/></svg>수첩 가져오기</button>
+      <input type="file" hidden id="journal-file" accept=".txt,text/plain">
+      <button type="button" class="plain" id="journal-undo" hidden>되돌리기</button>
+      <button type="button" class="plain" id="erase">수첩·최근 목록 지우기</button>
+    </section>
+  </div>
+  <footer class="sheet-actions">
+    <span id="journal-status" role="status" aria-live="polite"></span>
+    <button type="button" class="secondary" id="journal-card">활동 카드</button>
+    <button type="button" class="secondary" id="journal-print"><svg class="i" aria-hidden="true"><use href="#print"/></svg>수첩 인쇄</button>
+    <button type="button" class="btn" id="journal-file-save"><svg class="i" aria-hidden="true"><use href="#save"/></svg>텍스트 저장</button>
+  </footer>
+</dialog>
+
+<dialog id="lesson-intro" aria-labelledby="lesson-head">
+  <header class="sheet-head">
+    <div><div class="eyebrow">공용 컴퓨터 · 학생용</div><h2 id="lesson-head">수업 모드로 시작할까요?</h2></div>
+    <button type="button" class="close-sheet" aria-label="수업 안내 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p>이 탭에서만 진도와 수첩을 기록해요. 수업 중에는 새로고침해도 이어서 할 수 있고, 평소 쓰던 기록은 그대로 남아요.</p>
+    <ol class="lesson-steps">
+      <li>한 가지 직업을 골라 동료와 함께 첫 근무를 마쳐요.</li>
+      <li>게임의 첫 화면에서 <b>수업 모드 → 모음으로</b>를 눌러 엽서를 받아요.</li>
+      <li>수첩에 쓴 한 줄과 우표를 <b>활동 카드</b>에 담아 저장해요.</li>
+    </ol>
+    <p class="fine">이름이나 연락처는 쓰지 말아요. 다음 사람이 사용하기 전 ‘수업 마치기’로 이 탭의 수업 기록을 지워 주세요.</p>
+  </div>
+  <div class="sheet-body" data-session-warning hidden role="status"></div>
+  <footer class="sheet-actions"><button type="button" class="btn" id="lesson-start">수업 시작　→</button></footer>
+</dialog>
+<dialog id="lesson-finish" aria-labelledby="finish-title">
+  <header class="sheet-head">
+    <div><div class="eyebrow">공용 컴퓨터 · 수업 모드</div><h2 id="finish-title">수업을 마칠까요?</h2></div>
+    <button type="button" class="close-sheet" aria-label="마치기 취소" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p id="lesson-summary"></p>
+    <p class="fine">이 탭의 수업 진도, 우표, 수첩과 최근 목록을 모두 지웁니다. 이 작업은 되돌릴 수 없어요. 저장해 둔 카드와 평소 게임 기록은 그대로 남아요.</p>
+    <p id="lesson-warning" role="status"></p>
+  </div>
+  <footer class="sheet-actions">
+    <button type="button" id="save-before-end" class="secondary">활동 카드 보기</button>
+    <button type="button" id="finish-confirm" class="btn">지우고 마치기</button>
+  </footer>
+</dialog>
+<dialog id="activity" aria-labelledby="activity-title">
+  <header class="sheet-head">
+    <div><div id="card-summary" class="eyebrow"></div><h2 id="activity-title">오늘의 직업 체험 카드</h2></div>
+    <button type="button" class="close-sheet" aria-label="활동 카드 닫기" autofocus><svg class="i" aria-hidden="true"><use href="#close-icon"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p id="card-warning" role="status"></p>
+    <div id="card-wrap"><canvas id="activity-picture" role="img" aria-label="오늘 경험한 일과 한 줄 감상" aria-describedby="read-card"></canvas></div>
+    <ol id="read-card" class="hide"></ol>
+  </div>
+  <footer class="sheet-actions">
+    <button id="card-zoom" type="button" aria-pressed="false" class="plain">확대</button>
+    <button id="card-print" type="button" class="secondary">인쇄</button>
+    <button id="card-download" type="button" class="btn">그림 저장</button>
+  </footer>
+</dialog>
+<canvas id="card-paper" hidden></canvas>
+<dialog id="confirm-change" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+  <form method="dialog">
+    <div class="sheet-body"><h2 id="confirm-title"></h2><p id="confirm-copy"></p></div>
+    <footer class="sheet-actions"><button class="secondary" value="cancel" autofocus>취소</button><button id="confirm-ok" class="btn" value="ok"></button></footer>
+  </form>
+</dialog>
+<article id="paper" class="printbit">
+  <div class="eyebrow">테크권 직업 체험</div><h2>내 체험 수첩</h2>
+  <p>어떤 순간이 떠오르나요? 직접 해 본 게임에 표시하고 기억하고 싶은 장면을 한 줄로 적어 보세요.</p>
+  <div id="paper-entries"></div>
+  <p class="paper-note">친구와 함께 생각해 봐요　·　누군가 조용히 해 둔 일 덕분에 내가 편해진 순간은 언제였나요?</p>
+</article>
+<template id="entry-template">
+  <article class="entry">
+    <div class="entry-top">
+      <span class="entry-no"></span>
+      <h3 class="entry-title"></h3>
+      <label class="done"><input type="checkbox">해 봤어요</label>
+    </div>
+    <label class="thought"><span></span><input type="text" placeholder="한 줄 감상 · 선택 (80자)" maxlength="80" autocomplete="off"></label>
+  </article>
+</template>
+<script src="guest.js" data-portal="1"></script>
+<script src="postage.js"></script>
+<script src="lesson-card.js"></script>
+<script src="lesson-start.js"></script>
+<script>
+if(!document.documentElement.dataset.storageBlocked){
+const lesson=document.documentElement.dataset.lesson==='1'
+// 앞 여섯 편만 담은 기존 압축판에는 새 편으로 가는 길을 만들지 않는다.
+const completeSet=!!document.querySelector('script[src="guest.js"]')||document.documentElement.dataset.summer==='1'
+if(completeSet){
+  const summer=document.getElementById('summer-link')
+  summer.href=lesson?'summer.html?class=1':'summer.html'
+  summer.hidden=false
+  if(lesson)for(const type of ['click','auxclick'])summer.addEventListener(type,event=>{
+    if(event.button>1)return
+    event.preventDefault()
+    location.assign(summer.href)
+  })
+}
+const tabs=[...document.querySelectorAll('[role=tab]')]
+const shelves=[...document.querySelectorAll('.vol')]
+const volumes=document.querySelector('#volumes')
+const shelf=document.querySelector('#series')
+function show(name){
+  const active=tabs.find(tab=>tab.hash==='#'+name)||tabs[0]
+  for(const tab of tabs){
+    const selected=active===tab
+    tab.setAttribute('aria-selected',String(selected))
+    tab.tabIndex=selected?0:-1
+  }
+  document.querySelector('#selection-count').textContent=active===tabs[0]?(completeSet?'1~6편':'게임 6편'):'게임 3편'
+  volumes.setAttribute('aria-labelledby',active.id)
+  for(const section of shelves){
+    section.hidden=active!==tabs[0]&&section.id!==name
+    section.classList.toggle('chosen',!section.hidden&&active!==tabs[0])
+  }
+}
+function navigate(tab){
+  const offset=shelf.getBoundingClientRect().top
+  if(location.hash!==tab.hash)history.pushState(null,'',tab.hash)
+  show(tab.hash.slice(1))
+  tab.focus({preventScroll:true})
+  if(offset < -10 || offset > innerHeight*.28)shelf.scrollIntoView({block:'start'})
+}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',event=>{
+    if(event.metaKey||event.shiftKey||event.ctrlKey||event.altKey)return
+    event.preventDefault()
+    navigate(tab)
+  })
+  tab.addEventListener('keydown',event=>{
+    const next={Home:0,End:tabs.length-1,ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,' ':index}[event.key]
+    if(next===undefined)return
+    event.preventDefault()
+    navigate(tabs[next])
+  })
+})
+function restore(){
+  const name=location.hash.slice(1)
+  if(!name||name==='all'||name==='series'||name==='top')show('all')
+  else if(shelves.some(item=>item.id===name)){
+    show(name)
+    requestAnimationFrame(()=>shelf.scrollIntoView({behavior:'instant'}))
+  }
+}
+restore()
+window.addEventListener('hashchange',restore)
+const school=document.querySelector('#school')
+let wasOpen=false
+window.addEventListener('beforeprint',()=>{wasOpen=school.open;school.open=true})
+window.addEventListener('afterprint',()=>{school.open=wasOpen})
+document.querySelector('#print-list').addEventListener('click',()=>window.print())
+if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const chart=document.querySelector('.chart')
+  chart.classList.add('pending')
+  const observer=new IntersectionObserver(rows=>{
+    if(rows[0].isIntersecting){chart.classList.remove('pending');observer.disconnect()}
+  },{rootMargin:'0px 0px 40px 0px'})
+  observer.observe(chart)
+}
+
+// 각 권의 압축 파일에는 그 권에 들어 있는 작품만 표시한다.
+const guidebook={
+  '01':{
+    start:['매장 연습에서 첫 출근을 고르고 손님이 계산대에 물건을 놓을 때까지 기다려요.','딸기우유와 삼각김밥을 스캔하고 거스름돈을 세어 건네요.','창고와 매대의 수량을 확인하고 줄어든 우유를 채워요.'],
+    controls:'물건을 끌어 놓거나 물건과 목적지를 차례로 눌러요. 방향키나 화면의 이동 버튼으로 걸을 수 있어요.',
+    question:'다음 손님이 우유를 집기까지 직원이 미리 해 둔 일은 무엇이었나요?'
+  },
+  '02':{
+    start:['주차한 상태에서 가게까지의 거리와 조리 상황을 비교해 콜을 골라요.','가게에서는 봉투와 앱의 주문번호를 대조해요.','현관에 도착하면 요청에 맞춰 전달하고 운행비를 뺀 수입을 확인해요.'],
+    controls:'↑ 출발, ↓ 정지, ← → 회전 예약이에요. 같은 방향을 다시 누르면 예약이 취소돼요. 터치할 때는 화면 아래 네 버튼을 써요.',
+    question:'문 앞에서 벨을 누를지 한 번 더 확인한 덕분에 누구에게 도움이 됐나요?'
+  },
+  '03':{
+    start:['위에 짐이 없는 상자부터 내려요. 무거운 짐은 준호와 함께 들어요.','주문서의 위치와 수량을 살펴 물건을 담고 포장해요.','운송장으로 행선지를 맞추고 깨지는 짐 위에는 자리를 비워 둬요.'],
+    controls:'상자를 끌거나 선택한 뒤 목적지를 눌러요. 선반은 지도에서 고를 수 있어요. 상차할 때 H로 힌트를 보고 U로 한 수 돌려요.',
+    question:'내가 짐을 쌓은 순서가 다음 근무자에게 어떤 영향을 줄까요?'
+  },
+  '04':{
+    start:['출근하면 앞 근무자의 메모와 재료의 기한부터 살펴요.','음료와 온도, 포장 여부를 듣고 주문표에 맞춰 재료를 넣어요.','손님에게 잔을 건네기 전에 번호와 바뀐 부탁을 한 번 더 확인해요.'],
+    controls:'재료를 짧게 누르면 자동으로 양이 맞아요. 길게 눌렀다가 초록 구간에서 놓아도 돼요. 키보드로는 메뉴 1~6, 재료 1~9를 써요.',
+    question:'색이 비슷한 두 잔을 구별할 때 어떤 표시가 필요했나요?'
+  },
+  '05':{
+    start:['의자를 당겨 남은 물건이 있는지 살피고 손님을 맞을 자리를 준비해요.','양념장을 빼 달라는 그릇과 따로 달라는 그릇을 구별해요.','한 그릇만 포장으로 바뀌면 주방에 변경한 수량을 알려요.'],
+    controls:'요청표를 그릇에 끌어 놓거나 두 곳을 차례로 눌러요. 방향키나 조이스틱으로 걷고, 식탁 번호를 눌러 자동으로 이동할 수 있어요. 특별 근무에서는 여러 팀 몫의 만두를 접시째 나눠요.',
+    question:'손님의 부탁이 바뀌었을 때 주방과 어떤 정보를 다시 맞춰야 하나요?'
+  },
+  '06':{
+    start:['행사 시간과 홀 표시를 맞추고 테이블보 네 귀퉁이를 펴요.','물컵을 빛에 비춰 살피고 견본 한 자리를 차려요.','잠시 비운 의자를 표시하고 일행이 함께 앉을 자리를 찾아요.'],
+    controls:'물건과 놓을 곳을 차례로 누르거나 직접 끌어 놓아요. 숫자 1~9로 작업을, Q W E R T Y U I로 위치를 골라요. 특별 근무에서는 손님들이 원하는 위치에 일행별로 붙어 앉을 자리를 찾아요.',
+    question:'비어 보이는 의자에 바로 손님을 안내하면 어떤 일이 생길까요?'
+  }
+}
+const byId=id=>document.getElementById(id)
+const preview=byId('preview'),journal=byId('journal'),confirmBox=byId('confirm-change')
+const games=[...document.querySelectorAll('.work')].map(article=>{
+  const play=article.querySelector('.primary')
+  const id=play.getAttribute('href').match(/(\d\d)\.html$/)[1]
+  article.dataset.episode=id
+  if(lesson)play.setAttribute('href','games/'+id+'.html?class=1')
+  return {article,play,id,title:article.querySelector('h4').textContent,details:guidebook[id]}
+})
+if(!document.querySelector('.tabset'))byId('selection-count').textContent='게임 '+games.length+'편'
+const getGame=id=>games.find(game=>game.id===id)
+const base='techkwon.portal.1.'
+const recentKey=base+'opened'
+const key=id=>base+'reflection.'+id
+let blocked=false,selectedGame
+function loadPortal(name){
+  try{return JSON.parse(localStorage.getItem(name))}catch(error){
+    if(error.name==='SecurityError')blocked=true
+    return null
+  }
+}
+function persist(name,value){
+  try{
+    if(value===null)localStorage.removeItem(name)
+    else localStorage.setItem(name,JSON.stringify(value))
+    return true
+  }catch{blocked=true;return false}
+}
+function currentList(){
+  const data=loadPortal(recentKey)
+  return Array.isArray(data)?[...new Set(data.filter(id=>typeof id==='string'&&Object.hasOwn(guidebook,id)))]:[]
+}
+let opened=currentList()
+function remember(game){
+  opened=[game.id,...opened.filter(id=>id!==game.id)].slice(0,6)
+  persist(recentKey,opened)
+  setTimeout(recentGames,0)
+}
+function track(link,game){
+  link.addEventListener('click',()=>remember(game))
+  link.addEventListener('auxclick',event=>{if(event.button===1)remember(game)})
+}
+// 전집에서는 주인공을 고르기 전에도 열 곳의 일터를 한 화면에서 비교한다.
+if(completeSet){
+  const picker=byId('chooser'),shelfLink=document.querySelector('.hero .btn')
+  const places=['편의점','배달 라이더','물류센터','카페','식당 홀서빙','연회장','영화관','테마파크','여름 축제','버거 전문점']
+  const scenes=['covers/07.jpg','covers/08.jpg','covers/09.jpg','covers/10.jpg']
+  const extraTitles=['엔딩 크레딧이 끝나면','웃는 얼굴 안쪽','무대 뒤의 주인공','100번 주문, 열두 번째 저녁']
+  const faces=[76,74,75,75,72,72,68,68,70,92]
+  document.title='테크권 직업 체험 · 열 가지 일터'
+  document.querySelector('.pretitle').innerHTML='세 사람의 이야기<span aria-hidden="true">✦</span>열 가지 일터'
+  document.querySelector('.hero .line').innerHTML='동네 마트부터 축제 무대 뒤까지.<br>오늘은 내가 이 동네에서 일해요.'
+  const openers=[shelfLink,document.querySelector('.links a[href="#series"]')]
+  shelfLink.querySelector('use').setAttribute('href','#play')
+  byId('pick-late').href=byId('summer-link').getAttribute('href')
+  if(lesson)byId('chooser-mode').textContent='수업 모드　·　이 탭에서 이어서'
+  function openChooser(e){
+    if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return
+    e.preventDefault()
+    if(!byId('all-jobs').childElementCount)places.forEach((place,k)=>{
+      const id=String(k+1).padStart(2,'0'),game=getGame(id)
+      const who=k<3?'민재':k<6?'서윤':k<9?'진우':'주인공 선택'
+      const link=document.createElement('a'),photo=new Image(),no=document.createElement('b')
+      const text=document.createElement('span'),role=document.createElement('small')
+      link.href=game?game.play.getAttribute('href'):'games/'+id+'.html'+(lesson?'?class=1':'')
+      link.setAttribute('aria-label',(k+1)+'편 '+place+' · '+who+' · '+(game?.title||extraTitles[k-6]))
+      link.style.setProperty('--face',faces[k]+'%')
+      if(game)track(link,game)
+      photo.alt='';photo.src=game?game.article.querySelector('.art img').src:scenes[k-6]
+      no.textContent=id;role.textContent=who;text.append(role,place)
+      link.append(photo,no,text);byId('all-jobs').appendChild(link)
+    })
+    picker.showModal()
+    byId('all-jobs').scrollTop=0
+  }
+  for(const trigger of openers){
+    trigger.setAttribute('aria-haspopup','dialog')
+    trigger.setAttribute('aria-controls','chooser')
+    trigger.addEventListener('click',openChooser)
+  }
+  byId('pick-early').onclick=()=>{picker.close();show('all')}
+  if(lesson)for(const type of ['click','auxclick'])byId('pick-late').addEventListener(type,e=>{
+    if(e.button>1)return
+    e.preventDefault()
+    location.assign(byId('pick-late').href)
+  })
+}
+function recentGames(){
+  const row=byId('recent')
+  row.querySelectorAll('a').forEach(link=>link.remove())
+  const available=opened.map(getGame).filter(Boolean).slice(0,3)
+  row.hidden=!available.length
+  if(!available.length)return
+  const note=byId('recent-note')
+  note.setAttribute('aria-label',available[0].title+' 한 줄 남기기')
+  note.onclick=()=>openJournal(available[0])
+  for(const game of available){
+    const link=document.createElement('a')
+    link.href=game.play.getAttribute('href')
+    link.append(game.title,game.play.querySelector('svg').cloneNode(true))
+    link.setAttribute('aria-label',game.title+' 다시 열기')
+    track(link,game)
+    row.insertBefore(link,note)
+  }
+}
+function fillPreview(game){
+  selectedGame=game
+  const role=game.article.querySelector('.type').textContent.replace('◆','·')
+  byId('preview-role').textContent=role
+  byId('preview-title').textContent=game.title
+  byId('preview-synopsis').textContent=game.article.querySelector('p').textContent
+  byId('preview-steps').replaceChildren(...game.details.start.map(line=>{
+    const li=document.createElement('li')
+    li.textContent=line
+    return li
+  }))
+  byId('preview-controls').textContent=game.details.controls
+  byId('preview-question').textContent=game.details.question
+  byId('preview-play').href=game.play.getAttribute('href')
+  preview.querySelector('.try').hidden=lesson
+  if(!lesson)byId('guest-play').href=game.play.getAttribute('href')+'?guest=1'
+  const options=byId('illustration-choice')
+  const cover=game.article.querySelector('.art img')
+  const art=game.article.querySelector('template')
+  const frame=byId('preview-art')
+  options.children[2].hidden=!art
+  const choose=i=>{
+    frame.querySelector('video')?.pause()
+    byId('clip-error').textContent=''
+    if(i===1){
+      const video=document.createElement('video')
+      video.controls=true
+      video.playsInline=true
+      video.muted=true
+      video.setAttribute('aria-label',game.title+' · 첫 근무 16초 무음 영상')
+      video.src='covers/'+game.id+'.mp4'
+      video.poster=cover.src
+      video.onerror=()=>{
+        if(video.isConnected){choose(0);byId('clip-error').textContent='영상을 읽지 못해 게임 화면을 표시합니다.'}
+      }
+      frame.replaceChildren(video)
+      video.play().catch(()=>{})
+    }else{
+      const img=i===2?art.content.querySelector('img'):cover
+      frame.replaceChildren(img.cloneNode(true))
+    }
+    Array.from(options.children).forEach((button,n)=>button.setAttribute('aria-pressed',String(i===n)))
+  }
+  choose(0)
+  Array.from(options.children).forEach((button,n)=>button.onclick=()=>choose(n))
+  preview.showModal()
+  preview.querySelector('.sheet-body').scrollTop=0
+}
+preview.addEventListener('close',()=>{
+  const video=byId('preview-art').querySelector('video')
+  if(video){video.pause();video.remove()}
+})
+byId('preview-play').addEventListener('click',()=>remember(selectedGame))
+byId('preview-play').addEventListener('auxclick',e=>{if(e.button===1)remember(selectedGame)})
+for(const d of [byId('chooser'),preview,journal,byId('letter'),byId('activity'),byId('lesson-intro'),byId('lesson-finish')]){
+  d.querySelector('.close-sheet').onclick=()=>d.close()
+  d.addEventListener('click',e=>{
+    if(e.target!==d)return
+    const b=d.getBoundingClientRect()
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()
+  })
+}
+function journalMessage(message=''){
+  byId('journal-status').textContent=message
+  byId('journal-status').classList.toggle('warn',blocked)
+}
+function report(message){
+  if(blocked)byId('location-note').textContent='기기에서 브라우저 저장을 제한하고 있어요.'
+  journalMessage(blocked?'이 기기에는 저장되지 않아요. 파일로 받아 주세요.':message)
+}
+function tally(){
+  const n=games.filter(g=>g.tried.checked).length
+  const m=games.filter(g=>g.note.value.trim()).length
+  byId('journal-tally').textContent='내가 해 본 게임 '+n+' / '+games.length+'편　·　한 줄 감상 '+m+'개'
+}
+function readOne(game){
+  const entry=loadPortal(key(game.id))
+  game.note.value=typeof entry?.line==='string'?entry.line.slice(0,80):''
+  game.tried.checked=entry?.tried===true
+}
+function saveOne(game){
+  forgetChange()
+  const entry={line:game.note.value,tried:game.tried.checked}
+  persist(key(game.id),entry.line.trim()||entry.tried?entry:null)
+  tally()
+  report(lesson?'이 탭에 저장했어요.':'이 브라우저에 저장했어요.')
+}
+for(const game of games){
+  track(game.play,game)
+  const peek=document.createElement('button')
+  peek.type='button'
+  peek.className='peek'
+  peek.textContent='미리보기'
+  peek.setAttribute('aria-label',game.title+' 미리보기')
+  peek.setAttribute('aria-haspopup','dialog')
+  peek.onclick=()=>fillPreview(game)
+  game.play.after(peek)
+  const row=byId('entry-template').content.firstElementChild.cloneNode(true)
+  row.dataset.volume=game.article.closest('.vol').id
+  game.row=row
+  row.querySelector('.entry-no').textContent=game.id
+  row.querySelector('.entry-title').textContent=game.title
+  row.querySelector('.thought span').textContent=game.details.question
+  game.tried=row.querySelector('[type=checkbox]')
+  game.note=row.querySelector('[type=text]')
+  game.tried.setAttribute('aria-label',game.title+' 해 봤어요')
+  game.note.setAttribute('aria-label',game.title+' 한 줄 감상')
+  game.note.addEventListener('input',()=>saveOne(game))
+  game.tried.addEventListener('change',()=>saveOne(game))
+  byId('entries').append(row)
+  readOne(game)
+}
+function refreshPortal(){
+  if(!blocked){
+    opened=currentList()
+    for(const game of games)if(game.note!==document.activeElement)readOne(game)
+  }
+  tally()
+  recentGames()
+}
+refreshPortal()
+window.addEventListener('pageshow',refreshPortal)
+window.addEventListener('storage',event=>{
+  if(event.key===null||event.key.startsWith(base)){
+    if(!event.key||event.key.startsWith(base+'reflection.')||event.key===recentKey)forgetChange()
+    refreshPortal()
+  }
+})
+function openJournal(game){
+  report('게임 진행은 따로 저장돼요.')
+  journal.showModal()
+  if(game){
+    game.note.focus({preventScroll:true})
+    game.row.scrollIntoView({block:'center',behavior:'instant'})
+  }else journal.querySelector('.sheet-body').scrollTop=0
+}
+byId('journal-open').onclick=()=>openJournal()
+byId('letter-note').onclick=()=>{
+  const sheet=byId('letter')
+  sheet.close()
+  openJournal(getGame(sheet.dataset.id))
+}
+byId('from-preview').onclick=()=>{preview.close();openJournal(selectedGame)}
+const heading='테크권 직업 체험 · 내 체험 수첩',linePrefix='한 줄 | '
+byId('journal-file-save').onclick=()=>{
+  const rows=games.map(({title,id,tried,note,details})=>
+    '['+(tried.checked?'x':' ')+'] '+id+' '+title+'\n'+details.question+'\n'+linePrefix+note.value)
+  const blob=new Blob(['\uFEFF',heading+'\n\n'+rows.join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'})
+  const link=document.createElement('a')
+  link.download='테크권-체험-수첩.txt'
+  link.href=URL.createObjectURL(blob)
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  journalMessage('텍스트 파일로 저장해요.')
+}
+function confirmUpdate(title,text,yes,fn){
+  byId('confirm-title').textContent=title
+  byId('confirm-copy').textContent=text
+  byId('confirm-ok').textContent=yes
+  confirmBox.classList.toggle('caution',yes==='지우기')
+  confirmBox.querySelector('form').onsubmit=event=>{
+    event.preventDefault()
+    confirmBox.close()
+    if(event.submitter?.value==='ok')fn()
+  }
+  confirmBox.showModal()
+}
+// 가져오기와 지우기는 이번 수첩을 닫기 전까지 한 번 되돌릴 수 있다.
+let lastChange=null,reading=0
+function forgetChange(){
+  lastChange=null;byId('journal-undo').hidden=true
+}
+function journalSnapshot(){
+  return games.map(game=>({line:game.note.value,tried:game.tried.checked}))
+}
+function replaceNotes(next,list){
+  const baseline=journalSnapshot()
+  const changed=games.flatMap((game,i)=>{
+    const value=next[i]
+    if(value.line===baseline[i].line&&value.tried===baseline[i].tried)return []
+    return [[key(game.id),value.line.trim()||value.tried?JSON.stringify(value):null]]
+  })
+  if(list)changed.push([recentKey,list.length?JSON.stringify(list):null])
+  const written=[]
+  if(!blocked){
+    try{
+      for(const [address,payload]of changed){
+        const old=localStorage.getItem(address)
+        if(payload===null)localStorage.removeItem(address)
+        else localStorage.setItem(address,payload)
+        written.push({address,old,payload})
+      }
+    }catch{
+      let recovered=true
+      for(const {address,old,payload}of written.reverse()){
+        try{
+          if(localStorage.getItem(address)!==payload){recovered=false;continue}
+          if(old===null)localStorage.removeItem(address)
+          else localStorage.setItem(address,old)
+        }catch{recovered=false}
+      }
+      journalMessage(recovered?'기록을 바꾸지 못했어요. 저장 공간을 확인하고 다시 시도하세요.':'일부 저장을 복구하지 못했어요. 지금 보이는 수첩을 텍스트로 보관하세요.')
+      return false
+    }
+  }
+  games.forEach((game,i)=>{
+    game.note.value=next[i].line
+    game.tried.checked=next[i].tried
+  })
+  if(list){opened=list;recentGames()}
+  tally()
+  return true
+}
+function applyNotes(next,list,message){
+  const before={data:journalSnapshot(),list:list?[...opened]:null}
+  if(!replaceNotes(next,list))return
+  lastChange=before
+  byId('journal-undo').hidden=false
+  report(message+' 수첩을 닫기 전까지 되돌릴 수 있어요.')
+}
+byId('journal-undo').onclick=()=>{
+  if(lastChange&&replaceNotes(lastChange.data,lastChange.list)){
+    forgetChange()
+    report('바꾸기 전 수첩으로 돌아왔어요.')
+  }
+}
+journal.addEventListener('close',()=>{reading++;forgetChange()})
+byId('import').onclick=()=>byId('journal-file').click()
+byId('journal-file').onchange=async event=>{
+  const file=event.target.files[0]
+  event.target.value=''
+  if(!file)return
+  const token=++reading
+  let text
+  if(file.size>32768){journalMessage('32KB 이내의 체험 수첩 텍스트 파일을 선택해 주세요.');return}
+  try{text=await file.text()}catch{journalMessage('파일을 읽지 못했어요. 다시 선택해 주세요.');return}
+  if(token!==reading||!journal.open)return
+  const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n')
+  if(lines.shift()?.trim()!==heading){journalMessage('이곳에서 저장한 체험 수첩 텍스트 파일을 선택하세요.');return}
+  const incoming=new Map(),seen=new Set()
+  let shortened=0
+  while(lines.length){
+    const head=lines.shift()
+    if(!head.trim())continue
+    const item=/^\[([xX ])\] (0[1-6]) .+$/.exec(head)
+    if(!item){journalMessage('게임 번호 앞의 [x] 또는 [ ] 표시를 확인하세요.');return}
+    const id=item[2],question=lines.shift(),row=lines.shift()
+    if(!question?.trim()||!row?.startsWith('한 줄 |')||seen.has(id)){
+      journalMessage(Number(id)+'편의 질문과 ‘한 줄 |’ 표시, 중복 여부를 확인해 주세요.');return
+    }
+    seen.add(id)
+    const game=getGame(id)
+    if(!game)continue
+    let line=row.slice('한 줄 |'.length).replace(/^ /,'')
+    if(line.length>80){line=line.slice(0,80).replace(/[\uD800-\uDBFF]$/,'');shortened++}
+    const tried=item[1].toLowerCase()==='x'
+    if(line.trim()||tried)incoming.set(id,{line,tried})
+  }
+  if(!incoming.size){journalMessage('이 권에 가져올 감상이나 표시가 없어요.');return}
+  const conflicts=games.filter(g=>incoming.get(g.id)?.line.trim()&&g.note.value.trim()&&incoming.get(g.id).line!==g.note.value).length
+  const details=(conflicts?' 기존 감상 '+conflicts+'개가 바뀌어요.':'')+(shortened?' 긴 감상 '+shortened+'개는 앞 80자까지 가져와요.':'')
+  confirmUpdate('수첩을 가져올까요?',incoming.size+'편의 감상과 체험 표시를 합칩니다. 빈칸으로 기존 내용을 지우지 않아요.'+details,'가져오기',()=>{
+    const next=journalSnapshot().map((old,i)=>{
+      const entry=incoming.get(games[i].id)
+      return entry?{tried:old.tried||entry.tried,line:entry.line.trim()?entry.line:old.line}:old
+    })
+    applyNotes(next,null,incoming.size+'편을 가져왔어요.')
+  })
+}
+byId('erase').onclick=()=>confirmUpdate('수첩과 최근 목록을 지울까요?','이 모음에 있는 '+games.length+'편의 감상·체험 표시와 최근 목록만 지워요. 게임과 우표는 남아요.'+(lesson?' 수업 진도와 우표까지 지우려면 수업 마치기를 선택하세요.':' 공용 컴퓨터에서는 수업 모드로 시작하세요.'),'지우기',()=>{
+  const list=opened.filter(id=>!getGame(id))
+  applyNotes(games.map(()=>({line:'',tried:false})),list,'수첩과 최근 목록을 지웠어요.')
+})
+// 활동 카드는 수첩의 수동 표시와 게임이 지급한 우표를 구분한다.
+const activity=byId('activity'),picture=byId('activity-picture')
+const lessonIntro=byId('lesson-intro'),lessonFinish=byId('lesson-finish')
+function cardRows(){
+  return games.map(game=>{
+    const badge=document.querySelector('[data-stamp="'+Number(game.id)+'"]')
+    return {id:game.id,title:game.title,question:game.details.question,
+      tried:game.tried.checked,line:game.note.value,earned:badge.classList.contains('posted'),stamp:badge.querySelector('img')}
+  }).filter(row=>row.earned||row.tried||row.line.trim())
+}
+let rendering=0
+async function viewCard(){
+  const rows=cardRows()
+  if(!rows.length){
+    if(!journal.open)openJournal()
+    journalMessage('먼저 해 본 게임을 체크하거나 감상을 한 줄 남겨 주세요.')
+    games[0].tried.focus()
+    return
+  }
+  const turn=++rendering
+  byId('card-summary').textContent=rows.length+'개 활동　·　우표 '+rows.filter(x=>x.earned).length+'장'
+  byId('read-card').replaceChildren(...rows.map(row=>{
+    const li=document.createElement('li')
+    li.textContent=row.title+'　'+(row.earned?'우표 받음. ':'')+(row.tried?'체험 표시함. ':'')+row.question+' '+row.line
+    return li
+  }))
+  picture.hidden=true
+  picture.classList.remove('big')
+  byId('card-zoom').setAttribute('aria-pressed','false')
+  byId('card-zoom').textContent='확대'
+  const message=byId('card-warning')
+  message.textContent='우표와 감상을 담고 있어요.'
+  for(const id of ['card-print','card-zoom','card-download'])byId(id).disabled=true
+  activity.showModal()
+  const body=activity.querySelector('.sheet-body')
+  body.scrollTop=body.scrollLeft=0
+  try{
+    await window.renderLessonCard(picture,rows)
+    if(turn!==rendering||!activity.open)return
+    picture.hidden=false
+    message.textContent=''
+    for(const id of ['card-print','card-zoom','card-download'])byId(id).disabled=false
+  }catch{if(turn===rendering)message.textContent='그림을 만들지 못했어요. 수첩을 인쇄하거나 텍스트로 저장해 주세요.'}
+}
+activity.addEventListener('close',()=>{rendering++})
+byId('card-zoom').onclick=()=>{
+  const big=picture.classList.toggle('big')
+  byId('card-zoom').textContent=big?'화면 맞춤':'확대'
+  byId('card-zoom').setAttribute('aria-pressed',String(big))
+}
+byId('card-download').onclick=()=>{
+  try{
+    const link=document.createElement('a')
+    link.download='테크권-오늘의-직업-체험.png'
+    link.href=picture.toDataURL('image/png')
+    document.body.append(link);link.click();link.remove()
+  }catch{byId('card-warning').textContent='저장이 안 되면 인쇄에서 PDF로 저장해 주세요.'}
+}
+byId('card-print').onclick=()=>window.print()
+byId('journal-card').onclick=byId('lesson-card').onclick=viewCard
+function classAddress(fragment){
+  const next=new URL(location.href)
+  next.search='?class=1'
+  next.hash=fragment
+  return next.href
+}
+function finishLesson(){
+  const rows=cardRows()
+  byId('save-before-end').hidden=!rows.length
+  byId('lesson-summary').textContent=rows.length?'오늘 기록한 활동이 '+rows.length+'개예요. 남겨 둘 카드와 감상을 저장했나요?':'다음 사람이 이 탭을 사용할 준비를 해요.'
+  byId('lesson-warning').textContent=''
+  lessonFinish.showModal()
+}
+byId('save-before-end').onclick=viewCard
+const openLesson=lessonEntry(byId('lesson-start'),lessonIntro,()=>location.assign(classAddress('series')))
+byId('lesson-open').onclick=()=>lesson?finishLesson():openLesson()
+if(lesson){
+  document.title='수업 모드 · '+document.title
+  byId('lesson-open').textContent='수업 마치기'
+  byId('lesson-end').onclick=finishLesson
+  // 수업은 같은 탭을 사용한다. 새 탭에 갈라진 진도와 우표는 마칠 때 정리할 수 없다.
+  function launchInLesson(event){
+    if(event.defaultPrevented||event.button!==0&&event.button!==1)return
+    const link=event.target.closest('a[href^="games/"]')
+    if(!link)return
+    const game=games.find(g=>g.play.href===link.href)
+    if(!game&&!(completeSet&&link.closest('#all-jobs')))return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    try{
+      localStorage.setItem('lesson.open','1')
+      if(localStorage.getItem('lesson.open')!=='1')throw Error()
+    }catch{
+      if(preview.open)preview.close()
+      if(byId('chooser').open)byId('chooser').close()
+      if(byId('letter').open)byId('letter').close()
+      const alert=byId('lesson-error')
+      alert.hidden=false
+      alert.focus()
+      return
+    }
+    if(game)remember(game)
+    location.assign(link.href)
+  }
+  for(const type of ['click','auxclick'])document.addEventListener(type,launchInLesson,true)
+  byId('lesson-panel').hidden=false
+  byId('journal-title').textContent='오늘의 체험 수첩'
+  byId('location-note').textContent='이 탭에서 수업을 마칠 때까지 이어져요.'
+  byId('computer-note').textContent='카드를 저장한 뒤 수업 마치기로 다음 학생에게 자리를 넘겨요.'
+  byId('finish-confirm').onclick=()=>{
+    // 이 페이지가 격리됐을 때만 이 탭의 수업 기록만 지운다.
+    if(document.documentElement.dataset.lesson!=='1')return
+    try{
+      const prefix='techkwon.class.1.'
+      const keys=Object.keys(sessionStorage).filter(k=>k.startsWith(prefix))
+      for(const k of keys)sessionStorage.removeItem(k)
+      if(keys.some(k=>sessionStorage.getItem(k)!==null))throw Error()
+      if(journal.open)journal.close()
+      activity.close();lessonFinish.close()
+      location.replace(classAddress('lesson-done'))
+      location.reload()
+    }catch{byId('lesson-warning').textContent='수업 기록을 모두 지웠는지 확인할 수 없어요. 사용한 탭을 닫아 주세요.'}
+  }
+  if(location.hash==='#lesson-done'){
+    byId('lesson-done').hidden=false
+    byId('leave-lesson').onclick=()=>{
+      const next=new URL(location.href)
+      next.search='';next.hash='series';location.replace(next.href)
+    }
+    history.replaceState(null,'','#series')
+    requestAnimationFrame(()=>byId('lesson-done').scrollIntoView({block:'center',behavior:'instant'}))
+  }
+  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
+}
+function paperCopy(){
+  byId('paper-entries').replaceChildren(...games.map(game=>{
+    const entry=document.createElement('section')
+    entry.className='paper-entry'
+    const title=document.createElement('h3'),mark=document.createElement('span')
+    mark.textContent=(game.tried.checked?'☑':'□')+' 해 봤어요'
+    title.append(mark,game.id+'　'+game.title)
+    const question=document.createElement('p'),answer=document.createElement('p')
+    question.textContent=game.details.question
+    answer.className='response'
+    answer.textContent=game.note.value
+    entry.append(title,question,answer)
+    return entry
+  }))
+}
+window.addEventListener('beforeprint',()=>{
+  document.body.classList.toggle('journal-printing',journal.open&&!activity.open)
+  document.body.classList.toggle('card-printing',activity.open)
+  if(activity.open){
+    const paper=byId('card-paper')
+    paper.width=picture.width;paper.height=picture.height
+    paper.getContext('2d').drawImage(picture,0,0)
+  }else if(journal.open)paperCopy()
+})
+window.addEventListener('afterprint',()=>{
+  document.body.classList.remove('journal-printing','card-printing')
+  byId('card-paper').width=0
+  byId('paper-entries').replaceChildren()
+})
+byId('journal-print').onclick=()=>window.print()
+}
+</script>
+<script src="letters.js"></script>
+</body>
+</html>

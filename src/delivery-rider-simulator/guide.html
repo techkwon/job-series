@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라이더의 하루 · 테크권 직업 노트</title>
+<link rel="icon" href="art/techkwon.jpg">
+<style>
+@font-face{font-family:P;src:url(vendor/PretendardVariable.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#18333b;--teal:#007569;--paper:#fffcf6;scroll-padding-top:92px}
+body{color:var(--ink);background:var(--paper);font:480 18px/1.75 P,sans-serif;letter-spacing:-.025em;word-break:keep-all;margin:0;overflow-wrap:anywhere}
+a{color:#006e66;text-decoration-thickness:1px;text-underline-offset:3px}
+header{background:#153344;color:white}
+header section{max-width:1130px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:32px 40px;gap:26px}
+header img{width:42%;max-height:236px;object-fit:cover;border-radius:16px}
+header b{font-size:15px;color:#ffcc86}
+header h1{font-size:clamp(36px,5vw,54px);line-height:1.15;margin:8px 0 12px;font-weight:930;letter-spacing:-.05em}
+header p{margin:0 0 14px;font-size:16px}
+header a{color:#c2eee7;font-weight:700;font-size:15px}
+nav{background:white;display:flex;gap:32px;justify-content:center;position:sticky;top:0;border-bottom:1px solid #e1e1d9;z-index:2}
+nav a{padding:15px 2px 12px;font-size:17px;font-weight:810;white-space:nowrap;text-decoration:none;color:#476366;border-bottom:4px solid transparent}
+nav a[aria-current]{color:#00665b;border-color:var(--teal)}
+main{max-width:1130px;margin:40px auto;padding:0 40px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
+aside{position:sticky;top:95px;align-self:start;display:grid;gap:12px;font-size:15px;font-weight:650;line-height:1.5}
+aside a{text-decoration:none;color:#36595e}
+aside a:hover{text-decoration:underline}
+aside b{font-size:13px;color:#93613c}
+article{min-width:0}
+h1,h2,h3{line-height:1.38;letter-spacing:-.04em;text-wrap:balance}
+article h1{margin:0 0 24px;font-size:32px}
+h2{margin:52px 0 18px;font-size:25px;color:#075f5a;border-top:2px solid #8fb6ae;padding-top:24px}
+h3{margin:32px 0 12px;font-size:21px}
+p{margin:0 0 15px}
+strong{font-weight:800}
+blockquote{margin:24px 0;padding:20px;background:#e7f3ef;border-left:4px solid var(--teal)}
+table{border-spacing:0;width:100%;line-height:1.58;font-size:16px}
+td,th{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid #cddcd9}
+th{background:#e1eee9;font-weight:800}
+td:first-child{font-weight:750;width:22%}
+th:last-child{width:32%}
+li{margin:10px 0}
+ul{padding-left:23px}
+section.case{margin-bottom:32px}
+section.case h3+p{font-size:15px}
+footer{border-top:1px solid #c9d7d4;margin:48px auto;max-width:1050px;padding:25px 18px;display:flex;justify-content:space-between;font-size:15px}
+@media screen and (max-width:850px){
+ main{display:block;padding:0 20px;margin-top:20px}aside{position:static;gap:6px;margin-bottom:26px}
+ header section{padding:24px 20px}header img{display:none}nav{gap:15px}nav a{font-size:15px}
+ body{font-size:17px}article h1{font-size:26px}h2{font-size:22px}
+ table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid #bfcdcc;padding:14px 0}
+ td,td:first-child{padding:5px 0;border:0;width:100%}
+ td:first-child{color:#00695c;font-size:17px}td:not(:first-child):before{content:attr(data-name);display:block;color:#85513a;font-weight:740;font-size:13px}
+}
+@media print{header,aside,nav,footer{display:none}body{background:white;font-size:11pt}main{display:block;margin:0;padding:0}tr,section.case,p{break-inside:avoid}h2,h3{break-after:avoid}table{font-size:10pt}}
+</style>
+</head>
+<body>
+<header id="top"><section>
+<div><b>테크권 직업 노트　/　02</b><h1>라이더의 하루</h1>
+<p>지도로는 다 온 것 같은데, 왜 음식은 아직 안 왔을까?</p><a href="./">배달 라이더 체험 열기 →</a></div>
+<img src="design/stops-1120-shop-waiting.png" alt="가게에서 주문번호를 구분하는 두 봉투">
+</section></header>
+<nav aria-label="연구 자료"><a href="#work">직업과 일상</a><a href="#cases">기사 속 17장면</a><a href="#rules">배차·정산·활동</a></nav>
+<main><aside aria-label="목차"></aside><article></article></main>
+<footer><a href="output/pdf/rider-field-notes.pdf" download>직업 노트 PDF</a><a id="source">원문 파일</a><a href="#top">맨 위로 ↑</a></footer>
+<script type="module">
+const docs={work:'FIELDWORK.md',cases:'CASES.md',rules:'RESEARCH.md'}
+const article=document.querySelector('article'),aside=document.querySelector('aside')
+function format(line){
+  const span=document.createElement('span')
+  span.textContent=line.trim()
+  return span.innerHTML.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,name,url)=>{
+    const tab=Object.keys(docs).find(k=>docs[k]===url)
+    if(tab)return '<a href="#'+tab+'">'+name+'</a>'
+    if(!url.startsWith('https://')||url.includes('"'))return name
+    return '<a rel="noopener noreferrer" target="_blank" href="'+url+'">'+name+' ↗</a>'
+  })
+}
+function render(source){
+  let body='',list='',section=false,headings='',count=0
+  for(const block of source.trim().split(/\n\s*\n/)){
+    const lines=block.split('\n')
+    const cells=line=>line.slice(1,-1).split('|').map(format)
+    if(block.startsWith('|')){
+      const labels=cells(lines[0])
+      body+='<table><thead><tr>'+labels.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+
+        lines.slice(2).map(line=>'<tr>'+cells(line).map((s,i)=>'<td data-name="'+labels[i]+'">'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+    }else if(block.startsWith('- ')){
+      list=lines.map(s=>'<li>'+format(s.slice(2))+'</li>').join('')
+      body+='<ul>'+list+'</ul>'
+     }else if(block.startsWith('1. ')){
+      body+='<ol>'+lines.map(s=>'<li>'+format(s.slice(3))+'</li>').join('')+'</ol>'
+    }else if(block.startsWith('#')){
+      if(section){body+='</section>';section=false}
+      const h=block.indexOf(' '),name=format(block.slice(h))
+      if(h===3&&selected==='cases'){body+='<section class="case">';section=true}
+      if(h===2)headings+='<a href="#s'+count+'">'+name+'</a>'
+      body+='<h'+h+' id="s'+count+++'">'+name+'</h'+h+'>'
+    }else if(block.startsWith('> '))body+='<blockquote>'+format(block.slice(2))+'</blockquote>'
+    else body+='<p>'+format(block)+'</p>'
+  }
+  aside.innerHTML='<b>이 글에서</b>'+headings
+  article.innerHTML=body+(section?'</section>':'')
+}
+let selected
+async function display(){
+  const ref=location.hash.match(/^#case-(\d{1,2})$/)
+  const key=ref?'cases':location.hash.slice(1)
+  if(selected&&key&&!Object.hasOwn(docs,key))return
+  selected=Object.hasOwn(docs,key)?key:'work'
+  for(const link of document.querySelectorAll('nav a'))link.toggleAttribute('aria-current',link.hash==='#'+selected)
+  const file=docs[selected],reply=await fetch(file)
+  if(!reply.ok)throw new Error(file)
+  if(file!==docs[selected])return
+  document.querySelector('#source').href=file
+  render(await reply.text())
+  const focus=ref&&article.querySelectorAll('section.case')[Number(ref[1])-1]
+  if(focus){
+    await document.fonts.ready
+    focus.querySelector('h3').scrollIntoView()
+  }else window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',display)
+display().catch(()=>article.textContent='게임 주소에서 직업 노트를 열어 주세요.')
+</script>
+</body>
+</html>

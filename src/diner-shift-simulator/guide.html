@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#283e33">
+<title>한 상의 온도 · 음식점 홀서빙 | 테크권 직업 노트 05</title>
+<link rel="icon" href="art/techkwon.jpg">
+<style>
+@font-face{font-family:P;src:url(vendor/PretendardVariable.woff2) format("woff2");font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#382820;--sub:#6b5a51;--mint:#00665d;--rule:#d7dedb;--accent:#ffcc88;--paper:#fffaf2;scroll-padding-top:85px}
+body{margin:0;color:var(--ink);background:var(--paper);font:490 18px/1.78 P,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #d7771a;outline-offset:4px}
+h1,h2,h3,p,table,ol,ul,figure{margin:0}
+h1,h2,h3{line-height:1.32;letter-spacing:-.045em;text-wrap:balance}
+p+p{margin-top:.7em}
+b,strong{font-weight:820}
+.wrap{max-width:1160px;padding-inline:40px;margin:auto}
+header{background:#55413c;color:white}
+.mast{background:#302322}
+.mast .wrap,.brand,.actions,.links,.navlinks,.mast a,footer .wrap{display:flex;align-items:center}
+.mast .wrap,footer .wrap{justify-content:space-between;gap:18px}
+.mast .wrap{min-height:72px}
+.brand{font-size:17px;font-weight:820;gap:11px}
+.brand img{width:34px;height:34px;border-radius:9px;image-rendering:pixelated}
+.brand span{color:var(--accent)}
+.actions{gap:18px;font-size:15px;font-weight:780}
+.actions button,.actions a{min-height:42px}
+.actions button{background:transparent;border:none;color:#e7f5f4;padding:0 5px}
+.actions a{padding:0 16px;background:var(--accent);color:var(--ink);border-radius:10px;text-decoration:none}
+.banner{display:grid;grid-template-columns:1fr 50%;align-items:center}
+.banner div{padding:32px 0;z-index:1}
+.banner .kicker{font-size:16px;color:#ffe0a8;letter-spacing:.015em}
+h1{font-size:clamp(36px,4.9vw,61px);font-weight:930;margin:5px 0 13px}
+.banner p{font-size:19px;color:#f9f7ef;line-height:1.55;max-width:365px}
+.banner .still{display:block;width:100%;align-self:end}
+nav{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--rule);background:#fffefbf7;backdrop-filter:blur(14px)}
+.navlinks{gap:clamp(22px,4vw,60px);justify-content:center}
+.navlinks a{font-size:17px;font-weight:800;text-decoration:none;color:#445966;padding:17px 2px 13px;border-bottom:4px solid transparent;white-space:nowrap}
+.navlinks a:hover,.navlinks [aria-current]{color:var(--mint);border-color:var(--mint)}
+.navlinks span{font-size:13px;letter-spacing:.02em;margin-right:7px;color:#795320}
+main.wrap{display:grid;grid-template-columns:203px minmax(0,1fr);gap:52px;padding-block:48px 70px}
+aside{align-self:start;position:sticky;top:94px;max-height:calc(100dvh - 114px);overflow:auto;display:grid;gap:10px;font-size:15px;line-height:1.48}
+aside b{font-size:14px;color:var(--mint);margin-top:12px}
+aside b:first-child{margin:0}
+aside a{color:#46606c;font-weight:640;text-decoration:none}
+aside a:hover{text-decoration:underline}
+aside .date{font-size:13px;color:var(--sub);padding-top:18px;border-top:1px solid var(--rule);margin-top:14px}
+article{max-width:792px;min-width:0}
+article>section+section{border-top:2px solid #88b4aa;padding-top:34px;margin-top:62px}
+section h2{font-size:clamp(26px,3vw,34px);font-weight:900;margin:4px 0 19px}
+.kicker{font-size:15px;font-weight:850;color:var(--mint);letter-spacing:.01em}
+h3{font-size:23px;font-weight:830;margin:32px 0 12px}
+.sources{display:flex;gap:6px 17px;flex-wrap:wrap;font-size:14px;font-weight:650;margin:10px 0 0;line-height:1.6}
+.sources a::after{content:" ↗";display:inline-block;margin-left:4px}
+table{margin:22px 0;border-collapse:collapse;font-size:16px;line-height:1.55;width:100%;table-layout:fixed}
+th,td{vertical-align:top;border-bottom:1px solid #d9dedb;text-align:left;padding:13px 15px}
+th{background:#f8e9d5;color:#713d25;font-weight:820}
+thead th:first-child{width:19%}
+tbody th{font-weight:760;background:#f6f0e4}
+.glossary{font-size:16px;color:#405863}
+.steps,.cases,.safety{list-style:none;padding:0}
+.steps{padding-left:14px}
+.steps li{position:relative;padding:0 0 18px 30px;border-left:2px solid #b2d3c9}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps li:before{content:attr(data-n);position:absolute;left:-16px;top:0;color:white;font-size:15px;font-weight:850;background:var(--mint);width:30px;line-height:30px;text-align:center;border-radius:50%}
+.steps h3{margin:0 0 3px;font-size:20px;line-height:1.45}
+.steps p{font-size:17px}
+@media screen{.sources+p{margin-top:19px}}
+.callout{margin-top:24px;background:#fff0d7;border-left:4px solid #d79844;padding:16px 22px;font-size:17px}
+.callout b{display:block;color:#805121}
+.cases{margin-top:20px;counter-reset:cases}
+.cases li{counter-increment:cases;position:relative;padding:25px 0 25px 52px;border-bottom:1px solid var(--rule)}
+.cases li:last-child{padding-bottom:0;border:0}
+.cases li:before{content:counter(cases,decimal-leading-zero);position:absolute;top:24px;left:0;color:var(--mint);font-size:22px;font-weight:890;line-height:1.35;letter-spacing:-.04em}
+.cases h3{margin:0 0 9px;font-size:22px}
+.cases p{font-size:17px}
+.safety{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;font-size:16px}
+.safety li{background:#ebf4f0;padding:16px 19px;border-radius:12px}
+.safety b{display:block;color:#145c56;font-size:18px}
+.questions{padding-left:26px;font-size:17px}
+.questions li{padding-left:5px;margin:8px 0}
+.questions li::marker{font-weight:800;color:var(--mint)}
+.pair{margin-top:20px;background:#f1f4f2;padding:18px 20px;border-radius:12px}
+.pair h3{margin:0 0 8px;font-size:21px}
+.pair p{font-size:17px}
+.worksheet{border:1px solid #adbfbb;border-radius:14px;padding:22px;margin-top:24px;background:white}
+.worksheet h3{margin:0 0 10px}
+.worksheet label{display:block;margin:16px 0 6px;font-weight:760;font-size:16px}
+textarea{padding:10px 12px;resize:vertical;width:100%;font:inherit;background:#fffcf7;line-height:1.5;color:inherit;border-radius:8px;border:1px solid #a5b5b7;display:block}
+.print-note{display:none;white-space:normal}
+.note{font-size:15px;color:var(--sub);margin-top:16px}
+.worksheet button{border:0;border-radius:9px;color:white;font-weight:780;margin-top:15px;background:var(--mint);padding:11px 16px;font-size:16px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-block:24px;font-size:15px}
+footer a{font-weight:760}
+.print-head{display:none}
+@media screen and (max-width:960px){
+ .wrap{padding-inline:26px}aside{display:none}main.wrap{display:block;padding-block:35px 45px}article{margin:auto}
+ .banner{grid-template-columns:1fr 49%}
+ .banner div{padding:25px 0}.banner p{font-size:17px}
+}
+@media screen and (max-width:680px){
+ body{font-size:17px;line-height:1.7}
+ .wrap{padding-inline:19px}
+ .mast .wrap{min-height:60px;gap:8px}
+ .brand{font-size:15px;gap:6px}.brand img{width:26px;height:26px}
+ .actions{gap:6px;font-size:13px}.actions a{padding:0 10px;min-height:36px}.actions button{font-size:13px}
+ .banner{display:block;text-align:center}.banner div{padding:22px 0 0}
+ .banner .still{width:min(100%,356px);margin:0 auto}
+ .banner .kicker{font-size:14px}h1{font-size:clamp(31px,9.3vw,40px);margin:2px 0 8px}
+ .banner p{font-size:16px;max-width:320px;margin:auto}
+ .navlinks{gap:0;justify-content:space-between;padding-inline:14px}
+ .navlinks a{font-size:clamp(13px,3.75vw,16px);padding:14px 1px 10px}
+ .navlinks span{display:none}
+ main.wrap{padding-top:28px}
+ section h2{margin:2px 0 14px}section h3{font-size:21px}
+ article>section+section{margin-top:42px;padding-top:25px}
+ table,tbody,tr,th,td{display:block}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tbody th{padding:7px 10px;background:#dfefe8}
+ tbody td{padding:8px 6px;display:grid;grid-template-columns:75px 1fr;gap:10px}
+ tbody td:before{content:attr(data-label);font-size:14px;font-weight:750;color:#78532c}
+ .cases li{padding:19px 0}.cases li:before{font-size:19px;top:19px}
+ .cases h3{padding-left:34px;font-size:20px;margin-bottom:10px}
+ .steps p,.cases p,.questions,.pair p,.callout{font-size:16px}
+ .steps li{padding-left:23px}.steps h3{font-size:18px}
+ .callout,.pair,.worksheet{padding:15px}.safety{grid-template-columns:1fr}
+ .sources{font-size:14px}.questions{padding-left:19px}
+ .questions li{padding-left:2px}
+ footer .wrap{font-size:14px}.note{font-size:14px}
+}
+@media screen and (max-width:365px){.mast .wrap{padding-inline:12px}.brand img{display:none}.navlinks{padding-inline:10px}.navlinks a{font-size:13px}}
+:root{--ink:#34241d;--mint:#9e4223;--accent:#ffdc86;--paper:#fff7e8;--shade:#fcf1d8;--sun:#efac65;--night:#283e33;--warm:#ffe6b5}
+header{background:var(--night)}
+.mast{background:#1e2629}
+.feast .mast{background:#261c28}
+.banner{grid-template-columns:46% 54%;gap:0}
+.banner .still{height:auto;margin-block:24px;border-radius:15px}
+.banner .kicker{color:var(--warm)}
+.banner p{max-width:390px}
+aside .target{display:grid;grid-template-columns:23px 1fr;gap:4px;align-items:baseline}
+.target span:first-child{font-weight:810;color:var(--mint);font-size:13px}
+th{background:var(--shade);color:var(--ink)}
+tbody th{background:#efece7;color:var(--ink)}
+.mast .brand span{white-space:nowrap}
+.navlinks{gap:clamp(20px,5vw,60px)}
+.navlinks span{color:var(--mint)}
+.navlinks a:hover:not([aria-current]){border-color:transparent;color:var(--ink)}
+.navlinks a{-webkit-tap-highlight-color:transparent}
+.callout{background:var(--shade);border-color:var(--sun)}
+.callout b{color:var(--mint)}
+.cases li:before{content:attr(data-n)}
+.cases li:first-child{padding-top:12px}
+.cases li:first-child:before{top:12px}
+.ask b{font-size:.88em;color:var(--mint)}
+.ask{color:#394e50}
+.safety li{background:var(--shade)}
+.safety b{color:var(--mint)}
+.safety .sources{font-size:13.5px}
+#cases,#more,#work,#activity,#people,.cases li,article h3{scroll-margin-top:3px}
+.activity-row{display:grid;gap:12px;grid-template-columns:auto 1fr;align-items:baseline;padding:9px 13px;border-top:1px solid var(--sun);border-bottom:1px solid var(--sun);margin-top:18px;background:var(--shade);font-weight:610}
+.activity-row b{color:var(--mint)}
+#activity table tbody th{font-size:.97em}
+footer{background:white}
+@media screen and (max-width:960px){
+ .banner{grid-template-columns:49% 51%}
+ .banner p{font-size:17px}
+ .banner h1{font-size:clamp(28px,4.75vw,44px)}
+ .banner .still{align-self:center}
+}
+@media screen and (max-width:680px){
+ .banner .still{margin:15px auto 0;width:min(93%,390px);border-radius:13px 13px 0 0}
+ .banner h1{font-size:clamp(29px,8vw,40px)}
+ .banner p{margin:auto;max-width:345px;font-size:16px}
+ .navlinks{gap:0}
+ .navlinks a{font-size:clamp(13px,3.7vw,16px)}
+ .brand{white-space:nowrap}
+ .safety li .sources{font-size:14px}
+ .activity-row{padding:10px 12px;gap:8px}
+}
+@media screen and (max-width:365px){
+ .navlinks a{font-size:13px;padding-inline:0}
+ .brand{font-size:14px}
+ .actions button{font-size:12.5px;padding:0}
+ .actions a{font-size:12.5px;padding:0 7px}
+ .navlinks{padding-inline:14px}
+}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html{scroll-padding:0;--paper:#fff}
+ body{background:white;color:#192d32;font-size:11.1pt;line-height:1.51;letter-spacing:-.024em}
+ header,nav,footer,aside,.screenonly,textarea,button{display:none!important}
+ main.wrap{display:block;padding:0;max-width:none}
+ article{max-width:none}article>section+section{break-before:page;padding-top:0;margin:0;border:0}
+ body.activity-only article>section:not(#activity){display:none}body.activity-only #activity{break-before:auto}
+ .print-head{display:flex;justify-content:space-between;border-bottom:1.5pt solid var(--mint);color:var(--mint);padding-bottom:7pt;font-size:10pt;font-weight:740;margin-bottom:12pt}
+ section h2{margin:0 0 9pt;font-size:20pt}
+ h3{margin:13pt 0 5pt;font-size:14pt}
+ h2,h3,label{break-after:avoid}p,tr,.pair,.safety li,.cases li{break-inside:avoid}
+ p+p{margin-top:4pt}
+ .sources,.safety .sources{font-size:9pt;margin-top:4pt;line-height:1.35;gap:2pt 10pt}
+ a{color:#216260;text-decoration:underline;text-decoration-thickness:.4pt;text-underline-offset:1.6pt}
+ .sources a:after,.kicker{display:none}
+ .steps p,.pair p,.callout,.worksheet label,.safety{font-size:10.75pt}
+ .steps li{padding-left:20pt;padding-bottom:7pt}
+ .steps li:before{width:18pt;line-height:18pt;left:-10pt;font-size:10pt}
+ .steps h3{font-size:12pt}
+ table{font-size:10.45pt;margin:8pt 0;line-height:1.43}th,td{padding:6pt 7pt}
+ .callout,.pair,.worksheet{margin-top:9pt;padding:9pt 12pt}
+ .cases{margin-top:5pt}
+ .cases li,.cases li:first-child{padding:10pt 0 10pt 28pt}
+ .cases li:before,.cases li:first-child:before{font-size:13pt;top:10pt}
+ .cases h3{font-size:13pt;margin-bottom:4pt}
+ .cases p{font-size:10.8pt;line-height:1.45}
+ .cases .ask{font-size:10.4pt}
+ .cases .ask b{font-size:10pt}
+ .safety{gap:7pt;margin-top:7pt}
+ .safety li{padding:8pt 10pt;border-radius:6pt}
+ .safety b{font-size:11.4pt;margin-bottom:2pt}
+ .read-first{font-size:10.7pt}
+ .pair h3,.worksheet h3{font-size:13pt;margin:0 0 5pt}
+ .note{font-size:9.2pt;margin-top:8pt}
+ .print-note{display:block;white-space:normal;min-height:47pt;border-bottom:1px dotted #81958c;overflow-wrap:anywhere;line-height:1.36;font-size:10.5pt}
+ .worksheet label{margin:7pt 0 3pt}
+ .worksheet{background:white;border-radius:0}
+ .activity-row{margin-top:8pt;padding:6pt 9pt;font-size:10.6pt}
+}
+
+@media print{
+ #activity{font-size:10.55pt;line-height:1.38}
+ #activity .print-head{margin-bottom:10pt}
+ #activity h2{font-size:18.5pt;margin-bottom:6pt}
+ #activity table{font-size:10pt;margin:5pt 0;line-height:1.33}
+ #activity th,#activity td{padding:4pt 6pt}
+ #activity>h3{font-size:13.2pt;margin:8pt 0 5pt}
+ #activity .pair,#activity .worksheet{margin-top:7pt;padding:7pt 10pt}
+ #activity .pair p,#activity .worksheet label{font-size:10.2pt}
+ #activity .print-note{min-height:54pt;font-size:9.6pt;line-height:1.32}
+ #activity .note{font-size:9.1pt;margin-top:7pt}
+ #activity .activity-row{margin-top:6pt;padding:4.5pt 7pt}
+ #activity .worksheet label{margin:6pt 0 2pt}
+}
+
+</style>
+</head>
+<body id="top" class="hall">
+<header><div class="mast"><div class="wrap"><div class="brand"><img src="art/techkwon.jpg" width="34" height="34" alt="">테크권 직업 노트 <span>05</span></div><div class="actions"><button type="button" data-print="all">전체 인쇄</button><a href="./index.html">게임 열기　→</a></div></div></div>
+<div class="wrap banner"><div><b class="kicker">한 상의 온도</b><h1>홀서빙의 하루</h1><p>국수 두 그릇에 양념장 한 종지.<br>어느 손님 곁에 놓아야 할까?</p></div>
+<svg class="still" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="540" viewBox="0 0 960 540" role="img"><title>창가 3번 식탁에 나갈 잔치국수 두 그릇과 양념장 한 종지</title>
+
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ccfdd"/><stop offset="1" stop-color="#fff1b0"/></linearGradient>
+  <linearGradient id="wall" x2="1" y2=".5"><stop stop-color="#ffa755"/><stop offset="1" stop-color="#ffde96"/></linearGradient>
+  <linearGradient id="table" x2=".22" y2="1"><stop stop-color="#ffe3a8"/><stop offset=".45" stop-color="#efad6b"/><stop offset="1" stop-color="#d97b42"/></linearGradient>
+  <linearGradient id="bowl"><stop stop-color="#4a8586"/><stop offset=".27" stop-color="#2e6669"/><stop offset=".78" stop-color="#154451"/><stop offset="1" stop-color="#336d71"/></linearGradient>
+  <radialGradient id="shine"><stop stop-color="#fffad7"/><stop offset="1" stop-color="#ffb665" stop-opacity="0"/></radialGradient>
+  <g id="stool"><path fill="#843e30" d="M-44 0h86l11 94H39L23 24H-22L-39 94H-52Z"/><ellipse rx="56" ry="16" fill="#bc5534"/><ellipse cy="-5" rx="56" ry="14" fill="#e76f3d"/></g>
+  <g id="plant">
+    <path d="M-38 0H38L28 55H-27Z" fill="#a55936"/><path d="M-32 8H31L21 49H-22Z" fill="#cb7542"/><path d="M-43-8H42V8H-43Z" fill="#ec9353"/>
+    <ellipse transform="rotate(-68)" cy="-31" rx="9" ry="29" fill="#2e755c"/><ellipse transform="rotate(-56)" cy="-39" rx="12" ry="35" fill="#4e905b"/><ellipse transform="rotate(-44)" cy="-47" rx="15" ry="41" fill="#9ebd49"/><ellipse transform="rotate(-32)" cy="-31" rx="9" ry="47" fill="#2e755c"/><ellipse transform="rotate(-20)" cy="-39" rx="12" ry="29" fill="#4e905b"/><ellipse transform="rotate(-8)" cy="-47" rx="15" ry="35" fill="#9ebd49"/><ellipse transform="rotate(4)" cy="-31" rx="9" ry="41" fill="#2e755c"/><ellipse transform="rotate(16)" cy="-39" rx="12" ry="47" fill="#4e905b"/><ellipse transform="rotate(28)" cy="-47" rx="15" ry="29" fill="#9ebd49"/><ellipse transform="rotate(40)" cy="-31" rx="9" ry="35" fill="#2e755c"/><ellipse transform="rotate(52)" cy="-39" rx="12" ry="41" fill="#4e905b"/><ellipse transform="rotate(64)" cy="-47" rx="15" ry="47" fill="#9ebd49"/>
+  </g>
+  <g id="shade"><path d="M0-102V-17" stroke="#713c34" stroke-width="6"/><circle r="115" fill="url(#shine)" opacity=".65"/><path d="M-66 23Q-62-13-17-26V-38H17V-26Q56-19 66 23Z" fill="#b94934"/><ellipse cy="22" rx="67" ry="12" fill="#fff1b9"/><ellipse cy="25" rx="21" ry="13" fill="#fffadc"/></g>
+  <g id="noodles">
+    <ellipse cy="99" rx="161" ry="23" fill="#703626" opacity=".22"/>
+    <ellipse cy="97" rx="77" ry="14" fill="#183e45"/>
+    <path d="M-174 0Q-159 77-83 92Q-7 125 83 92Q159 77 174 0Z" fill="url(#bowl)"/>
+    <path d="M-140 41Q-116 74-67 82" stroke="#569092" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <ellipse rx="174" ry="55" fill="#fef7df"/>
+    <ellipse rx="162" ry="48" fill="#ebbb70"/>
+    <ellipse rx="155" ry="42" fill="#ffcc64"/>
+    <g stroke="#ffe7a0" stroke-width="5" fill="none">
+      <path d="M-136 -12Q-110 -29 -52 -3T34 -17Q92 -48 131 -12"/><path d="M-131 -9Q-106 -23 -52 -1T34 -12Q92 -42 131 -9"/><path d="M-126 -6Q-102 -17 -52 1T34 -7Q92 -36 131 -6"/><path d="M-121 -3Q-98 -11 -52 3T34 -2Q92 -30 131 -3"/><path d="M-116 0Q-94 -5 -52 5T34 3Q92 -24 131 0"/><path d="M-111 3Q-90 1 -52 7T34 8Q92 -18 131 3"/><path d="M-106 6Q-86 7 -52 9T34 13Q92 -12 131 6"/><path d="M-101 9Q-82 13 -52 11T34 18Q92 -6 131 9"/><path d="M-96 12Q-78 19 -52 13T34 23Q92 0 131 12"/><path d="M-91 15Q-74 25 -52 15T34 28Q92 6 131 15"/>
+    </g>
+    <path d="M-99-6Q-64-44-6-36L66-18 58 6-28 0Z" fill="#f4cc3f"/>
+    <path transform="translate(-60 -9) rotate(-56)" d="M-23-3H23V3H-23Z" fill="#173b35"/><path transform="translate(11 -26) rotate(-17)" d="M-23-3H23V3H-23Z" fill="#316055"/><path transform="translate(-33 -12) rotate(22)" d="M-23-3H23V3H-23Z" fill="#75934d"/><path transform="translate(38 -29) rotate(61)" d="M-23-3H23V3H-23Z" fill="#e99736"/><path transform="translate(-6 -15) rotate(-35)" d="M-23-3H23V3H-23Z" fill="#173b35"/><path transform="translate(-50 -32) rotate(4)" d="M-23-3H23V3H-23Z" fill="#316055"/><path transform="translate(21 -18) rotate(43)" d="M-23-3H23V3H-23Z" fill="#75934d"/><path transform="translate(-23 -35) rotate(-53)" d="M-23-3H23V3H-23Z" fill="#e99736"/><path transform="translate(48 -21) rotate(-14)" d="M-23-3H23V3H-23Z" fill="#173b35"/><path transform="translate(4 -38) rotate(25)" d="M-23-3H23V3H-23Z" fill="#316055"/><path transform="translate(-40 -24) rotate(64)" d="M-23-3H23V3H-23Z" fill="#75934d"/><path transform="translate(31 -10) rotate(-32)" d="M-23-3H23V3H-23Z" fill="#e99736"/><path transform="translate(-13 -27) rotate(7)" d="M-23-3H23V3H-23Z" fill="#173b35"/>
+    <ellipse cx="81" cy="-11" rx="36" ry="24" fill="#fff9df" transform="rotate(-17 81 -11)"/>
+    <ellipse cx="83" cy="-12" rx="19" ry="15" fill="#f69a2f"/>
+    <ellipse cx="-113" cy="-6" rx="4" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="-66" cy="17" rx="5" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="-19" cy="11" rx="6" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="28" cy="5" rx="7" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="-94" cy="-1" rx="4" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="-47" cy="22" rx="5" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="0" cy="16" rx="6" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="47" cy="10" rx="7" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="-75" cy="4" rx="4" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="-28" cy="-2" rx="5" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/><ellipse cx="19" cy="21" rx="6" ry="4" stroke="#48814a" stroke-width="3" fill="#cee386"/>
+    <path d="M-173 0A173 55 0 0 0 173 0" fill="none" stroke="#efb455" stroke-width="5"/>
+    <path d="M-159 32Q-106 76 0 75Q114 73 158 31" stroke="#f5d196" fill="none" stroke-width="3"/>
+    <g fill="none" stroke="#fff7d9" stroke-width="7" opacity=".79" stroke-linecap="round">
+      <path d="M-48-53Q-80-82-51-117T-56-166"/><path d="M20-65Q4-89 19-111T16-144"/>
+    </g>
+  </g>
+</defs>
+<rect width="960" height="540" fill="url(#wall)"/>
+<rect x="272" y="0" width="688" height="262" fill="url(#sky)"/>
+<path d="M277 171 402 87 502 135 596 90 717 144 840 78 960 124V233H277Z" fill="#86ac8f"/>
+<g transform="translate(287 141)"><path fill="#fff1c2" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(341 175.62753863181837)"><path fill="#e6aa79" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(395 130.9233839167227)"><path fill="#b37456" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(449 109.30475732976817)"><path fill="#fff1c2" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(503 160.29993384345917)"><path fill="#e6aa79" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(557 167.0789606167772)"><path fill="#b37456" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(611 114.11108685367167)"><path fill="#fff1c2" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(665 122.74571492695809)"><path fill="#e6aa79" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(719 173.20091133688766)"><path fill="#b37456" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(773 149.88381769667126)"><path fill="#fff1c2" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(827 106.21389711268188)"><path fill="#e6aa79" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(881 142.23894059567812)"><path fill="#b37456" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(935 175.42557109020208)"><path fill="#fff1c2" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g><g transform="translate(989 129.74321588931141)"><path fill="#e6aa79" d="M0 0H52V117H0Z"/><path fill="#6a8b8a" d="M9 10H23V30H9ZM30 10H44V30H30ZM9 42H23V61H9ZM30 42H44V61H30Z"/></g>
+<path d="M283 213H960V279H283Z" fill="#67a464"/>
+<path d="M281 20V254H960M587 0V250M907 0V250" fill="none" stroke="#a65a32" stroke-width="19"/>
+<path d="M378 0 272 212V262L492 0M779 0 653 248H718L848 0" fill="#fff7ca" opacity=".34"/>
+<path d="M263 0H960V50H263Z" fill="#324f4e"/>
+<path transform="translate(265 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/><path transform="translate(319 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#fff0bf"/><path transform="translate(373 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/><path transform="translate(427 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#fff0bf"/><path transform="translate(481 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/><path transform="translate(535 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#fff0bf"/><path transform="translate(589 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/><path transform="translate(643 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#fff0bf"/><path transform="translate(697 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/><path transform="translate(751 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#fff0bf"/><path transform="translate(805 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/><path transform="translate(859 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#fff0bf"/><path transform="translate(913 0)" d="M0 0H54V49Q27 89 0 49Z" fill="#dd6732"/>
+<path d="M0 40H235V285H0Z" fill="#774739"/>
+<path d="M0 54H217V274H0Z" fill="#ad6744"/>
+<g transform="translate(0 102)"><g transform="translate(11 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/></g><g transform="translate(79 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/></g><g transform="translate(147 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/></g><rect width="230" height="8" fill="#733e2b"/></g><g transform="translate(0 172)"><g transform="translate(11 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#587a79" stroke="#315d60" stroke-width="2"/></g><g transform="translate(79 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#587a79" stroke="#315d60" stroke-width="2"/></g><g transform="translate(147 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#587a79" stroke="#315d60" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#587a79" stroke="#315d60" stroke-width="2"/></g><rect width="230" height="8" fill="#733e2b"/></g><g transform="translate(0 242)"><g transform="translate(11 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/></g><g transform="translate(79 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/></g><g transform="translate(147 0)"><path d="M-4 -15h61q-5 14-13 15H9Q1-3-4 -15Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -21h61q-5 14-13 15H9Q1-3-4 -21Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -27h61q-5 14-13 15H9Q1-3-4 -27Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/><path d="M-4 -33h61q-5 14-13 15H9Q1-3-4 -33Z" fill="#f9e1b1" stroke="#c79565" stroke-width="2"/></g><rect width="230" height="8" fill="#733e2b"/></g>
+<path d="M0 255H960V337H0Z" fill="#ae5b3c"/><path d="M0 246H960V266H0Z" fill="#db8d4e"/>
+<use xlink:href="#plant" transform="translate(809 206) scale(.85)"/>
+<use xlink:href="#plant" transform="translate(256 201) scale(.84)"/>
+<use xlink:href="#shade" transform="translate(124 43) scale(.95)"/>
+<use xlink:href="#shade" transform="translate(647 63)"/>
+<path fill="#bb6533" d="M0 319H960V540H0Z"/>
+<use xlink:href="#stool" transform="translate(81 326)"/><use xlink:href="#stool" transform="translate(882 320)"/>
+<path fill="#f8cb86" d="M-30 266H143L181 311H-30ZM784 253H960V304H752Z"/>
+<path fill="url(#table)" d="M88 283H835L1040 540H-97Z"/>
+<path d="M128 284 L-71 540" stroke="#985533" stroke-width="3" opacity=".16"/><path d="M263 284 L137 540" stroke="#985533" stroke-width="3" opacity=".16"/><path d="M398 284 L345 540" stroke="#985533" stroke-width="3" opacity=".16"/><path d="M533 284 L553 540" stroke="#985533" stroke-width="3" opacity=".16"/><path d="M668 284 L761 540" stroke="#985533" stroke-width="3" opacity=".16"/><path d="M803 284 L969 540" stroke="#985533" stroke-width="3" opacity=".16"/>
+<path d="M806 270 842 270 747 515 624 515Z" fill="#fff0ad" opacity=".24"/>
+<g transform="translate(775 249)"><path d="M-42 48 -16-52 43 48Z" fill="#924c36"/><path d="M-16-52H47L70 48H4Z" fill="#174e52"/><path d="M4-26Q38-40 40-18Q44-4 27-2Q53-5 52 16Q52 40 18 29" fill="none" stroke="#ffedc5" stroke-width="9" stroke-linecap="round"/></g>
+<use xlink:href="#noodles" transform="translate(554 312) scale(.906)"/>
+<use xlink:href="#noodles" transform="translate(267 371) scale(1.105)"/>
+<g transform="translate(623 438)"><ellipse cy="34" rx="78" ry="14" fill="#854b2f" opacity=".36"/><path d="M-71 0Q-61 48 0 44Q61 48 71 0Z" fill="#e2f1df"/><ellipse rx="71" ry="23" fill="#fff7dc"/><ellipse rx="61" ry="16" fill="#a83522"/><ellipse cx="-44" cy="-7" rx="3.7" ry="2.3" fill="#4e833c"/><ellipse cx="-15" cy="6" rx="3.7" ry="2.3" fill="#ffd66c"/><ellipse cx="14" cy="3" rx="3.7" ry="2.3" fill="#ffd66c"/><ellipse cx="-40" cy="0" rx="3.7" ry="2.3" fill="#4e833c"/><ellipse cx="-11" cy="-3" rx="3.7" ry="2.3" fill="#ffd66c"/><ellipse cx="18" cy="-6" rx="3.7" ry="2.3" fill="#ffd66c"/><ellipse cx="-36" cy="7" rx="3.7" ry="2.3" fill="#4e833c"/><ellipse cx="-7" cy="4" rx="3.7" ry="2.3" fill="#ffd66c"/><ellipse cx="22" cy="1" rx="3.7" ry="2.3" fill="#ffd66c"/></g>
+<g transform="rotate(-24 791 418)"><rect x="710" y="408" width="188" height="31" rx="5" fill="#fff4d5"/><path d="M714 414H935M714 428H935" stroke="#82432e" stroke-width="6" stroke-linecap="round"/></g>
+
+</svg>
+</div></header>
+<nav aria-label="직업 노트 목차"><div class="wrap navlinks"><a href="#work"><span>01</span>하는 일</a><a href="#cases"><span>02</span>현장 1</a><a href="#more"><span>03</span>현장 2</a><a href="#people"><span>04</span>사람과 안전</a><a href="#activity"><span>05</span>활동지</a></div></nav>
+<main class="wrap">
+<aside aria-label="세부 목차"><b>음식점 홀서빙</b><a href="#roles">역할과 동료</a><a href="#flow">출근에서 교대까지</a><b>현장 기록 아홉 가지</b><a href="#case1" class="target"><span>01</span><span>식탁 번호가 지그재그였다</span></a><a href="#case2" class="target"><span>02</span><span>손님이 고른 중간 크기 접시</span></a><a href="#case3" class="target"><span>03</span><span>“덜 맵게”가 잘 전달됐을까?</span></a><a href="#case4" class="target"><span>04</span><span>뜨거운 찌개가 지나가는 길</span></a><a href="#case5" class="target"><span>05</span><span>“이 음식 좀 먹어 보세요”</span></a><a href="#case6" class="target"><span>06</span><span>포장 봉투를 건넸는데 기사가 또 왔다</span></a><a href="#case7" class="target"><span>07</span><span>세 명이 각자 카드로 계산하려 했다</span></a><a href="#case8" class="target"><span>08</span><span>다른 식탁의 음식값을 계산했다</span></a><a href="#case9" class="target"><span>09</span><span>학생이 밀린 임금 문제로 도움을 청했다</span></a><b>사람과 안전</b><a href="#people">보람과 어려움</a><a href="#safety">도움을 청할 때</a><a href="#shift">휴게와 교대</a><b>학생용 활동지</b><a href="#practice">3번 식탁 주문 바꾸기</a><a href="#worksheet">나의 기록</a><div class="date">자료 확인　2026. 12. 27.<br>기사와 기관 원문을 열 때는 인터넷에 연결해 주세요.</div></aside>
+<article>
+<section id="work" aria-labelledby="work-title">
+<div class="print-head"><b>테크권 직업 노트 05　·　한 상의 온도</b><span>01　하는 일</span></div>
+<b class="kicker">01　하는 일</b>
+<h2 id="work-title">같은 국수 두 그릇을 구별하는 법</h2>
+<p>점심 손님이 몰려오는 동네 식당. 창가 쪽은 양념장을 따로, 통로 쪽은 아예 빼 달라고 했다. 그런데 창가 손님이 포장으로 바꿔 달라고 한다. 한서윤이 적은 짧은 메모가 주방과 식탁, 봉투를 이어 준다.</p>
+<div class="callout"><b>직업 탐구</b><p>2024년 아르바이트를 한 중·고생 611명 중 47.9%가 가장 오래 일한 업종으로 음식점·식당·레스토랑을 꼽았다. 조리와 계산 등도 포함한 업종 통계다. 별도로 성인 경험자 784명에게 첫 알바를 물었을 때는 일반 음식점 서빙이 19.0%로 가장 많았다.</p></div><div class="sources"><a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/203/1018/2025/CLIKC2904841755506219_attach_5.pdf#page=265" target="_blank" rel="noopener noreferrer">청소년 실태조사 · 표 Ⅲ-80, 본문 247쪽</a><a href="https://m.etnews.com/20241121000051" target="_blank" rel="noopener noreferrer">전자신문 · 첫 아르바이트 설문, 2024.11.21</a></div><h3 id="roles">누가 어느 일을 맡을까?</h3><table><thead><tr><th scope="col">담당</th><th scope="col">직접 하는 일</th><th scope="col">함께 확인할 일</th></tr></thead><tbody><tr><th scope="row">홀 보조</th><td data-label="직접 하는 일">자리 안내, 물·수저 준비, 주문 기록과 전달, 정리</td><td data-label="함께 확인할 일">손님의 변경 요청을 언제 주방으로 보낼까?</td></tr><tr><th scope="row">주방</th><td data-label="직접 하는 일">메뉴 준비, 재료와 조리 상태 확인</td><td data-label="함께 확인할 일">이미 조리를 시작한 음식도 바꿀 수 있을까?</td></tr><tr><th scope="row">포장 담당</th><td data-label="직접 하는 일">음식, 별도 소스, 주문번호와 봉투 수 대조</td><td data-label="함께 확인할 일">방문 손님과 배달 기사에게 어떤 표를 받을까?</td></tr><tr><th scope="row">책임자</th><td data-label="직접 하는 일">업무 배치, 문제 주문·결제와 사고 처리</td><td data-label="함께 확인할 일">확인 중인 식탁은 교대자에게 어떻게 넘길까?</td></tr></tbody></table><div class="sources"><a href="https://www.ncs.go.kr/web/sqf/img/part04/02/%EC%88%99%EB%B0%95%EC%82%B0%EC%97%85%EB%B6%84%EC%95%BC%282024%29.pdf#page=31" target="_blank" rel="noopener noreferrer">한국산업인력공단 · 숙박산업분야(2024) 31쪽</a><a href="https://m.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=KOS&amp;infoTypeGroup=tb_workinfogubun&amp;wantedAuthNo=234913" target="_blank" rel="noopener noreferrer">고용24 · 홀 업무 공고 사례</a></div><h3 id="flow">출근에서 교대까지</h3><ol class="steps"><li data-n="1"><h3>홀 한 바퀴를 빈손으로 돈다</h3><p>식탁 번호와 통로를 익힌다. 손 위생과 식기를 점검하고, 품절 메뉴와 먼저 나갈 포장을 확인한다.</p></li>
+<li data-n="2"><h3>손님의 한마디를 한 줄씩 적는다</h3><p>“두 분 모두 국수, 창가 손님만 양념장을 따로 드릴까요?” 손님의 답을 듣고 포스에 입력한다. 포스는 주문과 판매를 기록하는 단말기다.</p></li>
+<li data-n="3"><h3>음식이 나온 곳과 도착한 곳을 구분한다</h3><p>주방에서 두 그릇을 받았어도 한 그릇은 포장대로 가야 한다. 나머지 한 그릇과 별도 종지의 목적지도 다시 본다.</p></li>
+<li data-n="4"><h3>남은 일과 끝낸 일을 따로 전한다</h3><p>계산할 식탁의 메뉴와 이미 낸 금액을 확인한다. 손님이 떠나면 분실물을 살피고 새 자리를 준비한다. “포장 한 건은 아직 기다리고 있어요.”</p></li></ol><div class="sources"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148873958" target="_blank" rel="noopener noreferrer">식품의약품안전처 · 손 위생</a><a href="https://www.ncs.go.kr/web/sqf/img/part04/02/%EC%88%99%EB%B0%95%EC%82%B0%EC%97%85%EB%B6%84%EC%95%BC%282024%29.pdf#page=32" target="_blank" rel="noopener noreferrer">한국산업인력공단 · 주문 확인과 제공</a><a href="https://www.ncs.go.kr/web/sqf/img/part04/02/%EC%88%99%EB%B0%95%EC%82%B0%EC%97%85%EB%B6%84%EC%95%BC%282024%29.pdf#page=33" target="_blank" rel="noopener noreferrer">한국산업인력공단 · 추가 요청과 정리</a></div><p class="note">서윤의 식당은 가상이다. 식당마다 홀과 주방의 분담, 주문을 고치거나 결제를 취소할 수 있는 직원이 다르다.</p>
+</section>
+<section id="cases" aria-labelledby="cases-title">
+<div class="print-head"><b>테크권 직업 노트 05　·　한 상의 온도</b><span>02　현장 기록 01–04</span></div>
+<b class="kicker">02　현장 기록 01–04</b>
+<h2 id="cases-title">주방으로 가는 말, 손님에게 가는 길</h2>
+<p class="read-first">아래는 현장에서 일하거나 식당을 찾은 사람이 전한 경험과 취재 기록이다. 각 질문은 그 장면을 수업에서 다시 생각해 볼 수 있게 새로 만들었다.</p>
+<ol class="cases" start="1"><li id="case1" data-n="01"><h3>식탁 번호가 지그재그였다</h3><p>고깃집에서 일한 대학생이 식탁 번호를 외우느라 애를 먹었다. 손님들은 자꾸 상추를 더 찾았고, 무거운 음식을 낮은 상까지 날라야 했다. 일을 마친 뒤에는 식재료를 나르는 사람부터 그릇을 치우는 사람까지 떠올렸다고 한다.</p>
+<p class="ask"><b>함께 생각하기</b>　상추를 받으러 주방에 가는 사이 옆 직원이 같은 부탁을 들었다. 중복해서 가져가지 않으려면 어떤 표시를 남길까?</p>
+<div class="sources"><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002519201" target="_blank" rel="noopener noreferrer">오마이뉴스 · 대학생의 서빙 체험기, 2019.03.14</a></div></li>
+<li id="case2" data-n="02"><h3>손님이 고른 중간 크기 접시</h3><p>인천의 한 중식당에서 시각장애인 손님이 점자 메뉴판으로 종류와 가격을 살핀 뒤 탕수육 중간 크기를 골랐다. 손님은 평소 같으면 익숙한 음식을 시켰을 것이라고 설명했다.</p>
+<p class="ask"><b>함께 생각하기</b>　메뉴판을 건넬지, 읽어 드릴지를 누가 정하면 좋을까? 낯선 메뉴를 고를 시간을 어떻게 드릴 수 있을까?</p>
+<div class="sources"><a href="https://m.ktv.go.kr/program/again/view?content_id=627752" target="_blank" rel="noopener noreferrer">KTV 국민방송 · 점자 메뉴판을 쓰는 식당, 2021.06.23</a></div></li>
+<li id="case3" data-n="03"><h3>“덜 맵게”가 잘 전달됐을까?</h3><p>한 손님이 제주에서 음식의 맵기를 조절해 달라는 요청을 전하기 어려웠다고 썼다. 번역 앱을 활용한 경험도 소개했지만, 그날 음식이 얼마나 매웠는지는 알 수 없다.</p>
+<p class="ask"><b>함께 생각하기</b>　양념을 줄이기와 따로 받기는 어떻게 다를까? 조리가 이미 끝났다면 무엇부터 주방에 물을까?</p>
+<div class="sources"><a href="https://www.ohmynews.com/NWS_Web/view/at_pg.aspx?CNTN_CD=A0003066526" target="_blank" rel="noopener noreferrer">오마이뉴스 · 손님이 쓴 주문 경험, 2024.09.29</a></div></li>
+<li id="case4" data-n="04"><h3>뜨거운 찌개가 지나가는 길</h3><p>한 음식점에서 통로에 있던 유모차에 직원이 옮기던 찌개 국물이 쏟아져 아기가 다쳤다. 보도에 따르면 법원은 음식점의 배상 책임을 일부 인정했다. 이는 이 사고에 대한 판단이다.</p>
+<p class="ask"><b>함께 생각하기</b>　통로가 좁아졌다면 뜨거운 그릇을 들기 전에 누구와 무엇을 확인할까? 손님의 물건을 임의로 옮기지 않고 길을 확보해 보자.</p>
+<div class="sources"><a href="https://www.yna.co.kr/amp/view/AKR20150810037500060" target="_blank" rel="noopener noreferrer">연합뉴스 · 음식점 통로의 사고와 법원 판단, 2015.08.10</a></div></li></ol><div class="callout"><b>시선을 바꾸면</b><p>수거 카트의 손잡이와 빈 통로를 살펴보자. 초록 헬멧, 포장 봉투, 든 손은 각각 어느 식탁을 찾는 단서였을까?</p></div>
+</section>
+<section id="more" aria-labelledby="more-title">
+<div class="print-head"><b>테크권 직업 노트 05　·　한 상의 온도</b><span>03　현장 기록 05–09</span></div>
+<b class="kicker">03　현장 기록 05–09</b>
+<h2 id="more-title">계산대 앞에서 서두르지 않는 이유</h2>
+<p class="read-first">한쪽의 제보와 양쪽의 설명을 확인한 기사는 어디까지 말할 수 있는지가 다르다. 자료에 없는 결말은 추측하지 말고, 서윤이 확인할 수 있는 것부터 찾아보자.</p>
+<ol class="cases" start="5"><li id="case5" data-n="05"><h3>“이 음식 좀 먹어 보세요”</h3><p>손님이 고구마가 딱딱하다며 직원에게 맛을 보라고 했다. 음료를 맡았던 학생은 당황했지만 매니저에게 알렸다. 매니저가 학생을 다독이고 문제의 음식을 교체했다고 한다.</p>
+<p class="ask"><b>함께 생각하기</b>　다른 동료가 응대를 이어 갈 수 있도록 식탁 번호, 메뉴, 불편한 점을 한 문장으로 전해 보자.</p>
+<div class="sources"><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002979029&amp;isPc=true" target="_blank" rel="noopener noreferrer">오마이뉴스 · 대학생의 식당 근무 경험, 2023.11.20</a></div></li>
+<li id="case6" data-n="06"><h3>포장 봉투를 건넸는데 기사가 또 왔다</h3><p>업주는 음식을 찾으러 왔다는 사람에게 주문번호가 맞다는 답을 듣고 포장을 내줬다고 밝혔다. 잠시 뒤 배정된 기사가 왔다는 제보다. 최종 수사 결과는 기사에서 확인되지 않는다.</p>
+<p class="ask"><b>함께 생각하기</b>　방문 포장 14번 한 봉투와 배달 41번 두 봉투가 있다. 기사에게 무엇을 보여 달라고 하고, 무엇을 함께 세어 볼까?</p>
+<div class="sources"><a href="https://www.newsis.com/view/NISX20260708_0003700110?pc_view=1" target="_blank" rel="noopener noreferrer">뉴시스 · 포장 음식 수령 제보, 2026.07.09</a></div></li>
+<li id="case7" data-n="07"><h3>세 명이 각자 카드로 계산하려 했다</h3><p>울산의 한 식당에서 일행이 각자 카드로 내겠다고 했다. 단말기의 분할 기능을 몰랐던 직원은 현금을 제안했지만 손님들은 카드를 원했고, 결국 업주를 전화로 불렀다.</p>
+<p class="ask"><b>함께 생각하기</b>　첫 손님이 국수 한 그릇과 만두를 냈다. 두 번째 카드로 결제하기 전 어떤 금액을 확인할까?</p>
+<div class="sources"><a href="https://www.yna.co.kr/view/AKR20161004164000054" target="_blank" rel="noopener noreferrer">연합뉴스 · 각자 계산하는 식당 취재, 2016.10.05</a></div></li>
+<li id="case8" data-n="08"><h3>다른 식탁의 음식값을 계산했다</h3><p>식당이 손님 두 명의 식사비가 미결제라며 신고했다. 결제 장면을 함께 확인한 뒤 업주는 다른 식탁의 음식값을 계산한 착오였다고 설명하고 사과했다. 보도 당시 최종 처분은 나오지 않았다.</p>
+<p class="ask"><b>함께 생각하기</b>　두 식탁의 합계가 같다면 어떤 기록을 더 맞춰 봐야 할까? 손님을 단정 짓기 전에 확인할 단서 세 가지를 찾자.</p>
+<div class="sources"><a href="https://www.newsis.com/view/NISX20230527_0002319146" target="_blank" rel="noopener noreferrer">뉴시스 · 업주와 경찰에게 확인한 결제 착오, 2023.05.27</a></div></li>
+<li id="case9" data-n="09"><h3>학생이 밀린 임금 문제로 도움을 청했다</h3><p>17세 학생이 방학에 식당에서 일한 뒤 임금을 제때 받지 못해 진정을 냈다. 당시 노동부는 조사와 사건 송치 뒤 업주가 임금을 지급했다고 밝혔다. 당시의 근무 조건을 지금의 기준으로 삼지는 않는다.</p>
+<p class="ask"><b>함께 생각하기</b>　교대표, 실제로 일한 시간, 지급 기록이 서로 다르다면 무엇을 챙겨 누구에게 도움을 구할까?</p>
+<div class="sources"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148659063" target="_blank" rel="noopener noreferrer">노동부 · 공개한 청소년 근로 사례, 2008.11.14</a></div></li></ol>
+</section>
+<section id="people" aria-labelledby="people-title">
+<div class="print-head"><b>테크권 직업 노트 05　·　한 상의 온도</b><span>04　보람과 어려움</span></div>
+<b class="kicker">04　보람과 어려움</b>
+<h2 id="people-title">바쁜 홀에서도 일을 나누는 방법</h2>
+<p>한 대학생은 손님의 감사 인사에 힘을 얻은 날과 연락처를 거듭 묻는 손님 때문에 불편했던 날을 모두 기록했다. 같은 일터에도 서로 다른 순간이 있다.</p><div class="sources"><a href="https://www.khan.co.kr/article/201201291845482/amp" target="_blank" rel="noopener noreferrer">경향신문 · 대학생 기자의 식당 근무기, 2012.01.29</a><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002743236" target="_blank" rel="noopener noreferrer">오마이뉴스 · 그만두고 돌아본 경험, 2021.05.13</a></div><table><thead><tr><th scope="col">함께 볼 점</th><th scope="col">보람이 있는 순간</th><th scope="col">도움이 필요한 순간</th></tr></thead><tbody><tr><th scope="row">관찰</th><td data-label="보람이 있는 순간">두 그릇의 작은 차이를 기억해 손님이 원한 대로 건넨다.</td><td data-label="도움이 필요한 순간">주문이 잇따라 바뀌어 어느 표가 최신인지 알기 어렵다.</td></tr><tr><th scope="row">협력</th><td data-label="보람이 있는 순간">동료가 남긴 표시에 따라 부탁을 한 번에 처리한다.</td><td data-label="도움이 필요한 순간">입구 손님과 배달 기사가 동시에 불러 두 손이 모자란다.</td></tr><tr><th scope="row">몸과 마음</th><td data-label="보람이 있는 순간">식탁을 정리한 뒤 다음 손님이 편히 앉는 모습을 본다.</td><td data-label="도움이 필요한 순간">낮은 식탁과 좁은 길을 오가느라 몸이 피곤하고 거친 말에 지친다.</td></tr></tbody></table><h3 id="safety">혼자 결정하지 않아도 되는 일</h3><ul class="safety"><li><b>통로에 물기가 보일 때</b>사람들에게 알리고 지나가지 않게 안내한다. 동료와 정리한 뒤 다시 통행할 수 있는지 확인한다.<div class="sources"><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=2851" target="_blank" rel="noopener noreferrer">고용노동부 · 미끄럼 예방</a></div></li><li><b>알레르기 문의를 받을 때</b>고명만 보고 판단하기 어렵다. 육수, 소스, 함께 쓴 도구를 주방과 확인한다. 확인이 어려우면 그대로 알린다.<div class="sources"><a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&amp;menu_grp=MENU_NEW01&amp;menu_no=3120&amp;ntctxt_no=1091412" target="_blank" rel="noopener noreferrer">식품안전나라 · 원재료 표시</a><a href="https://www.gov.uk/government/publications/allergen-checklist-for-food-businesses/allergen-checklist-for-food-businesses" target="_blank" rel="noopener noreferrer">영국 식품기준청 · 확인표</a></div></li><li><b>그릇을 정리할 때</b>사용한 그릇과 새 식기를 분리한다. 손님이 먹던 반찬을 다른 상에 옮기지 않는다. 손 위생도 다시 확인한다.<div class="sources"><a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs401&amp;menu_no=4419&amp;ntctxt_no=1068743" target="_blank" rel="noopener noreferrer">식품안전나라 · 식기 관리</a><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148679526" target="_blank" rel="noopener noreferrer">보건복지가족부 · 재사용 점검</a></div></li><li><b>거친 말이나 위협을 받을 때</b>위협에서 벗어나 동료와 책임자에게 알린다. 업무를 멈추거나 다른 일을 맡는 등 보호 조치를 요청할 수 있다.<div class="sources"><a href="https://www.law.go.kr/lsLawLinkInfo.do?ancYnChk=0&amp;chrClsCd=010202&amp;lsJoLnkSeq=1005334555" target="_blank" rel="noopener noreferrer">산업안전보건법 제41조</a></div></li></ul><h3 id="shift">식사 중에도 계속 입구를 봐야 할까?</h3><p>휴게시간은 근무자가 자유롭게 이용할 수 있어야 한다. 쉬는 동안 입구를 누가 맡고, 미처 끝내지 못한 포장을 누가 챙길지 정해 두자. 근무한 시간과 실제로 쉰 시간이 근무표와 다르면 따로 적어 둔다.</p><div class="sources"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029609645" target="_blank" rel="noopener noreferrer">근로기준법 제54조</a><a href="https://1350.moel.go.kr/rtmview.do?id=1000238329" target="_blank" rel="noopener noreferrer">고용노동부 · 휴게시간 상담</a><a href="https://labor.moel.go.kr/minwonSysInfo/parttimehelpway.do" target="_blank" rel="noopener noreferrer">노동포털 · 아르바이트 상담과 신고</a></div><div class="callout"><b>교대할 때 남기는 말</b><p>“3번 식탁은 매장 식사까지 나갔어요. 포장 국수 한 그릇은 아직 주방에 있고, 양념장 한 종지도 같이 나가야 해요.” 듣는 사람은 무엇이 남았는지 자기 말로 되짚는다.</p></div><p class="note">실제 근무는 나이와 시간, 업무에 따라 제한이 있다. 매장 교육과 담당자의 안내를 확인한다. 실습 중에는 뜨거운 음식이나 깨질 수 있는 물건을 사용하지 않는다.</p>
+</section>
+<section id="activity" aria-labelledby="activity-title">
+<div class="print-head"><b>테크권 직업 노트 05　·　한 상의 온도</b><span>05　학생용 활동지</span></div>
+<b class="kicker">05　학생용 활동지</b>
+<h2 id="activity-title">두 그릇, 한 종지, 두 장의 영수증</h2>
+<p>손님, 홀, 주방, 교대 담당으로 역할을 나누자. 종이에 식탁 번호와 주문 내용을 적고 종지 그림을 한 개 준비한다. 두 명이라면 한 명이 손님과 주방, 다른 한 명이 홀과 교대를 맡는다.</p><div class="activity-row"><b>목표</b><span>요청이 변해도 음식 총수량과 따로 나갈 물건을 잃지 않고 전달한다.</span></div><h3 id="practice">3번 식탁 주문 바꾸기</h3><table><thead><tr><th scope="col">차례</th><th scope="col">손님이 전한 요청</th><th scope="col">짝과 확인할 일</th></tr></thead><tbody><tr><th scope="row">첫 주문</th><td data-label="손님이 전한 요청">국수 두 그릇. 창가 쪽은 양념장을 따로, 통로 쪽은 양념장을 빼 주세요.</td><td data-label="짝과 확인할 일">두 그릇의 차이가 보이게 자리를 적고 종지 그림을 놓는다.</td></tr><tr><th scope="row">변경</th><td data-label="손님이 전한 요청">창가 쪽만 포장으로 바꿀게요.</td><td data-label="짝과 확인할 일">기존 표의 한 줄을 고친다. 주방은 총수량을 되읽는다.</td></tr><tr><th scope="row">추가</th><td data-label="손님이 전한 요청">만두 한 접시도 주세요.</td><td data-label="짝과 확인할 일">추가할 한 줄만 표시한다. 포장 봉투에 들어갈 것도 확인한다.</td></tr><tr><th scope="row">나눠 내기</th><td data-label="손님이 전한 요청">각자 국수 한 그릇씩 내고 만두는 반반 나눌게요.</td><td data-label="짝과 확인할 일">첫 승인 뒤 남은 금액을 확인하고 두 번째 승인 뒤 잔액을 확인한다.</td></tr></tbody></table><div class="pair"><h3>한 번 더 해 보기</h3><p>이 활동지의 가격은 국수 한 그릇 8,000원, 만두 한 접시 4,000원이다. 포장비는 없다. 두 사람이 각각 얼마를 낼지, 첫 결제 직후 얼마가 남을지 계산하자.</p><p>4번도 합계가 같은 주문이다. 한 명은 식탁 번호와 메뉴만, 다른 한 명은 승인 기록만 본다. 어느 식탁의 결제인지 함께 확인해 보자.</p></div><div class="worksheet" id="worksheet"><h3>내가 맡은 자리에서</h3><label for="q0">1. 바뀐 주문을 들은 내가 주방에 전할 한마디</label><textarea id="q0" rows="2" autocomplete="off" maxlength="120" spellcheck="false"></textarea><div class="print-note"></div>
+<label for="q1">2. 두 사람이 각각 낼 금액과 첫 결제 뒤 남을 금액</label><textarea id="q1" rows="2" autocomplete="off" maxlength="120" spellcheck="false"></textarea><div class="print-note"></div>
+<label for="q2">3. 다음 동료에게 남길 말 한 줄과 그 덕분에 줄어드는 수고</label><textarea id="q2" rows="2" autocomplete="off" maxlength="120" spellcheck="false"></textarea><div class="print-note"></div><p class="note screenonly">한 칸에 120자까지 쓸 수 있어요. 입력한 글은 전송하거나 따로 저장하지 않아요. 창을 닫기 전에 인쇄하거나 PDF로 저장하세요.</p><button type="button" data-print="activity">활동지만 인쇄</button></div><p class="note">자료 확인　2026. 12. 27.　서윤과 활동지는 수업을 위해 만든 이야기다. 기사·인터뷰·공개 자료와 수업용 질문을 구분했다. 한 일터의 사연을 다른 일터에 그대로 적용하지 않는다.</p>
+</section>
+</article></main>
+<footer><div class="wrap"><a href="./index.html">← 게임으로 돌아가기</a><a href="#top">맨 위로 ↑</a></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('nav a')]
+const sections=tabs.map(a=>document.querySelector(a.hash))
+let previous=-1
+function setChapter(){
+  const pageEnd=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3
+  const index=pageEnd?sections.length-1:Math.max(0,sections.filter(s=>s.getBoundingClientRect().top<=95).length-1)
+  if(previous===index)return
+  previous=index
+  tabs.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+setChapter()
+window.addEventListener('scroll',setChapter,{passive:true})
+window.addEventListener('resize',setChapter)
+function preparePrint(){
+  for(const field of document.querySelectorAll('textarea')){
+    field.nextElementSibling.textContent=field.value.replace(/\s+/g,' ').trim()
+  }
+}
+window.addEventListener('beforeprint',preparePrint)
+window.addEventListener('afterprint',()=>document.body.classList.remove('activity-only'))
+for(const button of document.querySelectorAll('[data-print]')){
+  button.addEventListener('click',()=>{
+    document.body.classList.toggle('activity-only',button.dataset.print==='activity')
+    preparePrint()
+    window.print()
+  })
+}
+</script>
+</body></html>

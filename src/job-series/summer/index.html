@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121a32">
+<meta name="description" content="일터에서 보내는 여름, 3D 직업 체험 게임">
+<link rel="icon" href="art/techkwon.jpg">
+<link rel="stylesheet" href="style.css">
+<title>진우의 여름과 100번 주문 · 테크권 직업 체험</title>
+</head>
+<body data-mode="title">
+<div id="loader" aria-live="polite"><div class="bob"><i></i><i></i><i></i></div><span>일터에 불을 켜는 중</span></div>
+<main id="app" aria-label="3D 직업 체험">
+  <div id="viewport">
+    <canvas id="scene" aria-label="일터와 손님"></canvas>
+    <div id="spots" aria-hidden="true"></div>
+    <div id="gesture" hidden></div>
+    <div id="response" hidden></div>
+    <div id="flash" hidden></div>
+    <span id="earned" hidden></span>
+  </div>
+  <section id="front" hidden aria-label="타이틀"></section>
+  <section id="cut" hidden aria-label="이야기"></section>
+  <section id="hud" hidden aria-label="현재 근무">
+    <div id="assemblyNote" hidden aria-hidden="true"></div>
+    <div id="top">
+      <div class="row">
+        <div id="leftBtns"></div>
+        <div class="objective"><div id="where"></div><div id="deskMsg" class="paper" hidden></div><h2 id="prompt" aria-live="polite" tabindex="-1"></h2></div>
+        <div id="scores"></div>
+      </div>
+      <div id="track"></div>
+    </div>
+    <div id="deck">
+      <div id="strip"><strong id="taskType"></strong><span id="taskLabel"></span><span id="cue"></span></div>
+      <div id="actions"></div>
+      <div id="meter" hidden><div><i></i><b></b><span></span></div><p></p></div>
+    </div>
+  </section>
+  <section id="curtain" hidden></section>
+  <div id="live" role="status" class="sr"></div>
+  <div id="snack" role="status" hidden></div>
+</main>
+<dialog id="panel" aria-labelledby="sheetTitle"></dialog>
+<div id="failure" hidden role="alert"><div><h2>잠시 일터를 멈췄어요</h2><p>최근 근무를 보관했어요. 페이지를 다시 열어 보세요.</p><button type="button" onclick="location.reload()">다시 열기</button></div></div>
+<script>
+function unavailable(error){
+  document.getElementById('loader').hidden=true
+  document.getElementById('failure').hidden=false
+  if(error?.message==='graphics')document.querySelector('#failure p').textContent='3D 화면을 열 수 없어요. 그래픽 가속을 지원하는 브라우저에서 다시 열어 주세요.'
+  if(error)console.error(error)
+}
+</script>
+<script type="module" id="boot">
+document.body.dataset.hub='../summer.html'
+const id=Number(new URLSearchParams(location.search).get('ep'))||7
+try{
+  if(![7,8,9,10].includes(id))throw Error('게임 번호를 확인해 주세요.')
+  const [game,stage,{main}]=await Promise.all([import('./ep'+id+'.js'),import('./stage'+id+'.js'),import('./main.js')])
+  await main(game,stage.makeStage)
+}catch(error){unavailable(error)}
+</script>
+</body></html>
