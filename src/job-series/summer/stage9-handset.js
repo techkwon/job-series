@@ -193,27 +193,104 @@ export function clipboard(parent){
     soft(receiver,lit(Math.abs(i)<2?gold:ice),i*.037,0,.013,.024,length,.011,.007)
   }
   batch(receiver)
+  // 긴 책상에서는 수첩을 세로로 펴서 연필 왼쪽에 두고, 오른쪽에는 진행팀 목걸이를 놓는다.
+  const desk=group(pad)
+  soft(desk,'#53373d',0,0,-.012,.74,1.407,.075,.025)
+  soft(desk,'#d8a36d',0,-.005,.025,.698,1.38,.018,.007)
+  soft(desk,lit('#ffefcf'),0,.004,.042,.68,1.34,.019,.008)
+  soft(desk,iron,0,.656,.064,.361,.099,.042,.014)
+  for(const x of [-.124,.124])disk(desk,lit('#bdbbc8'),x,.657,.09,.019,.008,12)
+  box(desk,gold,0,.659,.09,.121,.022,.009)
+  batch(desk)
+  const page=live(pad,0,-.257,.056,.627,.705,430,484)
+  const pass=group(parent)
+  pass.name='물결 축제 진행팀 출입증'
+  for(const s of [-1,1]){
+    const band=group(pass,s*.105,1.17,-.033)
+    band.rotation.z=-s*.14
+    soft(band,lit(s>0?'#447577':'#29525c'),0,0,0,.098,1.423,.017,.007)
+    for(let n=0;n<9;n++)box(band,lit(ice),0,n*.15-.574,.009,.046,.012,.005).rotation.z=-.57
+  }
+  soft(pass,'#2d364d',0,0,-.02,.514,.798,.038,.014)
+  soft(pass,milk,0,0,.002,.485,.763,.02,.009)
+  soft(pass,iron,0,.422,.008,.107,.19,.025,.012)
+  disk(pass,lit('#d6d2d8'),0,.414,.027,.027,.012,12)
+  const badge=live(pass,0,-.015,.014,.45,.689,315,484)
+  badge.draw('진우',(c,w,h)=>{
+    c.fillStyle='#1b5960';c.fillRect(0,0,w,235)
+    for(let j=0;j<3;j++){
+      c.fillStyle=['#54bbb2','#ffd978','#ff9582'][j];c.beginPath()
+      c.moveTo(0,107+32*j);c.bezierCurveTo(135,230+25*j,174,63+39*j,w,102+34*j)
+      c.lineTo(w,238);c.lineTo(0,238);c.fill()
+    }
+    words(c,'물결 축제',w/2,63,67,milk,w-28)
+    words(c,'진행팀',w/2,309,97,ink,w-20)
+    words(c,'김진우',w/2,h-58,73,'#80513b',w-33)
+  })
+  batch(pass)
   return f=>{
-    pad.visible=f.aspect<.796&&f.step.board==='radio'
+    const {step,card,aspect}=f
+    const side=aspect>=2.26,wing=aspect>=1.84&&!side
+    pad.visible=step.board==='radio'&&step.kind!=='receipt'
+    pass.visible=pad.visible&&side
     if(!pad.visible)return
-    const compact=ease(f.aspect,.663,.796)
-    pad.position.y=1.116-.113*compact
-    pad.scale.setScalar(1-.184*compact)
-    const {step,card}=f
+    const compact=ease(aspect,.663,1.14)
+    const size=side?Math.min(1.242,.69+.99*(aspect-2.26)):wing?.655+.52*(aspect-1.84):1-.374*compact
+    if(side){
+      const x=1.535+.385*size+Math.min(.462,Math.max(0,aspect-2.48)*.35)
+      pad.position.set(-x,.167,.079)
+      pass.position.set(x+.107,-.121,.079)
+      pass.rotation.z=-.078;pass.scale.setScalar(size*1.068)
+    }else if(wing)pad.position.set(-1.346-.536*(aspect-1.84),.809,.079)
+    else pad.position.set(.145-.256*compact,1.116-.195*compact,.152-.055*compact)
+    pad.scale.setScalar(size)
+    pad.rotation.z=side?.027:wing?-.037:.044-.036*compact
+    fixed.visible=note.face.visible=!side
+    desk.visible=page.face.visible=side
     const kind=step.kind
     const delay=kind==='time'&&card.id==='shower'
-    const stamp=delay?step.screen.slice(0,5):step.confirmed
+    const noise=card.id==='noise'&&(kind==='time'||kind==='check')
+    const partial=noise&&kind==='time'?step.partial:''
+    const stamp=delay||noise?step.prior:step.confirmed
     const clock=!!stamp&&/^\d\d:\d\d$/.test(stamp)
-    dial.visible=clock;receiver.visible=!clock
+    dial.visible=clock&&(side||!partial);receiver.visible=!clock
+    for(const display of [dial,receiver]){
+      if(side)display.position.set(0,.334,.073)
+      else display.position.set(-.339,-.007,.047)
+      display.scale.setScalar(side?1.177:1)
+    }
     if(clock){
       const [h,m]=stamp.split(':').map(Number)
       short.rotation.z=-(h+m/60)*PI/6
       long.rotation.z=-m*PI/30
     }
-    const caption=delay?'기존 시각':clock?'본부 확정':kind==='message'?'회신 기록':kind==='send'?'송신 준비':card.id==='noise'?'점검 요청':'행사 진행팀'
+    const caption=delay?'기존 시각':noise?'공연 시각':clock?'본부 확정':kind==='message'?'회신 기록':kind==='send'?'송신 준비':'무전 점검'
     const record=card.team||step.banner
-    const data=clock?stamp:kind==='message'?record:kind==='send'?'진우 · 진행팀':card.id==='noise'?'시간 재확인':'진우 · 무전'
-    note.draw(caption+' '+data,(ctx,w)=>{
+    const data=clock?stamp:kind==='message'?record:kind==='send'?'진우 · 진행팀':'채널 확인'
+    const key=caption+data+partial
+    if(side)page.draw(key,(c,w)=>{
+      c.fillStyle='#185e5b';c.fillRect(0,0,w,122)
+      words(c,caption,w/2,63,91,milk,w-26)
+      words(c,data,w/2,216,clock?149:108,ink,w-18)
+      c.fillStyle='#c38c6b';c.fillRect(0,302,w,5)
+      if(partial){
+        words(c,'첫 수신',w/2,350,76,'#944631',w-20)
+        words(c,partial,w/2,437,108,ink,w-22)
+      }else{
+        const line=delay?'연기 전':noise?'점검 요청':clock?'복창 확인':kind==='send'?'송신 뒤 듣기':kind==='message'?'일지 작성':'진행팀'
+        words(c,line,w/2,387,92,'#864431',w-20)
+      }
+    })
+    else note.draw(key,(ctx,w)=>{
+      if(partial){
+        for(const [j,value]of [stamp,partial].entries()){
+          const x=j*374+182
+          ctx.fillStyle=j?'#8c4937':'#176961';ctx.fillRect(x-177,17,354,106)
+          words(ctx,j?'첫 수신':caption,x,73,82,milk,336)
+          words(ctx,value,x,217,122,ink,351)
+        }
+        return
+      }
       ctx.fillStyle='#176961';ctx.fillRect(255,19,w-255,102)
       words(ctx,caption,508,74,78,milk,462)
       words(ctx,data,508,209,clock?126:100,ink,475)

@@ -1,0 +1,22 @@
+{
+  "name": "테크권 직업 체험",
+  "short_name": "직업 체험",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "theme_color": "#142037",
+  "background_color": "#fffbf1",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

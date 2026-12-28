@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수업 슬라이드 · 테크권 직업 체험</title>
+<meta name="description" content="편의점에서 버거 매장까지 열 곳에서 일하는 사람을 만나요. 실제 게임 장면을 보며 이야기하는 초등·중등·고등 진로 수업 자료입니다.">
+<meta name="theme-color" content="#081321">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="canonical" href="https://techkwon.github.io/job-series/lessons/">
+<script>if(location.protocol==='file:')document.documentElement.dataset.local='true'</script>
+<link rel="stylesheet" href="slides.css">
+<script defer src="course.js"></script>
+<script defer src="scenes.js"></script>
+<script defer src="book.js"></script>
+<script defer src="slides.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M17.7 6H6.3c-2 0-2.7 2-3.1 4l-1.5 7c-.4 2.2 1.9 3 3.1 1.8L8.2 16h7.6l3.4 2.8c1.2 1.2 3.5.4 3.1-1.8l-1.5-7c-.4-2-1.1-4-3.1-4zM6 11h4m-2-2v4m7-1h.3m2.2-2h.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M8 10h4M10 8v4M15 15l6 6"/></symbol>
+</svg>
+<header>
+  <a id="back" href="index.html" class="action" aria-label="수업 준비실로"><svg aria-hidden="true"><use href="#i-back"/></svg><span>수업 준비실</span></a>
+  <h1><span id="level"></span><b id="name"></b></h1>
+  <nav aria-label="발표 자료"><button id="menu" class="action" aria-haspopup="dialog" aria-label="슬라이드 목록"><svg aria-hidden="true"><use href="#i-list"/></svg><span>목록</span></button>
+    <a id="pdf" class="action" target="_blank" rel="noopener" aria-label="발표 자료 PDF 열기"><svg aria-hidden="true"><use href="#i-down"/></svg><span>PDF</span></a>
+    <button id="expand" class="action" aria-label="전체 화면" title="전체 화면"><svg aria-hidden="true"><use href="#i-full"/></svg><span>전체 화면</span></button>
+  </nav>
+</header>
+<main>
+  <div id="board" aria-live="polite" aria-atomic="true" tabindex="-1">
+    <noscript>웹 슬라이드를 보려면 자바스크립트를 허용해 주세요.</noscript>
+  </div>
+</main>
+<footer>
+  <div class="dots" id="dots" role="group" aria-label="슬라이드 이동"></div>
+  <div class="bar">
+    <div class="tools">
+      <button class="action" id="notes" aria-haspopup="dialog" aria-label="교사용 노트 열기"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>교사용 노트</span></button>
+      <button class="action" id="creative" aria-haspopup="dialog" hidden>창체 활동</button>
+      <a class="action" id="launch" target="_blank" rel="noopener" aria-label="이 편 게임 열기" hidden><svg aria-hidden="true"><use href="#i-pad"/></svg><span>게임 열기</span></a>
+    </div>
+    <div class="control">
+      <button id="prev" aria-label="이전 장"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button id="page" aria-label="현재 쪽과 전체 쪽, 슬라이드 목록 열기" aria-haspopup="dialog"></button>
+      <button id="next" aria-label="다음 장"><svg aria-hidden="true"><use href="#i-forward"/></svg></button>
+    </div>
+    <span id="tip">← → 이동　F 전체 화면</span>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-head">
+  <form method="dialog"><h2 id="panel-head"></h2><button class="action" autofocus aria-label="닫기"><svg aria-hidden="true"><use href="#i-cross"/></svg></button></form>
+  <div id="panel-body"></div>
+</dialog>
+<dialog id="zoom" aria-label="게임 장면 확대">
+  <form method="dialog"><button class="action" aria-label="확대 닫기"><svg aria-hidden="true"><use href="#i-cross"/></svg></button></form>
+  <img alt=""><p></p>
+</dialog>
+</body>
+</html>

@@ -82,12 +82,13 @@ function links(parent){
     channels.push({bars,lamp,tone})
   }
   batch(fixed)
-  return (sender,t,visible)=>{
+  return (sender,t,visible,live)=>{
     rack.visible=visible
     if(visible)for(const [i,c]of channels.entries()){
-      c.lamp.material=lit(i===sender?milk:'#665568')
-      for(const edge of c.bars)edge.material=lit(i===sender?c.tone:iron)
-      c.lamp.scale.x=i===sender?.88+.105*sin(t*5.2):.47
+      const speaking=i===live
+      c.lamp.material=lit(i===sender?milk:speaking?ice:'#665568')
+      for(const edge of c.bars)edge.material=lit(i===sender?c.tone:speaking?'#78bbb8':iron)
+      c.lamp.scale.x=speaking?.88+.105*sin(t*5.2):.47
     }
   }
 }
@@ -303,7 +304,7 @@ export function makeField(parent){
     const pick=hit?.ok?actions.findIndex(o=>o.id===hit.id):-1
     const collect=step.kind==='check',send=step.kind==='route',reply=step.kind==='ack'
     const sender=reply?actions.findIndex(a=>!a.bad):-1
-    connection(hit?.ok?sender:-1,f.reduced?0:t,reply||send)
+    connection(hit?.ok?sender:-1,f.reduced?0:t,reply||send,sender)
     const wet=f.card.wet
     const points=[]
     const drift=f.reduced?0:(reply?.036:send?.019:.012)*sin(t*1.327)
@@ -392,14 +393,14 @@ export function makeField(parent){
       b.a.animate(t+.581*i,{wave:carry?.85:0,nod:got?.65:calling?.297+.49*pos:listen?.4:.103,yaw:cueTurn,
         pitch:cuePitch,gaze:calling?-.128:reply?(sender-i)*.339:undefined,gazeY:calling?-.132:undefined,
         talk:calling?.817:got||collect&&i===1?.412:0,smile:got||calling&&pos?.881:wet?.21:i===0?.871:i===1?.366:.647,
-        left:calling?[-.223,1.293+.014*sin(t*3.02),.269]:receiving?[-.187,grip+.099*receiving,.327+.07*receiving]:resting,
+        left:calling?[-.175+.014*close,1.262+.012*sin(t*3.02),.283+.008*close]:receiving?[-.187,grip+.099*receiving,.327+.07*receiving]:resting,
         right:[i===1?.147:i===0?.19:.279,roleY+.031*sin(2.29*t+i)+.072*receiving,.265+.058*receiving]})
       if(calling){
         b.a.handL.getWorldPosition(handheld.position)
         root.worldToLocal(handheld.position)
         handheld.position.z+=.032
         handheld.rotation.set(.099,.173,-.134+.047*sin(t*1.51))
-        handheld.scale.setScalar(1.794+.289*close)
+        handheld.scale.setScalar(1.76+.12*close)
         for(let n=0;n<ripples.length;n++){
           const ripple=ripples[n]
           const phase=f.reduced?.5:.5+.5*sin(t*6.2-n*1.3)

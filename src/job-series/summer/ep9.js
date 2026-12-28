@@ -102,16 +102,16 @@ function route(where,label,prompt,more={}){
 const dial=(number,first,legacy)=>{
   const directory=[1,2,3].map(k=>points[(k-number+4)%3])
   const reason=first?{
-    대기실:'출연팀이 쉬는 곳이에요. 시험 교신은 진행 본부와 해요.',
-    안내대:'관객 문의를 받는 곳이에요. 첫 통신 점검은 진행 본부와 해요.'
-  }:{대기실:'공연팀을 부르는 곳이에요. 전체 진행을 결정할 곳에 연락해요.',안내대:'관객 안내를 맡는 곳이에요. 운영 결정을 먼저 확인해요.'}
-  return move('radio','dial',first?'축제 전체를 맡은 곳에 시험 교신을 해요.':'야외 공연을 멈출지 어디에 물어볼까요?',
-    first?'연락망에서 시험 교신을 받을 본부를 찾아요.':'공연 시작과 중단은 본부가 결정해요. 단추에 적힌 구역을 비교해요.',
+    대기실:'출연팀이 쉬는 곳이에요. 시험 교신은 축제 전체를 맡은 곳과 해요.',
+    안내대:'관객의 질문을 받는 곳이에요. 통신을 점검할 때는 전체 진행을 맡은 곳을 찾아요.'
+  }:{대기실:'출연팀이 기다리는 곳이에요. 통신 점검은 전체 일정을 맡은 곳과 해요.',안내대:'관객을 안내하는 곳이에요. 시험 교신은 축제 전체를 맡은 곳과 해요.'}
+  return move('radio','dial',first?'축제 전체를 맡은 곳에 시험 교신을 해요.':'축제 전체를 맡은 곳과 무전을 점검해요.',
+    first?'연락망에서 시험 교신을 받을 본부를 찾아요.':'연락망에서 본부가 쓰는 채널을 찾아요. 무전이 잘 들리는지 확인할 거예요.',
     directory.map((place,i)=>{
       const label=legacy?(i+1)+'번':place
       return place==='본부'?button('ch'+(i+1),label):{id:'ch'+(i+1),label,bad:reason[place]}
     }),
-    {cue:'radio',banner:'오늘의 연락망',radioNote:first?'첫 연락':'오늘의 점검',screen:first?'시험 통신':'진행 결정',directory,
+    {cue:'radio',banner:'오늘의 연락망',radioNote:first?'첫 연락':'오늘의 점검',screen:first?'시험 통신':'음성 점검',directory,
       clue:directory.map((name,i)=>'CH 0'+(i+1)+' '+name).join(', ')})
 }
 const transmit=(message,calm=false,practice=false)=>move('radio','send',calm?'송신 키를 한 번 눌러 전해요.':'송신 키를 누르고 초록 칸에서 떼요.',calm?'인계 내용을 보고 송신 키를 눌러요.':'흰 선 두 개 사이에 바늘이 오면 손을 떼요.',
@@ -177,7 +177,7 @@ function checkCall(task,reply){
 }
 function readBack(place,time,says){
   const same=time===says
-  return move('radio','readback','최종 '+time+'과 회신이 일치하나요?',
+  return move('radio','readback','확정 시각은 '+time+'입니다. 답도 같나요?',
     '회신은 '+says+'입니다. 다른 시각이면 다시 전해요.',
     [same?button('record','기록',place+' 확인'):{id:'record',label:'기록',bad:'예전 시각을 기록하면 관객과 연주자가 서로 기다리게 돼요.'},
      !same?button('correct','정정'):{id:'correct',label:'정정',bad:'이미 같은 시각이에요. 확인된 답을 그대로 기록해요.'}],
@@ -196,7 +196,7 @@ function recordCorrection(task){
   const receipt=task.steps.find(s=>s.kind==='message')
   const site=receipt.banner.split(' ')[0],gate=site==='안내대'
   const other=gate?'대기실':'안내대'
-  const old=task.steps[2].screen.slice(0,5)
+  const old=task.steps[2].prior
   const quote=gate?'관객 안내문을 고쳤어요.':'출연팀에 다시 알렸어요.'
   const heard=task.steps.slice(0,task.steps.indexOf(receipt)).some(s=>s.kind==='route'&&s.actions.some(a=>a.label===other&&!a.bad))
   const wrongRecord=heard?other+'에서는 처음부터 맞게 들었어요. 다시 알린 곳을 찾아요.':
@@ -237,11 +237,11 @@ function delay(r,when,legacy=false,recording=false){
         button('wait','보류','본부 확인'),
         {id:'resume',label:'재개',bad:'본부의 재개 안내가 없어요. 출연진이 잘못 나갈 수 있어요.'}],
       {cue:'radio',calm:true,banner:'현장 제보와 공지',screen:'엇갈리는 소식',official,rumor,clue:'관객의 말 '+rumor+'. 운영 본부 공지 '+official+'.'}),
-    move('radio','time','본부가 알린 새 공연 시각을 골라요.','무전 화면의 예정 시각에 연기된 시간을 더해요.',
+    move('radio','time','본부가 알린 새 공연 시각을 골라요.','기존 시각에 본부가 알린 20분을 더해요.',
       times.map(([id,label])=>id==='later'?button(id,label):{id,label,bad:id==='first'?
         label+' → 연기 전 시각이에요. 관객이 일찍 모일 수 있어요.':
         '10분만 더했어요. 본부가 알린 연기 시간을 다시 확인해요.'}),
-      {cue:'radio',calm:true,banner:'본부 · 20분 연기',screen:before+' 시작 예정',clue:'기존 공연 시각 '+before+'. 20분 연기'}),
+      {cue:'radio',calm:true,banner:'본부 · 20분 연기',prior:before,screen:'기존 '+before,clue:'기존 공연 시각 '+before+'. 20분 연기'}),
     route('gate',after,'기다리는 관객 쪽에 먼저 알려요.',{calm:true,board:'field'}),
     ...responses('안내대',receiver===0),
     route('lounge',after,'지도에서 출연팀이 기다리는 곳에 시간표를 꽂아요.',{calm:true,sent:'gate',board:'map',posting:true}),
@@ -260,7 +260,7 @@ function rest(r){
 
 const propNames={sticks:'드럼 스틱',ring:'탬버린',egg:'셰이커',bell:'손종'}
 const colours=['산호','민트','보라']
-function props(r,itemCount,avoid=''){
+function props(r,itemCount,avoid='',readOrder=itemCount>1){
   const items=r.shuffle(Object.keys(propNames)).slice(0,3)
   if(avoid){
     const found=items.indexOf(avoid)
@@ -268,14 +268,21 @@ function props(r,itemCount,avoid=''){
   }
   const order=itemCount===1&&avoid?[avoid]:r.shuffle(items).slice(0,itemCount)
   const target=r.int(3),dest=colours[target]
+  const shapes={sticks:'나무 막대 한 쌍',ring:'쇠판 달린 둥근 틀',egg:'줄무늬 달걀 모양',bell:'손잡이 달린 금빛 종'}
+  const rows=order.map((item,i)=>[itemCount===1?'소품':i?'다음':'먼저',shapes[item]])
+  rows.push(['상자',dest+'색 · '+(target+1)+'번'])
+  const request=done=>readOrder?{slip:{title:'무대팀 요청서',rows,done},
+    clue:'무대팀 요청서. '+rows.map(([tag,text],j)=>tag+' '+text+(j<done?' 준비 완료':'')).join('. ')}:{}
   const steps=order.map((item,i)=>move('table','prop',
-    (i?'다음 요청':'무대팀 요청')+' · '+propNames[item]+' 집기',
+    readOrder?(i?'요청서에서 남은 소품을 찾아요.':'요청서의 첫 소품을 찾아요.'):(i?'다음 요청':'무대팀 요청')+' · '+propNames[item]+' 집기',
     {sticks:'나란히 놓인 나무 막대 두 개예요.',ring:'동그란 테두리에 작은 쇳조각이 달렸어요.',egg:'손잡이가 달린 달걀 모양이에요.',bell:'금빛 종에 나무 손잡이가 달렸어요.'}[item],
-    items.map(id=>id===item?button(id,propNames[id]):{id,label:propNames[id],bad:'요청 목록에 적힌 ‘'+propNames[item]+'’ 표시를 찾아요.'}).filter(a=>!order.slice(0,i).includes(a.id)),
-    {chosen:order.slice(0,i),cue:item==='bell'?'bell':'beat'}))
-  steps.push(move('table','pack',dest+'색 상자에 소품을 담아요.',dest+'색에 '+(target+1)+'이 적힌 상자예요.',
-    marks(colours.map((label,i)=>['case'+i,label+' '+(i+1)]),'case'+target,'옆 팀의 상자예요. 번호와 색을 더 확인해요.'),
-    {source:{id:'parcel',label:'소품'},type:'drag',cue:'slide'}))
+    items.map(id=>id===item?button(id,propNames[id]):{id,label:propNames[id],bad:readOrder?
+      order[i+1]===id?'다음 차례예요. 순서를 맞춰요.':'무대팀이 요청한 모양과 달라요.':
+      '요청 목록에 적힌 ‘'+propNames[item]+'’ 표시를 찾아요.'}).filter(a=>!order.slice(0,i).includes(a.id)),
+    {chosen:order.slice(0,i),cue:item==='bell'?'bell':'beat',...request(i)}))
+  steps.push(move('table','pack',readOrder?'요청서대로 상자 색과 번호를 맞춰요.':dest+'색 상자에 소품을 담아요.',dest+'색 '+(target+1)+'번 상자예요.',
+    marks(colours.map((label,i)=>['case'+i,label+' '+(i+1)]),'case'+target,readOrder?'옆 팀 상자예요. 색과 번호를 봐요.':'옆 팀의 상자예요. 번호와 색을 더 확인해요.'),
+    {source:{id:'parcel',label:'소품'},type:'drag',cue:'slide',...request(order.length)}))
   steps.push(move('table','close','상자 잠금쇠를 내려 고정해요.','손잡이를 따라 한 뼘 정도 문질러요.',
     [button('latch','잠금쇠')],{type:'swipe',distance:110,cue:'stamp'}))
   steps.push(move('board','release','무대팀의 전환 완료 신호를 받아요.','큰 동그라미가 있는 확인등을 눌러요.',
@@ -307,31 +314,52 @@ function missing(r){
     ack('본부',name+' 받음',true)
   ],{incident:true,target:dest})
 }
-function supper(r){
+function supper(r,readOrder=false){
   const number=r.pick([12,16,21,24])
   const codes=r.shuffle([number-1,number,number+1])
   const i=r.pick([0,2]),where=points[i]
   const labels=codes.map(n=>['bag'+n,n+'번'])
+  // 같은 위치끼리 누르거나 늘 가운데 줄만 읽으면 풀리지 않도록 수령표와 진열 순서를 나눈다.
+  const ledger=i===0?[codes[1],codes[2],codes[0]]:[codes[2],codes[0],codes[1]]
+  const rows=ledger.map(n=>[n+'번',n===number?'동료 전달':'본인 수령'])
+  const role=i===0?'출연팀을 맞는':'관객 문의를 받는'
+  const ticket=readOrder?{slip:{title:'식사 수령표',rows,done:0},
+    clue:'식사 수령표. '+rows.map(row=>row.join(' ')).join('. ')}:{}
+  const notice=readOrder?{hint:i===0?'출연팀은 대기실에서 기다려요.':'관객은 안내대에서 길을 물어요.',
+    clue:'대기실은 출연팀, 본부는 일정, 안내대는 관객 문의를 맡아요.'}:{}
+  const notify=route(places[i][0],number+'번 식사',readOrder?role+' 동료에게 메모를 건네요.':where+'에 수령 메모를 건네요.',{calm:true,board:'field',...notice})
+  if(readOrder){
+    for(const a of notify.actions)if(a.bad)a.bad=a.id==='office'?'본부는 공연 일정을 맡아요.':a.id==='lounge'?'대기실은 출연팀을 맞아요.':'안내대는 관객을 맞아요.'
+  }
   return card('supper','휴게 천막','한 사람의 저녁',
     '“제 것도 남겨 두셨네요.” 마지막 근무자에게서 답이 왔어요.',8,[
-      move('table','supper','교대가 늦는 '+number+'번의 식사 봉투를 찾아요.','봉투에 붙은 '+number+'번 수령표를 확인해요.',
-        marks(labels,'bag'+number,'다른 사람이 받을 식사예요. 수령표 번호를 다시 맞춰요.'),{cue:'paper',calm:true}),
-      route(places[i][0],number+'번 식사',where+'에 수령 메모를 건네요.',{calm:true,board:'field'}),
+      move('table','supper',readOrder?'근무 중인 동료에게 가져다줄 봉투를 찾아요.':'교대가 늦는 '+number+'번의 식사 봉투를 찾아요.',
+        readOrder?'동료 전달 칸의 번호를 봐요.':'봉투에 붙은 '+number+'번 수령표를 확인해요.',
+        marks(labels,'bag'+number,readOrder?'본인이 찾을 식사는 남겨 둬요.':'다른 사람이 받을 식사예요. 수령표 번호를 다시 맞춰요.'),{cue:'paper',calm:true,...ticket}),
+      notify,
       ack(where,number+'번 수령',true)
     ],{incident:true,codes})
 }
 function interference(r,show,legacy=false){
-  const times=[25,15,5].map(minutes=>clock(show-minutes))
+  const offsets=[25,15,5]
+  const times=offsets.map(minutes=>clock(show-minutes))
   const latest=r.pick(times)
   const options=r.shuffle(times).map((time,k)=>['hour'+k,time])
   const correct=options.find(pair=>pair[1]===latest)[0]
+  const prior=clock(show),partial=latest.slice(0,3)+'?'+latest.at(-1)
+  const lead=offsets[times.indexOf(latest)]
+  const clue='처음 들은 시각 '+partial+'. 공연은 '+prior+', 점검은 공연 '+lead+'분 전이에요.'
+  const choices=options.map(([id,label])=>{
+    if(id===correct)return button(id,label)
+    const difference=offsets[times.indexOf(label)]
+    return {id,label,bad:'그건 '+difference+'분 전이에요. '+lead+'분을 빼 보세요.'}
+  })
   return card('noise','무전 지점','끊긴 무전 한마디',
     '“맞아요. '+latest+'입니다.” 미처 못 들은 한 자리까지 확인했어요.',9,[
-      move('radio','check','잡음이 섞였어요. 재송신을 요청해요.','빈칸을 추측하지 않고 한 번 더 들어요.',
-        [button('repeat','다시 요청')],{cue:'radio',banner:'점검 시각',screen:latest.slice(0,3)+'?'+latest.at(-1),calm:true}),
-      move('radio','time','다시 들린 점검 시각을 입력해요.',latest+'이라고 들렸어요.',
-        marks(options,correct,'전광판에 표시한 시각과 새로 들은 무전을 대조해요.'),
-        {cue:'scan',banner:'본부 재송신',screen:latest,calm:true,clue:'본부가 다시 알린 시각 '+latest}),
+      move('radio','check','몇 시인지 잘 안 들려요. 다시 말해 달라고 해요.','빈칸을 추측하지 않고 한 번 더 들어요.',
+        [button('repeat','다시 요청')],{cue:'radio',banner:'점검 시각',screen:partial,prior,partial,clue:'잡음 때문에 점검 시각 한 자리가 안 들려요. '+partial,calm:true}),
+      move('radio','time','처음 들은 숫자와 맞춰 봐요. 점검은 몇 시죠?',prior+'에서 '+lead+'분을 빼고 처음 들은 숫자와 맞춰요.',
+        choices,{cue:'scan',banner:'공연 '+prior,screen:lead+'분 전 점검',prior,partial,lead,calm:true,clue}),
       transmit('점검 '+latest,false,legacy)
     ],{incident:true})
 }
@@ -370,12 +398,16 @@ function shifts({shift,seed,free,legacy=false,edition=3}){
   const r=dice(seed),last=shift===3
   const time=[16*60+50,18*60+5,18*60+40,20*60+10][shift]+(free?5*r.int(5):0)
   if(free){
-    const events=r.shuffle([()=>delay(r,time,legacy,recording),()=>callBand(r,true,legacy),()=>missing(r),()=>rest(r),()=>supper(r),()=>interference(r,time,legacy)])
+    const events=r.shuffle([()=>delay(r,time,legacy,recording),()=>callBand(r,true,legacy),()=>missing(r),()=>rest(r),()=>supper(r,true),scheduled=>interference(r,scheduled,legacy)])
     const next=r.pick(['오늘의 밤','모래 바다','달무리','저녁놀'])
     const plans=[sheet(r,legacy?time-10:time,next,false,false,!legacy),radioTest(r,false,legacy),callBand(r,false,legacy)]
-    const work=[r.pick(plans),events[0](),props(r,1+r.int(2)),pulse(r,2+r.int(3),true),events[1]()]
-    const postponement=work.some(c=>c.id==='shower')?20:0
-    work.push(transfer(r,time+(legacy?50:postponement),false,legacy))
+    // 두 번째 사건에서는 앞서 공지한 시간을 쓴다. 근무표를 뽑는 순서는 구판과 같다.
+    const start=r.pick(plans),first=events[0](time)
+    const current=first.id==='shower'?time+20:time
+    const work=[start,first,props(r,1+r.int(2),'',true),pulse(r,2+r.int(3),true)]
+    const second=events[1](current)
+    const finalTime=second.id==='shower'?time+20:current
+    work.push(second,transfer(r,legacy?time+50:finalTime,false,legacy))
     if(last)work.push(returnRadio(r))
     return work
   }
@@ -393,7 +425,7 @@ function shifts({shift,seed,free,legacy=false,edition=3}){
       legacy?transfer(r,time+20,false,true):props(r,2)]
     return rainy.map(c=>({...c,wet:true}))
   }
-  return [callBand(r,false,legacy),props(r,2),r.pick([supper,interference,missing])(r,time,legacy),transfer(r,time,true,legacy),pulse(r,4,false),returnRadio(r)]
+  return [callBand(r,false,legacy),props(r,2),r.pick([()=>supper(r,true),interference,missing])(r,time,legacy),transfer(r,time,true,legacy),pulse(r,4,false),returnRadio(r)]
 }
 
 // 새 수첩에서는 엄지가 같은 구역을 기계적으로 누르는 대신 들은 내용을 구분해 기록한다.

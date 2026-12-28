@@ -777,6 +777,7 @@ export async function main(game,makeStage){
       if($('deskMsg').classList.contains('wrong')){show('deskMsg',false);hideMemo=0}
       return
     }
+    if(msg==='holdHelp'&&step?.kind==='send'){showBanner('송신 키를 꾹 누르다가 초록 칸에서 떼요. 실수로 세지 않았어요.',false);return} /* @episode 9 */
     if(msg==='holdHelp'){showBanner('조금 더 누른 뒤 밝은 칸에서 떼요. 실수에 넣지 않았어요.',false);return}
     if(msg==='plateHelp'){showBanner('재료를 가운데 종이 위에 놓거나 한 번 눌러요.',false);return}
     if(msg==='dragHelp'){showBanner('화살표를 잡아 놓을 곳까지 끌거나 아래 버튼을 눌러요.',false);return}

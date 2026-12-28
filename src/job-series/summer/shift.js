@@ -150,6 +150,7 @@ export function tryAgain(g,cards,rec=g.slip){
   const value=natural(rec.position,10000)?rec.position/10000:NaN
   const meter=(rec.bias<0?value<=low:value>=high)?{low,high,value}:null
   const what=rec.returning&&step.type==='timing'?'돌아올 때 '+(rec.bias>0?'빨리':'늦게')+' 눌렀어요':caption+'에서 '+(step.type==='hold'?'뗐어요':'눌렀어요')
+  if(step.kind==='send')return {title:'송신 · 초록 칸'+(rec.bias<0?'에 닿기 전에':'을 지나서')+' 뗐어요',body:tipFor(step),meter} /* @episode 9 */
   return {title:choice.label+' · '+what,body:tipFor(step),meter}
 }
 export function retries(g,cards){
@@ -183,6 +184,7 @@ export function grade(step,id,value=0,easy=false,returning=false){
     if(!easy&&(value<low||value>high)){
       const prompt=step.scene==='dance'&&step.type==='timing'?'북채 끝이 북에 닿을 때 눌러요.':
         step.scene==='camera'?'표시가 두 눈금 사이에 있을 때 셔터를 눌러요.':
+        step.kind==='send'?'바늘이 초록 칸에 들어오면 떼요.': /* @episode 9 */
         step.view==='scan'?'검표선이 바코드 틀 안에 올 때 눌러요.':'밝은 칸 안에서 '+when
       const early=step.type==='timing'&&returning?value>high:value<low
       if(step.view==='fillcorn')return {ok:false,perfect:false,reason:early? /* @episode 7 */

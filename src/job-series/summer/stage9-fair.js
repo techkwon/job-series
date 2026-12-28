@@ -5,7 +5,7 @@ import {dice} from './dice.js'
 import {band} from './stage9-band.js'
 import {PI,cos,sin,ink,iron,milk,gold,rose,ice,berry,lit,soft,rod,disk,ball,bar,arc,emblem,sign,halo} from './stage9-craft.js'
 
-const lamp='#ffe1a6',violet='#765bb0',teal='#256d82'
+const lamp='#ffe1a6',teal='#227b7e'
 export const fairX=-1.46,fairZ=-5.3,h=.61
 
 // 비스듬한 구름 가장자리와 강변의 등불을 한 장의 원경으로 그린다.
@@ -328,8 +328,8 @@ export function fair(root){
   for(const s of [-1,1]){
     const plate=group(post,0,1.788+.174*s,.16)
     plate.rotation.z=-s*.067
-    soft(plate,s>0?violet:teal,0,0,0,1.049,.281,.078,.034)
-    sign(plate,s>0?'대기실  →':'←  안내대',0,0,.045,.907,.221,milk)
+    soft(plate,s>0?'#bd5264':teal,0,0,0,1.049,.281,.078,.034)
+    sign(plate,s>0?'←  대기실':'안내대  →',0,0,.045,.907,.221,milk)
   }
   batch(post)
   return function fairFrame(t,shot,wet,quiet,perform=true,cue=null,day=3){

@@ -92,6 +92,11 @@ function popcornScale(retry){ /* @episode 7 */
   meter.classList.add('deviceOnly') /* @episode 7 */
   meter.querySelector('p').textContent=retry?'주황 ◆는 지난 위치예요':'왼쪽 눈금의 밝은 칸에서 떼요' /* @episode 7 */
 } /* @episode 7 */
+function radioScale(retry){ /* @episode 9 */
+  const meter=$('meter') /* @episode 9 */
+  meter.classList.toggle('deviceOnly',!retry) /* @episode 9 */
+  meter.querySelector('p').textContent=retry?'주황 표시는 지난 위치':'무전기 화면의 초록 칸에서 떼요' /* @episode 9 */
+} /* @episode 9 */
 export function missMarker(value){
   const meter=$('meter')
   const has=Number.isFinite(value)
@@ -99,6 +104,7 @@ export function missMarker(value){
   if(has){
     meter.classList.remove('deviceOnly')
     if($('hud').dataset.scene==='fillcorn')popcornScale(true) /* @episode 7 */
+    if($('hud').dataset.scene==='send')radioScale(true) /* @episode 9 */
     meter.style.setProperty('--lastTry',(value*100).toFixed(2)+'%')
   }else meter.style.removeProperty('--lastTry')
 }
@@ -160,6 +166,7 @@ export function workScreen(ep,g,cards,card,step,prefs,easy){
     $('meter').querySelector('p').textContent=cueText||(step.mirror?'원을 그리거나 단추를 꾹 눌러요':step.kind==='strike'?'긋거나 단추를 꾹 눌러요':step.view==='lane'?'위로 밀거나 단추를 꾹 눌러요':swipe?'문지르거나 버튼을 꾹 눌러요':step.type==='hold'?(ep.id===7?'밝은 칸에서 떼요':'꾹 누르다 밝은 칸에서 떼요'):'밝은 칸에 올 때 눌러요')
     if(!easy&&!swipe&&step.actions.length===1)$('actions').firstElementChild.setAttribute('data-now',step.type==='hold'?'지금 떼요':'지금!')
     if(step.view==='fillcorn')popcornScale(previous?.value!=null) /* @episode 7 */
+    if(ep.id===9&&step.kind==='send')radioScale(Number.isFinite(previous?.value)) /* @episode 9 */
   }
   if(easy&&gauge)$('taskLabel').textContent='한 번만 눌러요'
   if(step.scene==='stack')set('taskType',i('drop')+'누르거나 접시로 끌기')

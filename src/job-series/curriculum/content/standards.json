@@ -1,0 +1,241 @@
+{
+  "elementary": [
+    {
+      "code": "[6실01-07]",
+      "summary": "직업이 필요한 까닭을 설명하고 자신의 흥미·적성·성격을 고려해 진로 탐색 계획을 세워 실행한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004244&orgType=ogi4",
+      "page": 12,
+      "pdfPage": 18,
+      "book": "별책 10"
+    }
+  ],
+  "middle": [
+    {
+      "code": "[9진로01-01]",
+      "summary": "일과 진로의 의미를 이해하고 여러 직업인의 생활과 직업에 관련된 특성을 살핀다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 51,
+      "pdfPage": 57,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로01-02]",
+      "summary": "관찰과 피드백 등 여러 방법으로 자신의 진로 특성을 찾아 긍정적으로 받아들인다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 51,
+      "pdfPage": 57,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로01-03]",
+      "summary": "함께 일하고 싶은 사람의 특성을 찾고 협력과 신뢰, 소통을 실천하는 태도를 기른다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 51,
+      "pdfPage": 57,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로01-04]",
+      "summary": "일과 여가가 서로 미치는 영향을 살피고 행복한 삶에서 두 활동의 조화를 생각한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 51,
+      "pdfPage": 57,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로02-01]",
+      "summary": "사회가 달라지면 직업과 직무가 어떻게 변하는지 알아본다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 52,
+      "pdfPage": 58,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로02-02]",
+      "summary": "진로로 이어지는 길이 여럿이고 바뀔 수도 있음을 이해해 폭넓게 탐색한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 52,
+      "pdfPage": 58,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로02-03]",
+      "summary": "진로 정보를 얻는 여러 방법을 익히고 관심 분야의 자료를 찾아 활용한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 52,
+      "pdfPage": 58,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로02-04]",
+      "summary": "체험에서 배운 점을 자기 진로와 연결하고 다음 탐색에 주도적으로 참여한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 52,
+      "pdfPage": 58,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로03-01]",
+      "summary": "진로 선택의 방법과 고려할 조건을 바탕으로 잠정적인 결정을 내린다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 53,
+      "pdfPage": 59,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로03-02]",
+      "summary": "관심 분야로 나아갈 여러 경로를 비교해 나에게 적합한 길을 정한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 53,
+      "pdfPage": 59,
+      "book": "별책 18"
+    },
+    {
+      "code": "[9진로03-03]",
+      "summary": "진로 목표에 필요한 배움을 정하고 학습 계획을 세워 실천한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2024&seq=10004037&orgType=ogi4",
+      "page": 53,
+      "pdfPage": 59,
+      "book": "별책 18"
+    }
+  ],
+  "high": [
+    {
+      "code": "[12진로01-01]",
+      "summary": "관심 직업인의 삶과 특성을 조사하고 관련 직업과 전공에 필요한 진로 특성을 찾는다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 9,
+      "pdfPage": 15,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로01-02]",
+      "summary": "관심 분야의 요구와 자신의 특성을 대조해 강점을 키우고 보완할 점을 정해 실천한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 9,
+      "pdfPage": 15,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로01-03]",
+      "summary": "직업윤리의 중요성과 건강하고 안전한 일터를 만들기 위한 직업인의 사회적 책임을 이해한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 9,
+      "pdfPage": 15,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로01-04]",
+      "summary": "일·학습·여가의 관계를 살펴 자신이 직업에서 중시하는 가치를 성찰한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 9,
+      "pdfPage": 15,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로02-01]",
+      "summary": "미래 직업 세계를 살펴 관심 분야에서 달라질 직무를 예측하고 탐색한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 11,
+      "pdfPage": 17,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로02-02]",
+      "summary": "관심 직업에 이르는 경로에 따라 어떤 역량이 필요한지 조사한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 11,
+      "pdfPage": 17,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로02-03]",
+      "summary": "관심 직업 자료를 구체적으로 조사해 필요한 정보를 고르고 활용한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 11,
+      "pdfPage": 17,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로02-06]",
+      "summary": "창업가 정신을 발휘해 관심 분야의 문제 해결을 시도하고 새로 만들어지는 가치를 찾는다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 11,
+      "pdfPage": 17,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로02-07]",
+      "summary": "고용 관계에서 서로의 권리와 책임을 이해하고 상호 존중을 실천한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 11,
+      "pdfPage": 17,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로03-01]",
+      "summary": "진로를 결정할 때 고려한 조건과 변화 가능성을 살펴 선택을 다시 평가하고 보완한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 12,
+      "pdfPage": 18,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로03-02]",
+      "summary": "진로 목표를 잠정적으로 정하고 졸업 이후의 단기·장기 계획을 설계한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 12,
+      "pdfPage": 18,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로03-03]",
+      "summary": "진로 목표를 바탕으로 진학이나 취업에 필요한 학업 계획을 세우고 실천한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 12,
+      "pdfPage": 18,
+      "book": "별책 19"
+    },
+    {
+      "code": "[12진로03-04]",
+      "summary": "계획을 실천할 수 있게 자신을 관리하고 상황이 바뀌면 준비 방법을 조정한다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10004165&orgType=ogi4",
+      "page": 12,
+      "pdfPage": 18,
+      "book": "별책 19"
+    }
+  ],
+  "creative": [
+    {
+      "name": "진로 탐색 활동",
+      "summary": "일과 직업의 역할을 살피고 내 흥미·적성·가치관을 알아본다. 직업이해 활동과 자아탐색 활동을 연결할 수 있다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10003754&orgType=ogi4",
+      "page": 10,
+      "pdfPage": 14,
+      "book": "별책 40"
+    },
+    {
+      "name": "진로 설계 및 실천 활동",
+      "summary": "알아보고 싶은 진로를 정하고 다음에 할 일과 방법을 계획해 실천한다. 진로 준비 활동이나 진로계획 활동으로 이어 갈 수 있다.",
+      "url": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10003754&orgType=ogi4",
+      "page": 10,
+      "pdfPage": 14,
+      "book": "별책 40"
+    }
+  ],
+  "notes": [
+    "초등은 5~6학년 실과에 연결한다. 일의 필요성, 자기 특징, 다음 탐색 계획과 실천 기록을 함께 남긴다.",
+    "중학교에서는 함께 일하는 태도와 흥미를 찾고, 고등학교에서는 직업윤리와 안전한 일터를 만들 사회적 책임을 검토한다.",
+    "창의적 체험활동의 진로 활동 영역은 학교 교육과정에 따라 교과와 연계할 수 있다. 진로 탐색 활동과 진로 설계 및 실천 활동을 구분한다.",
+    "교과 코드와 창체 영역명을 나누어 적는다. 게임 체험만으로 전체 성취기준 달성이나 현장 직업체험 실적을 보장하지 않는다.",
+    "초등학교 5~6학년은 2026년 3월부터 적용한다. 중·고등학교는 1학년 2025년 3월, 2학년 2026년 3월, 3학년 2027년 3월부터 적용한다.",
+    "한 차시는 초등 40분, 중등 45분, 고등 50분을 기본으로 하되 학교 실정에 맞게 조정할 수 있다.",
+    "성취기준 설명은 지도안 설계를 위한 요약이다. page는 인쇄 쪽, pdfPage는 뷰어 파일 쪽이며 중·고등학교 별책은 2024년 일부개정 포함본이다."
+  ],
+  "references": {
+    "notice": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=040401&opType=N&page=1&s=moe&searchType=null&statusYN=W",
+    "general": "https://ncic.re.kr/inv/org/download.do?year=2026&seq=10004278&orgType=ogi4",
+    "creative": "https://ncic.re.kr/inv/org/download.do?year=2022&seq=10003754&orgType=ogi4",
+    "supplement": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030136/BBS_202403140548103721.pdf#page=25"
+  }
+}

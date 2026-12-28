@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /job-series/
+
+Sitemap: https://techkwon.github.io/job-series/sitemap.xml

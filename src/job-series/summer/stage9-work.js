@@ -425,15 +425,19 @@ function miniature(root){
     roof.rotation.x=-.493
     soft(stand,tint,0,-.196,.123,.486,.182,.053)
     sign(stand,name,0,-.196,.153,.424,.139,milk)
-    const beacon=emblem(root,lit(gold),x+.196,y+.129,.272,.089)
-    const pulse=halo(root,ice,x+.177,y+.131,.315,.425)
+    // 지붕보다 앞으로 내민 완료 표식은 앞에 있는 명패나 끌기 번호와 겹치지 않는다.
+    const beacon=group(root,x+.156,y+.15,.423)
+    beacon.name='전달 완료 '+name
+    disk(beacon,lit('#594026'),0,0,0,.092,.012,24)
+    const badge=emblem(beacon,lit('#ffe076'),0,0,.012,.076)
+    const pulse=halo(root,ice,x+.156,y+.15,.412,.303)
     const path=[]
     for(let k=0;k<4;k++){
       const dot=disk(root,lit(tint),x*(k+1)/5,-.341+(k+1)*.062,.167,.019,.014,10)
       path.push(dot)
     }
     batch(stand)
-    return {stand,beacon,pulse,x,y,path,id:mapIds[i]}
+    return {stand,beacon,badge,pulse,x,y,path,id:mapIds[i]}
   })
   for(const side of [-1,1]){
     for(let j=0;j<3;j++){
@@ -474,7 +478,7 @@ function miniature(root){
     for(const b of stands){
       const done=b.id===step.sent||(target===b&&p>.6)
       b.beacon.visible=b.pulse.visible=done
-      b.beacon.rotation.z=f.t
+      b.badge.rotation.z=f.reduced?0:.14*sin(3*f.t)
       b.pulse.material.opacity=.52+.12*sin(4*f.t)
       b.stand.position.x=b.x+wiggle(f,b.id)
       b.stand.position.z=.129+Number(done)*.047+(f.hover===b.id?.029:0)
@@ -538,7 +542,51 @@ function receipts(root){
     return control(slip,id,-.196,-.334,.112,0,.085,.034,.212)
   })
 }
+// 좁은 책상은 위쪽, 가로로 긴 책상은 오른쪽에 내역을 끼운다.
+// 수령표는 세 사람을 같은 서식으로 보여 주고, 요청서는 챙긴 행만 체크한다.
+function orderForm(root){
+  const pad=group(root)
+  const base=group(pad)
+  soft(base,'#4b3043',0,-.01,-.028,1.026,1.044,.044,.019)
+  soft(base,'#d89f6c',0,-.008,-.006,1.011,1.018,.028,.012)
+  soft(base,lit('#fff1d2'),0,0,.009,1,1,.017,.007)
+  soft(base,iron,0,.492,.024,.216,.065,.018,.007)
+  box(base,'#d5cdd5',0,.487,.036,.159,.022,.006)
+  batch(base)
+  const print=live(pad,0,-.017,.019,.965,.919,1024,576)
+  return f=>{
+    const slip=f.step.slip
+    pad.visible=!!slip
+    if(!slip)return
+    const side=f.aspect>=1.79
+    pad.position.set(side?1.864:0,side?.018:.975,.124)
+    pad.scale.set(side?1.435:1.948,side?1.082:.56,1)
+    const {title,rows,done}=slip
+    print.draw(title+rows+done+side,(c,pixels,h)=>{
+      const w=h*pad.scale.x*.965/(pad.scale.y*.919)
+      c.scale(pixels/w,1)
+      const meal=f.step.kind==='supper',tone=meal?'#813557':'#18595a'
+      const left=side?0:w*.246,top=side?142:0
+      const line=(h-top)/rows.length
+      c.fillStyle=tone
+      c.fillRect(0,0,side?w:left-25,side?124:h)
+      if(side)words(c,title,w/2,65,89,milk,w-60)
+      else title.split(' ').forEach((part,j)=>words(c,part,(left-25)/2,189+j*198,138,milk,left-53))
+      rows.forEach(([label,text],j)=>{
+        const y=top+line*(j+.5),filled=j<done
+        const column=w*(side?.243:.18),size=side?83:132
+        c.fillStyle=filled?'#c5e1ca':j%2?'#f5dbbb':'#fff1d2'
+        c.fillRect(left,top+line*j,w-left,line-3)
+        c.fillStyle='#b48d77'
+        c.fillRect(left+column,y-line*.33,4,line*.66)
+        words(c,filled?'완료':label,left+column/2,y+3,size,filled?'#225c3e':tone,column-20)
+        words(c,text,(w+left+column)/2,y+3,size,filled?'#34584e':ink,w-left-column-25)
+      })
+    })
+  }
+}
 function props(root){
+  const order=orderForm(root)
   const bundle=group(root)
   const liner=group(bundle)
   soft(liner,'#eee2bd',0,0,-.043,.688,.245,.042,.019)
@@ -612,6 +660,7 @@ function props(root){
   }
   return f=>{
     const {card,step,hit,actions,t}=f
+    order(f)
     const p=solved(f),spots=[]
     const supper=step.kind==='supper'
     const pick=step.kind==='prop'||step.kind==='water'||supper
@@ -649,6 +698,7 @@ function props(root){
         if(supper){
           b.parcel.position.set(x+wiggle(f,id),.087+.093*raising,.161+.104*raising)
           b.parcel.rotation.z=.047*(k-1)+.165*raising
+          b.no.face.scale.set(step.slip?.265:.237,step.slip?.143:.117,1)
           b.no.put(String(card.codes[k]),ink)
         }else if(!taken)item(id,x+wiggle(f,id),.093+.089*raising,.206+.108*raising,1.42-.318*raising,.09*sin(2.3*t+k)+raising*.245)
         label.put(taken?'담았어요':a.label)
@@ -817,7 +867,7 @@ export const deskTilt=id=>id==='radio'?.614:id==='map'||id==='sheet'||id==='rece
 
 // 좁은 세로 화면에서만 판 끝의 근무표도 읽힌다. 책상에 올려놓는 도구마다 필요한 메모가 바뀐다.
 function radioMemo(step,task){
-  if(step.kind==='time')return task.id==='shower'?'관객에게 알릴 시각':'다시 들은 점검 시각'
+  if(step.kind==='time')return task.id==='shower'?'관객에게 알릴 시각':'공연 전 점검은 몇 시?'
   if(step.kind==='check')return '추측하지 않고 한 번 더'
   if(step.kind==='message')return '방금 들은 내용 기록'
   if(step.kind==='send')return '송신 뒤 회신 듣기'
@@ -841,7 +891,7 @@ function dutySlip(parent){
     shadow.position.x=.02;shadow.position.y=-.023
   }
   return (id,f)=>{
-    card.visible=f.aspect<(id==='radio'?.945:.826)&&id!=='board'&&id!=='log'
+    card.visible=!f.step.slip&&f.aspect<(id==='radio'?.945:.826)&&id!=='board'&&id!=='log'
     if(!card.visible)return
     const compact=id==='radio'?ease(f.aspect,.785,.951):0
     card.position.x=id==='radio'&&f.step.kind==='send'?-.218:.1
@@ -894,15 +944,21 @@ export function makeWork(parent){
     desk.position.set(cheer?fairX:0,cheer?.84:.911,cheer?-.937:.726)
     const framing=cheer?1.998:id==='radio'?2.014:1.463
     const width=cheer?2.238:id==='radio'?2.302:2.235
-    const span=Math.max(framing,width/aspect)
-    const aim=id==='radio'?.172*ease(aspect,.674,1.076):0
+    // 담당표 전체와 기록지 세 장을 함께 담되 정답이나 시각을 따로 표시하지 않는다.
+    const sideLog=id==='log'&&aspect>=1.55
+    const topLog=id==='log'&&!sideLog&&aspect>=.795
+    const sideForm=step.slip&&aspect>=1.79
+    const topForm=step.slip&&!sideForm
+    const dx=sideForm?.813:sideLog?.461:0
+    const span=Math.max(topForm?2.34:topLog?2.242:framing,(sideForm?3.99:sideLog?3.44:width)/aspect)
+    const aim=topForm?.406:id==='radio'?.172*ease(aspect,.674,1.076):topLog?.354:0
     const center=cheer?(.206+.056*ease(aspect,1.17,1.84))*span:aim*cos(tilt)
     const depth=desk.position.z-aim*sin(tilt)
     camera.clearViewOffset()
     camera.aspect=aspect
     camera.fov=360/PI*Math.atan(span/(2*d))
-    camera.position.set(desk.position.x,desk.position.y+center+sin(a)*d,depth+cos(a)*d)
-    camera.lookAt(desk.position.x,desk.position.y+center,depth)
+    camera.position.set(desk.position.x+dx,desk.position.y+center+sin(a)*d,depth+cos(a)*d)
+    camera.lookAt(desk.position.x+dx,desk.position.y+center,depth)
     camera.updateProjectionMatrix();camera.updateMatrixWorld(true)
     return stations.get(id).show(f)
   }

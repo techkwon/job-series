@@ -68,14 +68,38 @@ export function recordBoard(parent){
   contact.rotation.x=0
   batch(fixed);batch(stamp)
   const hand=stampGrip(stamp)
+  // 오답일 때 기록지에서 놓친 항목을 알려 준다. 맞는 칸이나 정답 시각은 보여 주지 않는다.
+  const reminder=live(parent,0,-.139,.151,.34,.094,442,123)
+  let missed=null,until=0
   return f=>{
     const {step,actions,hit}=f
-    rota.visible=f.aspect<.795
+    // 좁은 책상은 위쪽, 가로로 넓을 때는 출입증 위에 담당표를 얹는다.
+    const side=f.aspect>=1.55
+    if(side)rota.position.set(1.536,.023,.116)
+    else rota.position.set(-.294,1.044,.05)
+    rota.rotation.z=side?-.043:.061
+    rota.scale.setScalar(side?.761:1)
     original.draw(step.prior,(ctx,w)=>{
       words(ctx,'연기 전',w*.5,46,68,ice,w*.94)
       words(ctx,step.prior+' +20분',w*.5,140,80,milk,w*.96)
     })
     quote.put('“'+step.screen+'”',milk)
+    if(hit&&!hit.ok){
+      const chosen=actions.findIndex(a=>a.id===hit.id)
+      if(chosen>=0){
+        const opt=actions[chosen],target=actions.find(a=>!a.bad)
+        missed={step,x:forms[chosen].x,reason:opt.site!==target.site?'구역 확인':'시각 확인'}
+        until=f.t+3.8
+      }
+    }else if(hit?.ok||missed?.step!==step||f.t>until)missed=null
+    reminder.face.visible=!!missed&&!f.dragSource&&f.width>=720&&f.height>=340
+    if(reminder.face.visible){
+      reminder.face.position.x=missed.x+.045
+      reminder.draw(missed.reason,(ctx,w,h)=>{
+        ctx.fillStyle='#8d302b';ctx.fillRect(0,0,w,h)
+        words(ctx,missed.reason,w*.5,h*.51,87,milk,w*.88)
+      })
+    }
     const points=[]
     let to=0,angle=0
     for(const {index,x,text,inked,strip} of forms){
@@ -113,7 +137,8 @@ export function recordBoard(parent){
     contact.position.y=stamp.position.y-.014
     contact.material.opacity=.57*(1-.75*arc)*(f.dragSource?.25:1)
     const c=spot(parent,'seal',0,-.434,.179)
-    points.push({...spot(parent,'seal',f.height<235?-.238:-.197,f.height<235?-.482:-.434,.185),center:[c.x,c.y,c.z],radius:.135})
+    const sealX=f.height<235?-.238:f.width<430?-.28:-.197
+    points.push({...spot(parent,'seal',sealX,f.height<235?-.482:-.434,.185),center:[c.x,c.y,c.z],radius:.135})
     return points
   }
 }
